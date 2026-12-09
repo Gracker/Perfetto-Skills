@@ -1,6 +1,6 @@
 -- GENERATED FILE - DO NOT EDIT.
 -- Source: backend/skills/composite/surfaceflinger_analysis.skill.yaml
--- Source SHA-256: 4d6e1ad9bf86293bfb2b3488cd30b3ff6d382e7560b18a6923e32b2150de4e27
+-- Source SHA-256: a794835994fbefb7b094d38dec6a447e5c5c3229d7e61937ddc1ce792b3653dd
 
 SELECT
   s.name as layer_name,

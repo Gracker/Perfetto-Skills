@@ -1,6 +1,6 @@
 GENERATED FILE - DO NOT EDIT.
 Source: backend/skills/atomic/frame_production_gap.skill.yaml
-Source SHA-256: 221c153dbac8c5a1a4efd28a5c917e2ab50b05b1f9d7f87eab25292fd01ddff0
+Source SHA-256: 103da5d1b61303209c3b80ca8d1dc120063e65d708967f4bf3ca1fd62cef18b6
 # 帧生产 Gap 分析
 
 This reference is the portable Agent Skill projection of the source definition. Execute SQL with `perfetto_query.py`; bind declared scalar or JSON-array inputs through `--param`, load prerequisites through `--module`, and pass non-empty saved rows from prior steps through `--result`; dotted fields and numeric indexes select saved scalar values. Evaluate conditions and dependent Skill calls in the listed order.
@@ -125,6 +125,8 @@ display:
 process_scope:
   role: target
   binding: native_upid
+sql_fragments:
+- fragments/vsync_config.sql
 save_as: gap_overview
 ```
 ### 帧 Gap 列表
@@ -186,5 +188,7 @@ display:
 process_scope:
   role: target
   binding: native_upid
+sql_fragments:
+- fragments/vsync_config.sql
 save_as: gap_list
 ```

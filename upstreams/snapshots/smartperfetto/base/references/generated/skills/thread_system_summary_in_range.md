@@ -1,6 +1,6 @@
 GENERATED FILE - DO NOT EDIT.
 Source: backend/skills/atomic/thread_system_summary_in_range.skill.yaml
-Source SHA-256: e6358509d8a9a3186ecf03f06c455ee186afe0bab18fb1b34f58173e2ac3584a
+Source SHA-256: 9d692a4bd1145d6fc1e2aa3c2f797d801f5d4ec12b48be553970d629b539fc06
 # 任务状态、摆核与调度观测
 
 This reference is the portable Agent Skill projection of the source definition. Execute SQL with `perfetto_query.py`; bind declared scalar or JSON-array inputs through `--param`, load prerequisites through `--module`, and pass non-empty saved rows from prior steps through `--result`; dotted fields and numeric indexes select saved scalar values. Evaluate conditions and dependent Skill calls in the listed order.

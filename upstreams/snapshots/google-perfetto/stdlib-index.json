@@ -1,9 +1,9 @@
 {
-  "commit": "1e9c61e9844affd7dccd3d42d9ea9f3a3d10cf6d",
+  "commit": "29152f8a351a694abdb6c67cda65084d319b808a",
   "intrinsic_schema_sources": [
     {
       "path": "src/trace_processor/tables/android_tables.py",
-      "sha256": "0957f37df847f178614871fd78772da98b787f060f4f29a0a0edde7b6ed67a46"
+      "sha256": "37fa1bb16a44548b5f87fd42aba60f81aa60ec7054b571f0fb125e00ef24ba69"
     },
     {
       "path": "src/trace_processor/tables/counter_tables.py",
@@ -31,7 +31,7 @@
     },
     {
       "path": "src/trace_processor/tables/metadata_tables.py",
-      "sha256": "32abc65576b661e352dd1ada8953da720ce8b9fbfc93ce96d0f9d82c601b9d86"
+      "sha256": "39f45fcdff1495e82924fc92798283aef6590b826332ead2eb47147f8ef583e3"
     },
     {
       "path": "src/trace_processor/tables/perf_tables.py",
@@ -39,7 +39,7 @@
     },
     {
       "path": "src/trace_processor/tables/profiler_tables.py",
-      "sha256": "b0612b8af80591771fd1a9970e1a561cee3d5f691736b18aac93a51915e068ec"
+      "sha256": "57a17e4f72cf561be82b957a947b82c2def9b991976b6143a2d74703b573ed5a"
     },
     {
       "path": "src/trace_processor/tables/sched_tables.py",
@@ -67,7 +67,7 @@
     },
     {
       "path": "src/trace_processor/tables/winscope_tables.py",
-      "sha256": "a605719f51e40750840add6f37a618bdf64868bcd4c03232d595953c02945a6f"
+      "sha256": "52505936bb665ff21325f6906d416752ca76d23d58c5751a0deeb3b3dfe32976"
     }
   ],
   "modules": [
@@ -191,19 +191,23 @@
       "doc": " Copyright 2024 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License. ",
       "module": "android.auto.multiuser",
       "path": "src/trace_processor/perfetto_sql/stdlib/android/auto/multiuser.sql",
-      "sha256": "d65800b168288035db58166542af79f70acb808cd0c32a1e356e0abab36dd9a1",
+      "sha256": "8dd9930b7329c996823d2a16be31522cdc4a1293e4117d2c21fb614b05407d94",
       "symbols": [
+        {
+          "kind": "TABLE",
+          "name": "_android_auto_multiuser_previous_user"
+        },
         {
           "kind": "TABLE",
           "name": "android_auto_multiuser_timing"
         },
         {
           "kind": "VIEW",
-          "name": "_android_auto_user_10_total_cpu_time"
+          "name": "_android_auto_previous_user_total_cpu_time"
         },
         {
           "kind": "VIEW",
-          "name": "_android_auto_user_10_total_memory"
+          "name": "_android_auto_previous_user_total_memory"
         },
         {
           "kind": "VIEW",
@@ -227,8 +231,12 @@
       "doc": " Copyright 2024 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
       "module": "android.battery.charging_states",
       "path": "src/trace_processor/perfetto_sql/stdlib/android/battery/charging_states.sql",
-      "sha256": "d3515a115a7612581402ddd211a9089106e0060de1b06f2c40fe146f4711c3c2",
+      "sha256": "252f8b599b6e66488f2f2f4b2d89df4ac325ce012fbed8f584a19a97ac2a7b88",
       "symbols": [
+        {
+          "kind": "TABLE",
+          "name": "_android_charging_states_filled"
+        },
         {
           "kind": "TABLE",
           "name": "android_charging_states"
@@ -555,7 +563,7 @@
       "doc": " Copyright 2025 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
       "module": "android.cujs.base",
       "path": "src/trace_processor/perfetto_sql/stdlib/android/cujs/base.sql",
-      "sha256": "a513028272ac6ab950da962d7f8c4be3b34ae2efe85e2dbe7102819a341f9402",
+      "sha256": "1f575c8a511d485aa6445c0c79dd30304553aa288d6aa2c68f6507598f800efe",
       "symbols": [
         {
           "kind": "MACRO",
@@ -588,6 +596,14 @@
         {
           "kind": "TABLE",
           "name": "_all_frames_in_cuj"
+        },
+        {
+          "kind": "TABLE",
+          "name": "_android_drawn_frames_in_cuj"
+        },
+        {
+          "kind": "TABLE",
+          "name": "_android_undrawn_frames_in_cuj"
         },
         {
           "kind": "TABLE",
@@ -663,7 +679,7 @@
       "doc": " Copyright 2025 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License. This module captures the various counter values associated with Jank CUJs. These counters can be missedFrames, missedSFFrames, missedCallbacks etc. These tables are beneficial while querying for jank related metrics.",
       "module": "android.cujs.cuj_frame_counters",
       "path": "src/trace_processor/perfetto_sql/stdlib/android/cujs/cuj_frame_counters.sql",
-      "sha256": "468a46c179be2a080c7d8b255f6194e891c8927776e2d4d99073753c5a74094c",
+      "sha256": "ae786097fdd8eaf6d7aae78259e3531e7d1fef512081557515693c7241a2acf8",
       "symbols": [
         {
           "kind": "TABLE",
@@ -691,7 +707,7 @@
       "doc": " Copyright 2026 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License. ",
       "module": "android.cujs.frames",
       "path": "src/trace_processor/perfetto_sql/stdlib/android/cujs/frames.sql",
-      "sha256": "f662aaa337e8c9fe997a6c9a5b310a55009e6b6779e9d6d9a1e4d58d43925da5",
+      "sha256": "44e9ef961ba28c9bcdc89dc66d36f0d2c4156e0085d59f6b69a0b046bc710855",
       "symbols": [
         {
           "kind": "TABLE",
@@ -803,7 +819,7 @@
       "doc": " Copyright 2025 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
       "module": "android.cujs.sysui_cujs",
       "path": "src/trace_processor/perfetto_sql/stdlib/android/cujs/sysui_cujs.sql",
-      "sha256": "fb0b9d1f14f8293093d49d4a20407646e59fe77172340382f7a0a667e2157ee3",
+      "sha256": "1e76cf86391da0f2807a54a0d5d1c8d37a86e4c4ef5241ec4fa1392bec12b221",
       "symbols": [
         {
           "kind": "TABLE",
@@ -927,7 +943,7 @@
       "doc": " Copyright 2023 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License. Dvfs counter with duration.",
       "module": "android.dvfs",
       "path": "src/trace_processor/perfetto_sql/stdlib/android/dvfs.sql",
-      "sha256": "406d6615948000e683f7eabae14d14f0c16b1fa4f5677461a4d47d0dda9f6d37",
+      "sha256": "d9311fdfa12baf403b9dbd88a2d95384b2322bbaeb43ed278536117afdd09026",
       "symbols": [
         {
           "kind": "VIEW",
@@ -959,7 +975,7 @@
       "doc": " Copyright 2025 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License. This module primarily performs composition between the blocking calls, frames and CUJs. This is used for capturing blocking call per frame metrics, and the related plugins.",
       "module": "android.frame_blocking_calls.blocking_calls_aggregation",
       "path": "src/trace_processor/perfetto_sql/stdlib/android/frame_blocking_calls/blocking_calls_aggregation.sql",
-      "sha256": "62a82b90541b60b51180639989655f0cf85b02cb278a9bcace0b6fb2b6df5cd6",
+      "sha256": "6b163091b4017fdef39bb19f2d5c99df18a155ddd85ef84530b95ef074a7bde0",
       "symbols": [
         {
           "kind": "TABLE",
@@ -967,7 +983,51 @@
         },
         {
           "kind": "TABLE",
+          "name": "android_cuj_frame_boundaries"
+        },
+        {
+          "kind": "TABLE",
+          "name": "_cuj_frame_draw_frames"
+        },
+        {
+          "kind": "TABLE",
+          "name": "android_cuj_frame_blocking_calls"
+        },
+        {
+          "kind": "VIEW",
           "name": "_blocking_calls_frame_cuj"
+        }
+      ]
+    },
+    {
+      "doc": " Copyright 2026 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License. Attributes Linux perf hardware instruction counts (`HW_INSTRUCTIONS`) to Android CUJ per-frame critical blocking calls (including `hwuiTask`) and aggregates per-frame maximum/mean instruction counts and occurrence counts per completed jank CUJ.  Only hardware instructions executed locally on the calling thread (`ui_thread`, `RenderThread`, or `hwuiTask*`) while that thread is in the `Running` (`sched`) state are counted. Sleeping/off-CPU portions of a blocking call contribute 0 instructions.",
+      "module": "android.frame_blocking_calls.instructions",
+      "path": "src/trace_processor/perfetto_sql/stdlib/android/frame_blocking_calls/instructions.sql",
+      "sha256": "c41e8c32f6f6c06d6aa2c2daac76529e7765450d0d37077810cbc1365175e3c2",
+      "symbols": [
+        {
+          "kind": "TABLE",
+          "name": "_android_cuj_bc_utid_bounds"
+        },
+        {
+          "kind": "TABLE",
+          "name": "_android_cuj_bc_active_sched"
+        },
+        {
+          "kind": "TABLE",
+          "name": "_android_cuj_bc_on_cpu"
+        },
+        {
+          "kind": "TABLE",
+          "name": "_android_cuj_bc_perf_instruction_intervals"
+        },
+        {
+          "kind": "TABLE",
+          "name": "android_cuj_frame_blocking_calls_instructions"
+        },
+        {
+          "kind": "TABLE",
+          "name": "android_cuj_frame_blocking_calls_instructions_per_cuj"
         }
       ]
     },
@@ -975,7 +1035,7 @@
       "doc": " Copyright 2024 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License. Categorizes whether the jank was caused by Surface Flinger",
       "module": "android.frames.jank_type",
       "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_type.sql",
-      "sha256": "8564cb2e45f3401e20980dacd7964631c12d6c1f01e5f568e4e6c494e7c69561",
+      "sha256": "1689e0932a15d2631650f94aeedc4408c4d68739ceb040a590074204cd5e2f54",
       "symbols": [
         {
           "kind": "FUNCTION",
@@ -1039,7 +1099,7 @@
       "doc": " Copyright 2024 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
       "module": "android.frames.timeline",
       "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
-      "sha256": "ad62b8b187b465eab439aa1d88f8c43d4dc592258dbabcf2b737ea9bf2ed2d9f",
+      "sha256": "687590f04c1553711b0181139fe12fc0da304adaa7f8b49d9abf7826fc17aabb",
       "symbols": [
         {
           "kind": "FUNCTION",
@@ -1095,7 +1155,7 @@
       "doc": "Copyright 2026 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License. ",
       "module": "android.freezer",
       "path": "src/trace_processor/perfetto_sql/stdlib/android/freezer.sql",
-      "sha256": "d30a4632ca2cf146caabfe40cb401358014ecd716b06d935559c7961010a3dce",
+      "sha256": "e65c3faf625d09fa80e926867c434adadffc44b81003a512b654ad45b7167687",
       "symbols": [
         {
           "kind": "FUNCTION",
@@ -1116,6 +1176,18 @@
         {
           "kind": "VIEW",
           "name": "android_freezer_state_statsd"
+        },
+        {
+          "kind": "TABLE",
+          "name": "_android_freezer_intervals"
+        },
+        {
+          "kind": "TABLE",
+          "name": "_android_freezer_flattened"
+        },
+        {
+          "kind": "TABLE",
+          "name": "_android_freezer_concurrency"
         }
       ]
     },
@@ -1123,7 +1195,7 @@
       "doc": " Copyright 2024 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License. ",
       "module": "android.garbage_collection",
       "path": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
-      "sha256": "6a2f1932d8b17c0ef2670e40cb0f1d196668f15b79013d456e32950cfe787c15",
+      "sha256": "6f156208460ea7ee153a68da5f302f5d0040b593330f534b9e20a946532cc392",
       "symbols": [
         {
           "kind": "VIEW",
@@ -1134,12 +1206,20 @@
           "name": "_gc_heap_counter"
         },
         {
-          "kind": "VIEW",
+          "kind": "TABLE",
           "name": "_gc_slice_with_final_heap"
         },
         {
           "kind": "TABLE",
+          "name": "_gc_slice_heap_min_max"
+        },
+        {
+          "kind": "TABLE",
           "name": "_gc_slice_heap"
+        },
+        {
+          "kind": "TABLE",
+          "name": "_gc_slice_thread_state_dur"
         },
         {
           "kind": "TABLE",
@@ -1223,7 +1303,7 @@
       "doc": " Copyright 2024 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
       "module": "android.input",
       "path": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
-      "sha256": "1af7335c16178208ce93270c68cf7caf1da7bb463df26ab9325cd0470a350cc9",
+      "sha256": "8ba96cacbffb6a1223d0b2325a2cf626c97d2ac56066f6f2025ec02beb23b2bd",
       "symbols": [
         {
           "kind": "TABLE",
@@ -1312,6 +1392,10 @@
         {
           "kind": "INDEX",
           "name": "_frame_choreographer_lookup_idx"
+        },
+        {
+          "kind": "TABLE",
+          "name": "_android_input_lifecycle"
         },
         {
           "kind": "FUNCTION",
@@ -1419,7 +1503,7 @@
       "doc": " Copyright 2026 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.  Extracts the trace tag from a JobScheduler job name.  In Android JobScheduler, the job name string follows the general structure: [#<trace_tag>#][@<namespace>@]<target_component_or_tag> where the trace tag is an optional prefix enclosed between '#' delimiters.  Synthetic Examples: - '#sync_worker#@BACKUP_NAMESPACE@com.example.app/com.example.app.BackupService' -> 'sync_worker' - '#download_task#DownloadManager:com.example.downloader' -> 'download_task' - '#cleanup#com.example.app/com.example.app.CleanupJobService' -> 'cleanup' - 'com.example.app/com.example.app.SyncJobService' -> ''  Returns the extracted trace tag, or empty string if not present.",
       "module": "android.job_scheduler_states_track_events",
       "path": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states_track_events.sql",
-      "sha256": "fcf35225e13be8b75744024f2c41bdebe920e44ab1c1da18c80a742f71999235",
+      "sha256": "4e02be3a21c49e8756e18affc761c74fe2cb7f52b063914a0056400efd766154",
       "symbols": [
         {
           "kind": "FUNCTION",
@@ -1544,10 +1628,90 @@
       ]
     },
     {
+      "doc": " Copyright 2026 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
+      "module": "android.memory.heap_graph.binder",
+      "path": "src/trace_processor/perfetto_sql/stdlib/android/memory/heap_graph/binder.sql",
+      "sha256": "df19413384921ee2fe91a5d75fc395746295d641783641961700d1122d5827bf",
+      "symbols": [
+        {
+          "kind": "TABLE",
+          "name": "_heap_graph_binder_class"
+        },
+        {
+          "kind": "TABLE",
+          "name": "_heap_graph_binder_roots"
+        },
+        {
+          "kind": "TABLE",
+          "name": "_heap_graph_binder_candidate"
+        },
+        {
+          "kind": "TABLE",
+          "name": "_heap_graph_binder_stub_seed"
+        },
+        {
+          "kind": "TABLE",
+          "name": "_heap_graph_binder_seed"
+        },
+        {
+          "kind": "TABLE",
+          "name": "_heap_graph_binder_remote_only_by_stub"
+        },
+        {
+          "kind": "TABLE",
+          "name": "android_heap_graph_binder_stub"
+        }
+      ]
+    },
+    {
+      "doc": " Copyright 2026 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed ON an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
+      "module": "android.memory.heap_graph.binder_proxy",
+      "path": "src/trace_processor/perfetto_sql/stdlib/android/memory/heap_graph/binder_proxy.sql",
+      "sha256": "1a11e7e5c843687856fbf3e5a8159b8305191c5894ecee26b676115969f45233",
+      "symbols": [
+        {
+          "kind": "TABLE",
+          "name": "_heap_graph_binder_proxy_object"
+        },
+        {
+          "kind": "TABLE",
+          "name": "_heap_graph_binder_proxy_death_list"
+        },
+        {
+          "kind": "TABLE",
+          "name": "_heap_graph_remote_callback_list_class"
+        },
+        {
+          "kind": "TABLE",
+          "name": "_heap_graph_binder_proxy_wrapper_class"
+        },
+        {
+          "kind": "TABLE",
+          "name": "_heap_graph_binder_proxy_container_class"
+        },
+        {
+          "kind": "TABLE",
+          "name": "_heap_graph_binder_proxy_ancestor"
+        },
+        {
+          "kind": "TABLE",
+          "name": "_heap_graph_binder_proxy_holder"
+        },
+        {
+          "kind": "TABLE",
+          "name": "_heap_graph_binder_proxy_death_container"
+        },
+        {
+          "kind": "TABLE",
+          "name": "android_heap_graph_binder_proxy"
+        }
+      ]
+    },
+    {
       "doc": " Copyright 2026 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed ON an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License. Surfaces the Java-side `mId` and `mSourceId` fields of every Bitmap instance in an ART heap dump and decodes them into pid + pixel-storage-type components (per frameworks/base/libs/hwui/hwui/Bitmap.cpp). `mId` is a process-monotonic instance counter (never a dedup key); `mSourceId` identifies the parcel sender for cross-process Bitmaps and is the only field with cross-instance semantics.  Additional metadata like width, height and density is also included. Converts a pid to a upid using the timestamp of occurrence of an event from |pid| to disambiguate duplicate pids.",
       "module": "android.memory.heap_graph.bitmap",
       "path": "src/trace_processor/perfetto_sql/stdlib/android/memory/heap_graph/bitmap.sql",
-      "sha256": "67fd4e4eed01e903494af638791af262f231b1cf5172ad6b9ec1b3cae1fea94a",
+      "sha256": "7cf566cca07c6124ee0316d6dc781f2efa21272f3900ede3f948ea5289695937",
       "symbols": [
         {
           "kind": "FUNCTION",
@@ -1560,6 +1724,18 @@
         {
           "kind": "TABLE",
           "name": "heap_graph_bitmaps"
+        }
+      ]
+    },
+    {
+      "doc": " Copyright 2026 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License. Per heap graph class: display name and type classification.",
+      "module": "android.memory.heap_graph.class_classification",
+      "path": "src/trace_processor/perfetto_sql/stdlib/android/memory/heap_graph/class_classification.sql",
+      "sha256": "b7b95782d2a5eaa1ea8cfae3e49434521aa96c5d316544665f0a1c722b6b38fb",
+      "symbols": [
+        {
+          "kind": "TABLE",
+          "name": "_heap_graph_class_classification"
         }
       ]
     },
@@ -1595,10 +1771,10 @@
       "doc": " Copyright 2024 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed ON an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
       "module": "android.memory.heap_graph.class_tree",
       "path": "src/trace_processor/perfetto_sql/stdlib/android/memory/heap_graph/class_tree.sql",
-      "sha256": "26e224cf900f3963735e194d1a697fc1a38fe70464f024a0db8a80284192e8d5",
+      "sha256": "d01d08af4aa501d0e92e56cfc1cf10425ef2443b4b7763cc1ef137511c8029fa",
       "symbols": [
         {
-          "kind": "TABLE",
+          "kind": "VIEW",
           "name": "_heap_graph_object_min_depth_tree"
         },
         {
@@ -1615,14 +1791,6 @@
         },
         {
           "kind": "MACRO",
-          "name": "_heap_graph_retained_object_count_agg"
-        },
-        {
-          "kind": "MACRO",
-          "name": "_heap_graph_retaining_object_count_agg"
-        },
-        {
-          "kind": "MACRO",
           "name": "_heap_graph_duplicate_objects_agg"
         }
       ]
@@ -1631,7 +1799,7 @@
       "doc": " Copyright 2024 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed ON an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
       "module": "android.memory.heap_graph.dominator_class_tree",
       "path": "src/trace_processor/perfetto_sql/stdlib/android/memory/heap_graph/dominator_class_tree.sql",
-      "sha256": "676f12485991c838cb1e6c3dff2b1980e85aab66bea1965f02073e1d05b0baa7",
+      "sha256": "fb4618b09989d1be90a6cd4c58ebf4158c09b05cb92ba3fe41f69e9288e07236",
       "symbols": [
         {
           "kind": "TABLE",
@@ -1651,7 +1819,7 @@
       "doc": " Copyright 2024 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
       "module": "android.memory.heap_graph.dominator_tree",
       "path": "src/trace_processor/perfetto_sql/stdlib/android/memory/heap_graph/dominator_tree.sql",
-      "sha256": "2ccf13f6fa7d843d58dbc017a70af4c92fd2a405c4ec6e7cf948bc4a636ef9ff",
+      "sha256": "5295178db94771e8dac77d20eabdf709a242ba9c3fa712b261522a5c5eed5ce3",
       "symbols": [
         {
           "kind": "TABLE",
@@ -1663,7 +1831,7 @@
       "doc": " Copyright 2024 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
       "module": "android.memory.heap_graph.excluded_refs",
       "path": "src/trace_processor/perfetto_sql/stdlib/android/memory/heap_graph/excluded_refs.sql",
-      "sha256": "aada255b39e7cb6fb67f2ec3066946c4f73af403ec78dc47a2b3936bb296d520",
+      "sha256": "fb141934691f28fb0db5c73315474cac923ca5712fbf53f7a449d5ca17299574",
       "symbols": [
         {
           "kind": "TABLE",
@@ -1671,7 +1839,7 @@
         },
         {
           "kind": "TABLE",
-          "name": "_excluded_refs"
+          "name": "_heap_graph_strong_edges"
         }
       ]
     },
@@ -1679,7 +1847,7 @@
       "doc": " Copyright 2026 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed ON an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License. Query helpers backing the experimental_flamegraph table function for heap graph dumps.",
       "module": "android.memory.heap_graph.experimental_flamegraph",
       "path": "src/trace_processor/perfetto_sql/stdlib/android/memory/heap_graph/experimental_flamegraph.sql",
-      "sha256": "92eddcb8354761d5dee9e41855efb443f385745cdf2e6fd701e89feae5611989",
+      "sha256": "13e3d74a84180736388fc185a1cfb9e1f5b62bb8fb5c464ec1434e9b8b0da63a",
       "symbols": [
         {
           "kind": "MACRO",
@@ -1695,23 +1863,27 @@
       "doc": " Copyright 2024 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
       "module": "android.memory.heap_graph.heap_graph_class_aggregation",
       "path": "src/trace_processor/perfetto_sql/stdlib/android/memory/heap_graph/heap_graph_class_aggregation.sql",
-      "sha256": "04d616cfb370bf454122d9e9d1b75b2edc673976c6571543c9926a68a244ec62",
+      "sha256": "9f1979916be19bbfff9e6310d7cb00422dcf0a20f7a711d1ad53ba84d61f0af8",
       "symbols": [
         {
           "kind": "FUNCTION",
           "name": "_partition_tree_super_root_fn"
         },
         {
-          "kind": "FUNCTION",
-          "name": "_is_libcore_or_array"
+          "kind": "TABLE",
+          "name": "_heap_graph_class_dominated_roots"
         },
         {
           "kind": "TABLE",
-          "name": "_heap_graph_dominator_tree_for_partition"
+          "name": "_heap_graph_class_dominated_stats"
         },
         {
           "kind": "TABLE",
-          "name": "_heap_object_marked_for_dominated_stats"
+          "name": "_heap_graph_class_obj_stats"
+        },
+        {
+          "kind": "TABLE",
+          "name": "_heap_graph_class_reachable_obj_stats"
         },
         {
           "kind": "TABLE",
@@ -1723,11 +1895,19 @@
       "doc": " Copyright 2025 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License. ",
       "module": "android.memory.heap_graph.heap_graph_stats",
       "path": "src/trace_processor/perfetto_sql/stdlib/android/memory/heap_graph/heap_graph_stats.sql",
-      "sha256": "d1e9e2d5647c4c169598dd30b11d50b09b78192cf4817813eb81cb774b5b30f2",
+      "sha256": "1302166705e3dc4d88287a98c56f6671e81ed0d774975b5b9adf7bb4082cd2bc",
       "symbols": [
         {
           "kind": "MACRO",
           "name": "_closest_value"
+        },
+        {
+          "kind": "TABLE",
+          "name": "_heap_graph_totals"
+        },
+        {
+          "kind": "TABLE",
+          "name": "_heap_graph_reachable_totals"
         },
         {
           "kind": "TABLE",
@@ -1739,7 +1919,7 @@
       "doc": " Copyright 2024 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed ON an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
       "module": "android.memory.heap_graph.helpers",
       "path": "src/trace_processor/perfetto_sql/stdlib/android/memory/heap_graph/helpers.sql",
-      "sha256": "720bc350ef9a0994dad009bef080ada6e2f25381e60c2add285ed672a2446b21",
+      "sha256": "84fa2d2f1cc2aef923bce39e7ade914b655354e3ab83a3ad5b33fa1534ac9ed5",
       "symbols": [
         {
           "kind": "TABLE",
@@ -1763,16 +1943,8 @@
       "doc": " Copyright 2026 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed ON an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
       "module": "android.memory.heap_graph.object_tree",
       "path": "src/trace_processor/perfetto_sql/stdlib/android/memory/heap_graph/object_tree.sql",
-      "sha256": "02b4f8d39d4fb01718b4e85842c6a9c9620a10e9bfecac75019fb068026d51f7",
+      "sha256": "9598c91b98ed0f1581cff0bbee920338464eaa72fb1f1de692c2badc9aac761d",
       "symbols": [
-        {
-          "kind": "TABLE",
-          "name": "_heap_graph_object_tree_cumulatives"
-        },
-        {
-          "kind": "TABLE",
-          "name": "_heap_graph_object_tree_aggregation"
-        },
         {
           "kind": "MACRO",
           "name": "_heap_graph_object_references_agg"
@@ -1800,18 +1972,14 @@
       ]
     },
     {
-      "doc": " Copyright 2024 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
-      "module": "android.memory.heap_graph.raw_dominator_tree",
-      "path": "src/trace_processor/perfetto_sql/stdlib/android/memory/heap_graph/raw_dominator_tree.sql",
-      "sha256": "c6b94c9c4aab2479a5586543213af9209192122135c5d17e954431d87de02980",
+      "doc": " Copyright 2026 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed ON an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
+      "module": "android.memory.heap_graph.shortest_path_tree",
+      "path": "src/trace_processor/perfetto_sql/stdlib/android/memory/heap_graph/shortest_path_tree.sql",
+      "sha256": "2d9e5c8df63c8bbee88ef570d144977859afee70f7befa7014161f0d39c99ddb",
       "symbols": [
         {
-          "kind": "FUNCTION",
-          "name": "_heap_graph_super_root_fn"
-        },
-        {
           "kind": "TABLE",
-          "name": "_raw_heap_graph_dominator_tree"
+          "name": "heap_graph_shortest_path_tree"
         }
       ]
     },
@@ -1927,7 +2095,7 @@
       "doc": " Copyright 2023 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License. ",
       "module": "android.monitor_contention",
       "path": "src/trace_processor/perfetto_sql/stdlib/android/monitor_contention.sql",
-      "sha256": "6fe4e932710290f0be2f0aee1fab925849965deee02ac0141a69cf40647ce074",
+      "sha256": "af632fe5b4afbaf4460fe89cd6e59f57e2ab3591cf39b5099406c9607dcdb387",
       "symbols": [
         {
           "kind": "FUNCTION",
@@ -1998,12 +2166,8 @@
           "name": "_android_monitor_contention_chain_idx"
         },
         {
-          "kind": "VIEW",
+          "kind": "TABLE",
           "name": "_first_blocked_contention"
-        },
-        {
-          "kind": "VIEW",
-          "name": "_blocking_thread_state"
         },
         {
           "kind": "TABLE",
@@ -2135,7 +2299,7 @@
       "doc": " Copyright 2026 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License. ",
       "module": "android.process_state",
       "path": "src/trace_processor/perfetto_sql/stdlib/android/process_state.sql",
-      "sha256": "9fa33af67d03df777d66002c87d3aea23404435246280c27aaf05ee49bd2a144",
+      "sha256": "88816e5beef86cfa61988715b9c74a1c7704e5b49796c51f45308c820912d0a1",
       "symbols": [
         {
           "kind": "TABLE",
@@ -2146,8 +2310,24 @@
           "name": "_android_process_state_intervals"
         },
         {
+          "kind": "VIEW",
+          "name": "android_process_state_intervals"
+        },
+        {
           "kind": "TABLE",
           "name": "_android_process_state_concurrency"
+        },
+        {
+          "kind": "TABLE",
+          "name": "_android_process_capability_intervals"
+        },
+        {
+          "kind": "TABLE",
+          "name": "_android_process_capability_count"
+        },
+        {
+          "kind": "TABLE",
+          "name": "_android_process_oom_scores"
         }
       ]
     },
@@ -2203,8 +2383,12 @@
       "doc": "Copyright 2025 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
       "module": "android.screen_state",
       "path": "src/trace_processor/perfetto_sql/stdlib/android/screen_state.sql",
-      "sha256": "2dd298de247169719860e335d98e0d8ef4dda2f6da47100426507b14e415fe52",
+      "sha256": "d5eefa4a179fd4fb7dfbdd6294e24a8504bfc2a7a91c1297734bd9e4c02c1cdf",
       "symbols": [
+        {
+          "kind": "TABLE",
+          "name": "_android_screen_state_filled"
+        },
         {
           "kind": "TABLE",
           "name": "android_screen_state"
@@ -2283,7 +2467,7 @@
       "doc": " Copyright 2024 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
       "module": "android.startup.startup_breakdowns",
       "path": "src/trace_processor/perfetto_sql/stdlib/android/startup/startup_breakdowns.sql",
-      "sha256": "ea7ad10ffeded0bfa24a551c7cb030bf353f3931b54886b4df8277564b2cea19",
+      "sha256": "2eb01987533e1cd0c5ec9ad16707d2a6bd919e63deb43b3866f7f91a715ae12a",
       "symbols": [
         {
           "kind": "FUNCTION",
@@ -2307,15 +2491,11 @@
         },
         {
           "kind": "TABLE",
-          "name": "_startup_slices_breakdown"
+          "name": "_startup_flat_slices"
         },
         {
           "kind": "TABLE",
-          "name": "_startup_flat_slices_breakdown"
-        },
-        {
-          "kind": "TABLE",
-          "name": "_startup_thread_states_breakdown"
+          "name": "_startup_thread_states_and_slices_breakdown"
         },
         {
           "kind": "TABLE",
@@ -2339,7 +2519,7 @@
       "doc": " Copyright 2026 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
       "module": "android.startup.startup_mipmap",
       "path": "src/trace_processor/perfetto_sql/stdlib/android/startup/startup_mipmap.sql",
-      "sha256": "9f3bbdc31e6faff997f91e9eb256dd68efb6b4adbef212a81a7dee191a1538d0",
+      "sha256": "0bd04abc1571bec7f6791e056bc5bc9048f72bdc28a16bd001561a546a094d44",
       "symbols": [
         {
           "kind": "TABLE",
@@ -2351,10 +2531,10 @@
         },
         {
           "kind": "TABLE",
-          "name": "_mipmap_flat_slice_thread_states_and_slices"
+          "name": "_mipmap_startup_slice_raw"
         },
         {
-          "kind": "TABLE",
+          "kind": "VIEW",
           "name": "_mipmap_startup_slice"
         },
         {
@@ -2580,10 +2760,10 @@
       ]
     },
     {
-      "doc": " Copyright 2024 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License. ",
+      "doc": " Copyright 2024 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.  Table of suspended and awake slices.  Selects either the minimal or full ftrace source depending on what's available, marks suspended periods, and complements them to give awake periods: every machine with suspend slices is awake between them. The primary machine is awake throughout if it never suspended, since the trace starting and ending at all says it was awake. Other machines may have been asleep throughout, so nothing is known of them without suspend slices.",
       "module": "android.suspend",
       "path": "src/trace_processor/perfetto_sql/stdlib/android/suspend.sql",
-      "sha256": "2747925b566616eb09b7c07e951cbb8eca216c2fed1b6dda49535b65a8ccf73e",
+      "sha256": "4cba6ab3a8f88ddf622164c78a23a605f64bc244d96050c1d6bbb5aaf26f1ad9",
       "symbols": [
         {
           "kind": "TABLE",
@@ -2751,7 +2931,7 @@
       "doc": " Copyright 2024 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License. Android WindowManager (from android.windowmanager data source).",
       "module": "android.winscope.windowmanager",
       "path": "src/trace_processor/perfetto_sql/stdlib/android/winscope/windowmanager.sql",
-      "sha256": "140b2294719de92bcffd1f25d598042918f1679a3907efbf9a4df24df1bb6915",
+      "sha256": "17afa3c121e8ef7abd4dd1584c3714fc489de7e3560c44bf2a88515984bf73f4",
       "symbols": [
         {
           "kind": "VIEW",
@@ -2859,7 +3039,7 @@
       "doc": "Copyright 2023 The Chromium Authors Use of this source code is governed by a BSD-style license that can be found in the LICENSE file.",
       "module": "chrome.chrome_scrolls",
       "path": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
-      "sha256": "b15ac61b62019279cdcd841fd08c736a130a0287ebf0aa825b37ed3a2618d789",
+      "sha256": "039cbf22408316f3c5d8b9e26b35e31cf4e4734b81ad32a11bae8340a09727cb",
       "symbols": [
         {
           "kind": "TABLE",
@@ -2928,27 +3108,11 @@
       ]
     },
     {
-      "doc": "Copyright 2024 The Chromium Authors Use of this source code is governed by a BSD-style license that can be found in the LICENSE file. Finds the start timestamp for a given slice's descendant with a given name. If there are multiple descendants with a given name, the function will return the first one, so it's most useful when working with a timeline broken down into phases, where each subphase can happen only once.",
+      "doc": "Copyright 2024 The Chromium Authors Use of this source code is governed by a BSD-style license that can be found in the LICENSE file. All EventLatency slices.",
       "module": "chrome.event_latency",
       "path": "src/trace_processor/perfetto_sql/stdlib/chrome/event_latency.sql",
-      "sha256": "a76c2fe7ae2c4ce7395330b81f5b9d1bb6270a2a5ac4f96e5e9320259d47fe03",
+      "sha256": "68f99bed6144b9bb66c0bd92169d33912efe756d7af68d1dbbeed8023281441f",
       "symbols": [
-        {
-          "kind": "FUNCTION",
-          "name": "_descendant_slice_begin"
-        },
-        {
-          "kind": "FUNCTION",
-          "name": "_descendant_slice_end"
-        },
-        {
-          "kind": "FUNCTION",
-          "name": "_has_descendant_slice_with_name"
-        },
-        {
-          "kind": "FUNCTION",
-          "name": "_get_presentation_timestamp"
-        },
         {
           "kind": "TABLE",
           "name": "chrome_event_latencies"
@@ -3096,10 +3260,10 @@
       ]
     },
     {
-      "doc": "Copyright 2025 The Chromium Authors Use of this source code is governed by a BSD-style license that can be found in the LICENSE file.",
+      "doc": "Copyright 2025 The Chromium Authors Use of this source code is governed by a BSD-style license that can be found in the LICENSE file. LoadLine 2 benchmark stage, renderer subsystem, frame presentation, and JavaScript lifecycle tables. Required trace categories: blink.user_timing, navigation, loading, v8, devtools.timeline, disabled-by-default-v8.compile, cc, benchmark, toplevel, blink (plus sched for 'runnable' vs 'idle_wait' thread_state attribution). Assumes each story runs once per trace and analyses the renderer process that emits the story's finish mark.",
       "module": "chrome.loadline_2",
       "path": "src/trace_processor/perfetto_sql/stdlib/chrome/loadline_2.sql",
-      "sha256": "93b0dc94d220e2d10e9bafe273b05a725c98b7961f8bf364446b21f200f1ece2",
+      "sha256": "1dc84ebcce132bba43024f860e786a4f487a33957da293d497143ad72eebf43d",
       "symbols": [
         {
           "kind": "FUNCTION",
@@ -3164,6 +3328,62 @@
         {
           "kind": "TABLE",
           "name": "chrome_loadline2_stages"
+        },
+        {
+          "kind": "MACRO",
+          "name": "_chrome_loadline2_classify_renderer_slice"
+        },
+        {
+          "kind": "TABLE",
+          "name": "_chrome_loadline2_renderer_main_utid"
+        },
+        {
+          "kind": "TABLE",
+          "name": "_chrome_loadline2_cr_main_slices"
+        },
+        {
+          "kind": "INDEX",
+          "name": "_chrome_loadline2_cr_main_slices_id"
+        },
+        {
+          "kind": "TABLE",
+          "name": "_chrome_loadline2_cr_raw_intervals"
+        },
+        {
+          "kind": "TABLE",
+          "name": "_chrome_loadline2_cr_gaps"
+        },
+        {
+          "kind": "TABLE",
+          "name": "_chrome_loadline2_cr_thread_state"
+        },
+        {
+          "kind": "INDEX",
+          "name": "_chrome_loadline2_cr_gaps_id"
+        },
+        {
+          "kind": "INDEX",
+          "name": "_chrome_loadline2_cr_thread_state_id"
+        },
+        {
+          "kind": "TABLE",
+          "name": "chrome_loadline2_renderer_slices"
+        },
+        {
+          "kind": "TABLE",
+          "name": "chrome_loadline2_renderer_breakdown"
+        },
+        {
+          "kind": "TABLE",
+          "name": "chrome_loadline2_presentation_breakdown"
+        },
+        {
+          "kind": "TABLE",
+          "name": "chrome_loadline2_js_scripts"
+        },
+        {
+          "kind": "TABLE",
+          "name": "chrome_loadline2_js_script_slices"
         }
       ]
     },
@@ -3499,7 +3719,7 @@
       "doc": "Copyright 2026 The Chromium Authors Use of this source code is governed by a BSD-style license that can be found in the LICENSE file. Finds the timestamps and durations of sub-slices of 'ScrollJankV4' main slices with the given `sub_slice_names`.  If available (in newer Chrome versions), we associate sub-slices with the main slice based on the `scroll_jank_v4.result_id` argument. Otherwise (in older Chrome versions), we associate sub-slices with the main slice based on the `descendant_slice` operator instead. We prefer the former approach because it's more robust. See below for more details.  The returned table is guaranteed to contain at most one row for each 'ScrollJankV4' slice ID in `scroll_jank_v4_slice`.",
       "module": "chrome.scroll_jank_v4",
       "path": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank_v4.sql",
-      "sha256": "393dd9dbaebd5f0a03db407b7c27cc8521dfb9910663ed8fd83462775631dc44",
+      "sha256": "e7fa7a3ee3a850e620e9a99af83197db50382b979bd28945c38d33619215d493",
       "symbols": [
         {
           "kind": "MACRO",
@@ -4036,22 +4256,6 @@
       ]
     },
     {
-      "doc": " Copyright 2026 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
-      "module": "intervals.fill_gaps",
-      "path": "src/trace_processor/perfetto_sql/stdlib/intervals/fill_gaps.sql",
-      "sha256": "25eccb130c76af377dd9d3a8098c35212b9a0f348f29173f05612835efb09ba7",
-      "symbols": [
-        {
-          "kind": "MACRO",
-          "name": "__ifg_null"
-        },
-        {
-          "kind": "MACRO",
-          "name": "_intervals_fill_gaps"
-        }
-      ]
-    },
-    {
       "doc": " Copyright 2024 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License. sqlformat file off",
       "module": "intervals.intersect",
       "path": "src/trace_processor/perfetto_sql/stdlib/intervals/intersect.sql",
@@ -4187,7 +4391,7 @@
       "doc": " Copyright 2024 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
       "module": "linux.cpu.frequency",
       "path": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/frequency.sql",
-      "sha256": "ff3842a7e45f04da7bcd2886980f75bd66844fe55fc6733d578253ca657035e3",
+      "sha256": "8f5036eb54d90f331c028f8c4377105b0a4fe1e466eedb2c67661b543964c7b8",
       "symbols": [
         {
           "kind": "TABLE",
@@ -4407,7 +4611,7 @@
       "doc": " Copyright 2024 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
       "module": "linux.devfreq",
       "path": "src/trace_processor/perfetto_sql/stdlib/linux/devfreq.sql",
-      "sha256": "3f0e79712380e9d1fca8fb37f15ac14db3fe3d94a5690da8a819bca4b1f55a5b",
+      "sha256": "2c305f93b3be36448f2e661b67665b14e374b44b7000eb12dd7fc43367d6021b",
       "symbols": [
         {
           "kind": "FUNCTION",
@@ -4444,10 +4648,10 @@
       ]
     },
     {
-      "doc": " Copyright 2024 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the 'License'); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an 'AS IS' BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
+      "doc": " Copyright 2024 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the 'License'); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an 'AS IS' BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License. Of samples sharing a `ts` on one track, the last added gets the duration and the rest get `dur = 0`.",
       "module": "linux.memory.general",
       "path": "src/trace_processor/perfetto_sql/stdlib/linux/memory/general.sql",
-      "sha256": "5b3cb9cf33217fd5e7df76e9e2351be3a4ec18212a92d6ba1db15b03e0654f2f",
+      "sha256": "ddb77c80d26a35b1abd7794ed9d58eadd7d7d6ac0f3370dbd8b5cd60c40923e6",
       "symbols": [
         {
           "kind": "VIEW",
@@ -4475,7 +4679,7 @@
       "doc": " Copyright 2024 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the 'License'); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an 'AS IS' BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
       "module": "linux.memory.process",
       "path": "src/trace_processor/perfetto_sql/stdlib/linux/memory/process.sql",
-      "sha256": "b8d41193a44574446b96be45bbeb14e35cc74360872fad656850a694da7dab3f",
+      "sha256": "81c50eb1221d63c674a05939707ba2babb62e4f7424569a41d1e8eaca6f00d03",
       "symbols": [
         {
           "kind": "VIEW",
@@ -4755,7 +4959,7 @@
       "doc": " Copyright 2024 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License. @module prelude.after_eof.events Event data and slices for trace analysis.  This module provides tables and views for analyzing various types of events and slices including ftrace events, graphics frames, GPU events, and frame timeline information.",
       "module": "prelude.after_eof.events",
       "path": "src/trace_processor/perfetto_sql/stdlib/prelude/after_eof/events.sql",
-      "sha256": "2b088e6bb7c29614defef1e0c5856f21c4363113345bff4a05fd32af475c503f",
+      "sha256": "eb1ba9615a266bae3e0f19a569ad9db1e86a6d15a56c3976f70e77eb1d06744e",
       "symbols": [
         {
           "kind": "VIEW",
@@ -4923,7 +5127,7 @@
       "doc": " Copyright 2024 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License. @module prelude.after_eof.tracks Track infrastructure for organizing trace events.  This module provides the track concept and specialized track tables for organizing events by thread, process, CPU, and GPU contexts.",
       "module": "prelude.after_eof.tracks",
       "path": "src/trace_processor/perfetto_sql/stdlib/prelude/after_eof/tracks.sql",
-      "sha256": "73758f268351788cee1987fcf0d326ff8347f32284ad73ccabce141f34f4026a",
+      "sha256": "88de8337d043471f128ff7cade288ff90b0027fe5bc77e2c401e30416eff7632",
       "symbols": [
         {
           "kind": "VIEW",
@@ -4951,7 +5155,7 @@
       "doc": " Copyright 2024 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
       "module": "prelude.after_eof.views",
       "path": "src/trace_processor/perfetto_sql/stdlib/prelude/after_eof/views.sql",
-      "sha256": "e4311429b379789b82715a07228bfff215f69214dede04cbe5dbc73fefc4c2b1",
+      "sha256": "569160c1a6e06af913c95ee8b38646ea05dc54558d1bb2a09da50e08531984af",
       "symbols": [
         {
           "kind": "VIEW",
@@ -5199,11 +5403,15 @@
       "doc": " Copyright 2026 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License. Diagnostic stats and parser errors collected at trace time and during import. One row per (key, idx, machine_id, trace_id) combination.",
       "module": "prelude.before_eof.stats",
       "path": "src/trace_processor/perfetto_sql/stdlib/prelude/before_eof/stats.sql",
-      "sha256": "33c12322798d9957c491d3274681e841381468293687380f9ec280f48ffe19b8",
+      "sha256": "92348dfe5dc8abaf2e824fee3425af64fe5040c0ac095aa1a58a2e79a19829b4",
       "symbols": [
         {
           "kind": "VIEW",
           "name": "stats"
+        },
+        {
+          "kind": "VIEW",
+          "name": "stats_histogram_bucket"
         }
       ]
     },
@@ -5291,10 +5499,10 @@
       ]
     },
     {
-      "doc": " Copyright 2024 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License. TODO(altimin): `sched_humanly_readable_name` doesn't handle some corner cases which thread_state.ts handles (as complex strings manipulations in SQL are pretty painful), but they are pretty niche. Translates a single-letter scheduling state to a human-readable string.",
+      "doc": " Copyright 2024 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License. Translates a scheduling state to a human-readable string.",
       "module": "sched.states",
       "path": "src/trace_processor/perfetto_sql/stdlib/sched/states.sql",
-      "sha256": "2984bd73069e41e0aa3663b281225d50a38c9da08ea90f2f73da9fdba4654ab1",
+      "sha256": "1eb3e7df358e5c7f9848e37fdc9057d63cb47d97a87e3128c8bc390ce71a9518",
       "symbols": [
         {
           "kind": "FUNCTION",
@@ -5378,27 +5586,27 @@
       "doc": " Copyright 2024 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License. ",
       "module": "sched.thread_executing_span_with_slice",
       "path": "src/trace_processor/perfetto_sql/stdlib/sched/thread_executing_span_with_slice.sql",
-      "sha256": "d3a9d98019d14743e6b2b754c07cefca42af4d89c4a8eb3503f3b7d31f59d1d2",
+      "sha256": "6753784bf384aefb3326e181a41cfcdb4d24e8b46ea3346e58bd1f5e4faa5d51",
       "symbols": [
+        {
+          "kind": "TABLE",
+          "name": "_critical_path_frames"
+        },
+        {
+          "kind": "TABLE",
+          "name": "_critical_path_flat"
+        },
         {
           "kind": "TABLE",
           "name": "_critical_path_all"
         },
         {
-          "kind": "VIEW",
-          "name": "_span_thread_state_view"
-        },
-        {
-          "kind": "VIEW",
-          "name": "_span_slice_view"
+          "kind": "TABLE",
+          "name": "_thread_flat_slice_filled"
         },
         {
           "kind": "TABLE",
           "name": "_span_thread_state_slice"
-        },
-        {
-          "kind": "TABLE",
-          "name": "_critical_path_thread_state_slice_raw"
         },
         {
           "kind": "TABLE",
@@ -5427,18 +5635,30 @@
       ]
     },
     {
-      "doc": " Copyright 2023 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License. This module contains helpers for computing the thread-level parallelism counters, including how many threads were runnable at a given time and how many threads where running at a given point in time.",
+      "doc": " Copyright 2023 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License. This module contains helpers for computing the thread-level parallelism counters, including how many threads were runnable at a given time and how many threads where running at a given point in time. Each counter below starts at its machine's first interval and drops to 0 in every gap after that. Unfinished intervals (`dur = -1`) are extended to `trace_end() + 1`, so they are still counted at `trace_end()`.",
       "module": "sched.thread_level_parallelism",
       "path": "src/trace_processor/perfetto_sql/stdlib/sched/thread_level_parallelism.sql",
-      "sha256": "d6ea4f88df88dd1d2c5931353d6c3c186aeca30b28c89b477d4ab9283738de36",
+      "sha256": "b8365817e3777007a89c34baa0931b43901366616a3868dc780d64b9638585f9",
       "symbols": [
+        {
+          "kind": "TABLE",
+          "name": "_sched_runnable_thread_intervals"
+        },
         {
           "kind": "TABLE",
           "name": "sched_runnable_thread_count"
         },
         {
           "kind": "TABLE",
+          "name": "_sched_uninterruptible_sleep_thread_intervals"
+        },
+        {
+          "kind": "TABLE",
           "name": "sched_uninterruptible_sleep_thread_count"
+        },
+        {
+          "kind": "TABLE",
+          "name": "_sched_active_cpu_intervals"
         },
         {
           "kind": "TABLE",
@@ -5510,7 +5730,7 @@
       "doc": " Copyright 2024 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
       "module": "slices.cpu_time",
       "path": "src/trace_processor/perfetto_sql/stdlib/slices/cpu_time.sql",
-      "sha256": "bcffe6397a5378e08ef2dbe679b07a512b43e5e2b8e73f3bc70d8e1619ddfa7f",
+      "sha256": "b21fdf802facb3ea191ec2fab3162f9bc2c6b43dddf0acd53cceb41649ee57e6",
       "symbols": [
         {
           "kind": "TABLE",
@@ -5526,8 +5746,12 @@
       "doc": " Copyright 2023 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
       "module": "slices.flat_slices",
       "path": "src/trace_processor/perfetto_sql/stdlib/slices/flat_slices.sql",
-      "sha256": "f717388587d8647b9f37467074938ec3a1e2175bbda79d4ed92826a87e7ef7bb",
+      "sha256": "8fc3579e794a585cf782d0b2a22570694f18eba7d9ca14abcc2bd3cbb1c55dfa",
       "symbols": [
+        {
+          "kind": "TABLE",
+          "name": "_slice_flat_intervals"
+        },
         {
           "kind": "TABLE",
           "name": "_slice_flattened"
@@ -5614,7 +5838,7 @@
       "doc": " Copyright 2024 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
       "module": "slices.time_in_state",
       "path": "src/trace_processor/perfetto_sql/stdlib/slices/time_in_state.sql",
-      "sha256": "dfb1e3818109c1ca4e72a0bb4b20389a43768839fd53f944955bf645f6dd4d86",
+      "sha256": "8eee05f6f05ef33b16002cc609bd45c824ff79b33a520963d5f673cd1c6565bd",
       "symbols": [
         {
           "kind": "TABLE",
@@ -6110,8 +6334,16 @@
       "doc": " Copyright 2026 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  http://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
       "module": "wattson.aggregation",
       "path": "src/trace_processor/perfetto_sql/stdlib/wattson/aggregation.sql",
-      "sha256": "37cfdc76af964dc0eeaa2f7fa417549681f484a75098bec9fa2dcce873f72957",
+      "sha256": "9d72e42a610ef128c9d080427081d883985323cb9a4e95fcec6b90b3c07222f9",
       "symbols": [
+        {
+          "kind": "FUNCTION",
+          "name": "_wattson_window_active_mw_ns"
+        },
+        {
+          "kind": "MACRO",
+          "name": "_wattson_threads_summary"
+        },
         {
           "kind": "MACRO",
           "name": "_wattson_threads_aggregation"
@@ -6134,7 +6366,7 @@
       "doc": " Copyright 2024 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
       "module": "wattson.cpu.arm_dsu",
       "path": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu/arm_dsu.sql",
-      "sha256": "f2d420aef868b671709710e92136af720fc913641640e09804dc48acc6132f80",
+      "sha256": "c37f964a38805f7c0bdf1642530e12e722274423d91297b3e3c436400d7475d0",
       "symbols": [
         {
           "kind": "FUNCTION",
@@ -6162,7 +6394,7 @@
       "doc": " Copyright 2024 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
       "module": "wattson.cpu.estimates",
       "path": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu/estimates.sql",
-      "sha256": "8e1ac07e7333c7c20a4c3873a8166f510e720f963787a06ce4939647b0c1aae2",
+      "sha256": "479d447281d57ef605f13292e6e173a24cf7e01fb5a0f24f142de32f4891d104",
       "symbols": [
         {
           "kind": "MACRO",
@@ -6206,7 +6438,7 @@
       "doc": " Copyright 2024 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
       "module": "wattson.cpu.freq",
       "path": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu/freq.sql",
-      "sha256": "0f41c1ccd321c116209266b64bfae8df07059db8fab9a9241f4c5e7348780ef4",
+      "sha256": "d0509ad3dcc4741715beb253038fcaebc52202be422381f4ab6091cc0da56330",
       "symbols": [
         {
           "kind": "TABLE",
@@ -6218,7 +6450,7 @@
       "doc": " Copyright 2024 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
       "module": "wattson.cpu.freq_idle",
       "path": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu/freq_idle.sql",
-      "sha256": "6e354c7832509557dcf99c8afd067d0c6e73246a5c3c63be771192ae4dcc4aa5",
+      "sha256": "a79af1cda8894d6327d4cc00ec80cf0455f9e61950a51def999d7df41f886ade",
       "symbols": [
         {
           "kind": "TABLE",
@@ -6246,7 +6478,7 @@
       "doc": " Copyright 2024 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
       "module": "wattson.cpu.hotplug",
       "path": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu/hotplug.sql",
-      "sha256": "93bdb3eaced757e7b662bb86d51f14d103e7fb188d1a4a85ff0e1b5f361e7a09",
+      "sha256": "d5c9ccebacfb0ca85f66473d0507f64092b30cbb69f424545a09ac3d9f582239",
       "symbols": [
         {
           "kind": "TABLE",
@@ -6266,7 +6498,7 @@
       "doc": " Copyright 2024 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
       "module": "wattson.cpu.idle",
       "path": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu/idle.sql",
-      "sha256": "893f4f27f1febaf3c927cd9b71678a430aa57ec918296d9dfa3d61a18401a3d6",
+      "sha256": "9863e5f1f86b11bef7b87189a1b2251a181179a923049a8dbe60ac3ca4013a48",
       "symbols": [
         {
           "kind": "TABLE",
@@ -6294,7 +6526,7 @@
       "doc": " Copyright 2024 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
       "module": "wattson.cpu.pivot",
       "path": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu/pivot.sql",
-      "sha256": "c531cb56e7646b76538f0360caebeb5dfe4eaa89fe9bd723015c0a22312f976a",
+      "sha256": "c2f35aa505000604d31661cbf1293a5a70a9c853e3ff75a6332044f1e351fedc",
       "symbols": [
         {
           "kind": "TABLE",
@@ -6302,7 +6534,7 @@
         },
         {
           "kind": "TABLE",
-          "name": "_w_cpu_slices"
+          "name": "_w_config_reps"
         },
         {
           "kind": "TABLE",
@@ -6319,6 +6551,18 @@
         {
           "kind": "VIEW",
           "name": "_w_independent_cpus_calc"
+        },
+        {
+          "kind": "TABLE",
+          "name": "_cpu_dep_class"
+        },
+        {
+          "kind": "TABLE",
+          "name": "_cpu_dep_rep_row"
+        },
+        {
+          "kind": "TABLE",
+          "name": "_cpu_dep_votes"
         },
         {
           "kind": "VIEW",
@@ -6390,7 +6634,7 @@
       "doc": " Copyright 2024 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
       "module": "wattson.curves.utils",
       "path": "src/trace_processor/perfetto_sql/stdlib/wattson/curves/utils.sql",
-      "sha256": "8bbc07a9ca78d4ada928a90c8de31bdefb937ba06552c7bf4575c0fe61b7f647",
+      "sha256": "ca825af1d707f2d3cb1f14a7a8572a40c06f7d41689efd92639ac9e57839ba33",
       "symbols": [
         {
           "kind": "TABLE",
@@ -6482,7 +6726,7 @@
       "doc": " Copyright 2024 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
       "module": "wattson.device_infos",
       "path": "src/trace_processor/perfetto_sql/stdlib/wattson/device_infos.sql",
-      "sha256": "4fa73be62160b1b30fbbbd293d185db880d867c0571d3897b9755b40a6743b81",
+      "sha256": "24d51682cfcac0b7aed0a9a66a7b84fa728ee2b81390b331836e0e135995bae3",
       "symbols": [
         {
           "kind": "TABLE",
@@ -6594,7 +6838,7 @@
       "doc": " Copyright 2025 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
       "module": "wattson.gpu.freq_idle",
       "path": "src/trace_processor/perfetto_sql/stdlib/wattson/gpu/freq_idle.sql",
-      "sha256": "86a1039c8b372218c6339047e36738991738dd4b4d23bff455e73b30f684844e",
+      "sha256": "631bc9948edcd5f6a2ffd01289771cb547ec798d28465a4849ae0d3e9583cbb0",
       "symbols": [
         {
           "kind": "TABLE",
@@ -6626,7 +6870,7 @@
       "doc": " Copyright 2025 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
       "module": "wattson.tasks.attribution",
       "path": "src/trace_processor/perfetto_sql/stdlib/wattson/tasks/attribution.sql",
-      "sha256": "6f1bac9c5cfdfdf71db5d96ec5ee5e117d57afe0dcbad5da2814521600c56b1f",
+      "sha256": "0f98d9be7b3115f9ac8e7d767c973dfb5a17a63e37a5520c04d742bc0df89cce",
       "symbols": [
         {
           "kind": "TABLE",
@@ -6690,7 +6934,7 @@
       "doc": " Copyright 2026 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
       "module": "wattson.tasks.gpu_tasks",
       "path": "src/trace_processor/perfetto_sql/stdlib/wattson/tasks/gpu_tasks.sql",
-      "sha256": "7b7ec5953271e9c51a8533f4a52a7279456f6eb08d32fce63fa26dc19223063e",
+      "sha256": "ab9a6e0b84fb1c3e747a97e213784fa226c3ff53b8503312f72d98da03d4c283",
       "symbols": [
         {
           "kind": "TABLE",
@@ -6706,7 +6950,7 @@
       "doc": " Copyright 2024 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
       "module": "wattson.tasks.idle_transitions_attribution",
       "path": "src/trace_processor/perfetto_sql/stdlib/wattson/tasks/idle_transitions_attribution.sql",
-      "sha256": "20f333656c1f3b0bffd5e58a023be4296ae81915c1fa0bea883f6a1d6f31e55d",
+      "sha256": "b73291961486a4d84a3a37f81b1d9e1f79b0088211097d08a87acf7492fa844f",
       "symbols": [
         {
           "kind": "TABLE",
@@ -6715,6 +6959,18 @@
         {
           "kind": "TABLE",
           "name": "_ii_idle_tasks"
+        },
+        {
+          "kind": "TABLE",
+          "name": "_ii_first_swapper_slice"
+        },
+        {
+          "kind": "TABLE",
+          "name": "_ii_first_non_swapper_slice"
+        },
+        {
+          "kind": "TABLE",
+          "name": "_ii_last_swapper_slice"
         },
         {
           "kind": "TABLE",
@@ -6734,7 +6990,7 @@
       "doc": " Copyright 2024 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
       "module": "wattson.tasks.task_slices",
       "path": "src/trace_processor/perfetto_sql/stdlib/wattson/tasks/task_slices.sql",
-      "sha256": "4b42440d532ae282aa94279cc25d19370b27f17ec0d9e9b3d00736ffd58f2a6a",
+      "sha256": "1b6548590cd56c0fe522eb742ec963cc3b9811f255ae35195926543b297b4c56",
       "symbols": [
         {
           "kind": "TABLE",
@@ -6745,7 +7001,11 @@
           "name": "_task_wo_irq_infos"
         },
         {
-          "kind": "VIEW",
+          "kind": "TABLE",
+          "name": "_hard_irq_flattened_ids"
+        },
+        {
+          "kind": "TABLE",
           "name": "_hard_irq_flattened_slices"
         },
         {
@@ -6753,7 +7013,7 @@
           "name": "_soft_irq_slices"
         },
         {
-          "kind": "VIEW",
+          "kind": "TABLE",
           "name": "_all_irqs_flattened_slices"
         },
         {
@@ -6786,6 +7046,10 @@
         },
         {
           "kind": "TABLE",
+          "name": "_wattson_swapper_gaps"
+        },
+        {
+          "kind": "TABLE",
           "name": "_wattson_task_slices"
         }
       ]
@@ -6807,10 +7071,10 @@
       ]
     },
     {
-      "doc": " Copyright 2026 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License. Creates TPU freq counter and cluster based off of slices (gapless from trace_start to trace_end)",
+      "doc": " Copyright 2026 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License. Creates TPU freq counter and cluster based off of slices (gapless from trace_start to trace_end, 0 where no DVFS event defines it) A device without a TPU has no DVFS events, and so no TPU frequency at all.",
       "module": "wattson.tpu.freq_idle",
       "path": "src/trace_processor/perfetto_sql/stdlib/wattson/tpu/freq_idle.sql",
-      "sha256": "5bb250fbb0c7ef041a4bf4d9235454d88ba9898bfb2f3fe9276e4237924f4419",
+      "sha256": "70831bab6145c8c360665417261d89d2adf2b5ed9d93085ef72c1dd9c86e038f",
       "symbols": [
         {
           "kind": "TABLE",
@@ -6886,7 +7150,7 @@
       "doc": " Copyright 2025 The Android Open Source Project  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at  https://www.apache.org/licenses/LICENSE-2.0  Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License. Creates slice that defines the user inserted Wattson markers. This table will provide the proper Wattson markers slice if user inserts only one pair of Wattson markers, which is the pre-defined agreement.",
       "module": "wattson.utils",
       "path": "src/trace_processor/perfetto_sql/stdlib/wattson/utils.sql",
-      "sha256": "e4ea1f391ccb83e8d8f5f3619fb327784e5675d10ebf06f0401526bd2f55d6b1",
+      "sha256": "ae0d95383472c4fe59c3301dd55c765386c49c5cdf9e4a30d907a3044e7d6acd",
       "symbols": [
         {
           "kind": "TABLE",
@@ -6899,6 +7163,10 @@
         {
           "kind": "MACRO",
           "name": "_dsu_dep"
+        },
+        {
+          "kind": "MACRO",
+          "name": "_prefer_external_table"
         },
         {
           "kind": "MACRO",
@@ -6942,6 +7210,10 @@
         },
         {
           "kind": "MACRO",
+          "name": "_is_cpu_running"
+        },
+        {
+          "kind": "MACRO",
           "name": "_cpu_state_cpu_shift"
         },
         {
@@ -6980,7 +7252,7 @@
     }
   ],
   "parse_warnings": [],
-  "revision": "1e9c61e9844affd7dccd3d42d9ea9f3a3d10cf6d",
+  "revision": "29152f8a351a694abdb6c67cda65084d319b808a",
   "schema_version": 1,
-  "stdlib_tree": "5a9a1eb9ef4de45444fa2445820405456215c01e"
+  "stdlib_tree": "6efbf40e33f16491d1a03dd5fb62feb6f106adc3"
 }

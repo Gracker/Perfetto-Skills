@@ -1,13 +1,13 @@
 {
   "fixture_manifest_source": "backend/skills/public-fixtures.yaml",
   "official_perfetto": {
-    "commit": "1e9c61e9844affd7dccd3d42d9ea9f3a3d10cf6d",
+    "commit": "66737606c948d6c46aa14f72d62254b7b98e1c63",
     "official_skill_reference": "ai/skills/perfetto/SKILL-template.md",
     "official_skill_role": "gap_check_only",
     "repository": "https://github.com/google/perfetto",
     "rpc_api_version": 14,
     "stdlib_tree": "5a9a1eb9ef4de45444fa2445820405456215c01e",
-    "tag": "v59.1"
+    "tag": "v59.2"
   },
   "pipeline_docs": [],
   "pipeline_teaching": {
@@ -20,9 +20,11 @@
       "ANDROID_VIEW_STANDARD_BLAST": "S02_AOSP_STANDARD",
       "ANDROID_VIEW_STANDARD_LEGACY": "S02_AOSP_STANDARD",
       "ANGLE_GLES_VULKAN": "S08_NATIVE_GRAPHICS",
+      "AOSP_STANDARD": "S02_AOSP_STANDARD",
       "CAMERA_PIPELINE": "S11_CAMERA",
       "CHROME_BROWSER_VIZ": "S16_CHROMIUM_BROWSER",
       "COMPOSE_STANDARD": "S02_AOSP_STANDARD",
+      "FLUTTER_SURFACEVIEW": "S10_FLUTTER",
       "FLUTTER_SURFACEVIEW_IMPELLER": "S10_FLUTTER",
       "FLUTTER_SURFACEVIEW_SKIA": "S10_FLUTTER",
       "FLUTTER_TEXTUREVIEW": "S10_FLUTTER",
@@ -34,11 +36,13 @@
       "RN_OLD_ARCH_HWUI": "S14_REACT_NATIVE",
       "RN_SKIA_RENDERER": "S14_REACT_NATIVE",
       "SOFTWARE_COMPOSITING": "S01_OVERVIEW",
+      "SURFACEVIEW": "S03_SURFACEVIEW",
       "SURFACEVIEW_BLAST": "S03_SURFACEVIEW",
       "SURFACE_CONTROL_API": "S07_SOFTWARE_OFFSCREEN",
       "TEXTUREVIEW_STANDARD": "S04_TEXTUREVIEW",
       "VARIABLE_REFRESH_RATE": "S01_OVERVIEW",
       "VIDEO_OVERLAY_HWC": "S12_VIDEO_OVERLAY_HWC",
+      "VIDEO_PLAYBACK": "S12_VIDEO_OVERLAY_HWC",
       "VULKAN_NATIVE": "S08_NATIVE_GRAPHICS",
       "WEBVIEW_GL_FUNCTOR": "S09_WEBVIEW",
       "WEBVIEW_SURFACEVIEW_WRAPPER": "S09_WEBVIEW",
@@ -63,15 +67,15 @@
       "S16_CHROMIUM_BROWSER"
     ],
     "source_path": "backend/skills/pipelines/index.yaml",
-    "source_sha256": "95daa11fd5f562109953d1d312994489abee14d53c526e5f840b85544ae84c23"
+    "source_sha256": "67eed1bcf4cb28e725c94300d9c3a11fcf2493ec9a1bec06a7b2a626722c5624"
   },
   "public_skill": "perfetto-performance-analysis",
   "runtime_perfetto": {
-    "reported_version": "v59.1",
+    "reported_version": "v59.2",
     "repository": "https://github.com/google/perfetto",
-    "revision": "1e9c61e9844affd7dccd3d42d9ea9f3a3d10cf6d",
+    "revision": "29152f8a351a694abdb6c67cda65084d319b808a",
     "rpc_api_version": 14,
-    "stdlib_tree": "5a9a1eb9ef4de45444fa2445820405456215c01e"
+    "stdlib_tree": "6efbf40e33f16491d1a03dd5fb62feb6f106adc3"
   },
   "schema_version": 1,
   "skills": [
@@ -153,7 +157,7 @@
       "name": "android_heap_graph_class_growth",
       "runtime_type": "atomic",
       "source_path": "backend/skills/atomic/android_heap_graph_class_growth.skill.yaml",
-      "source_sha256": "7f3005702a7a0b160c86748bb1b535119fb9647f5d1bfa60496bf33c11551a55",
+      "source_sha256": "40b459de42bfa853710336f7f47aec2fe849028924a67ebb23858b458a589858",
       "tier": "B",
       "version": "1.0",
       "workflow": "memory"
@@ -165,7 +169,7 @@
       "name": "android_heap_graph_leak_candidates",
       "runtime_type": "atomic",
       "source_path": "backend/skills/atomic/android_heap_graph_leak_candidates.skill.yaml",
-      "source_sha256": "e2af69bca6b92ed9ca91e615637c3e86b5fc9daba767af5db4f2ef7225f98f20",
+      "source_sha256": "c41f0120b9b755668072774b21de95a9e92de6717518aeebbb447c4fceab13c0",
       "tier": "A",
       "version": "1.1",
       "workflow": "memory"
@@ -177,7 +181,7 @@
       "name": "android_heap_graph_summary",
       "runtime_type": "atomic",
       "source_path": "backend/skills/atomic/android_heap_graph_summary.skill.yaml",
-      "source_sha256": "de6251b10137d1d773f7eef2c440c14fbe12fc4312d3dee7872e20ec632eb0e8",
+      "source_sha256": "f5350626d3f1c9d6f557b8b28012f94a39bdc438f4068e29b6fe3190c8a73bb4",
       "tier": "B",
       "version": "1.1",
       "workflow": "memory"
@@ -225,7 +229,7 @@
       "name": "android_process_state_residency",
       "runtime_type": "atomic",
       "source_path": "backend/skills/atomic/android_process_state_residency.skill.yaml",
-      "source_sha256": "226abdc8bd617a35c5005014a5020538455aa88290a2d96fa911645bbb2387b1",
+      "source_sha256": "fc2ade57e258c7a73f1bf2b9db64bfde546a14c1da8e18acddbfac65603bb8a3",
       "tier": "B",
       "version": "1.1",
       "workflow": "memory"
@@ -617,7 +621,7 @@
       "name": "consumer_jank_detection",
       "runtime_type": "atomic",
       "source_path": "backend/skills/atomic/consumer_jank_detection.skill.yaml",
-      "source_sha256": "1cabbcaffac2059d6095ba3df586dcd0990a0a9879057a8e8d44f7c3bf3756fc",
+      "source_sha256": "ac3d4d860b931680d35242d13c0c406d5c5f51d5a908725f4f80130a9f622bfa",
       "tier": "A",
       "version": "1.2",
       "workflow": "scrolling"
@@ -975,7 +979,7 @@
       "name": "flutter_scrolling_analysis",
       "runtime_type": "composite",
       "source_path": "backend/skills/composite/flutter_scrolling_analysis.skill.yaml",
-      "source_sha256": "1f345fc088535bbce0d3edac849ed979ebf199178b142f2f24cc08d716a5a5f0",
+      "source_sha256": "bc1a9d090640264149bc238944236a8eb8f3553859be2e91b54923b49f92a6b4",
       "tier": "S",
       "version": "1.2",
       "workflow": "frameworks-games"
@@ -1035,7 +1039,7 @@
       "name": "frame_production_gap",
       "runtime_type": "composite",
       "source_path": "backend/skills/atomic/frame_production_gap.skill.yaml",
-      "source_sha256": "221c153dbac8c5a1a4efd28a5c917e2ab50b05b1f9d7f87eab25292fd01ddff0",
+      "source_sha256": "103da5d1b61303209c3b80ca8d1dc120063e65d708967f4bf3ca1fd62cef18b6",
       "tier": "A",
       "version": "1.1",
       "workflow": "scrolling"
@@ -1190,7 +1194,7 @@
       "name": "gpu_metrics",
       "runtime_type": "atomic",
       "source_path": "backend/skills/atomic/gpu_metrics.skill.yaml",
-      "source_sha256": "80fe51882560c325dcd072ed62a0c07db6b43a2fdf215b072b366077ec1fbf51",
+      "source_sha256": "71bd759c1a90cfe6fde88b3906c27dc1ebc64dea33be751e5e07ae346935ccf1",
       "tier": "A",
       "version": "1.0",
       "workflow": "gpu-rendering"
@@ -1795,7 +1799,7 @@
       "pipeline_id": "ANDROID_VIEW_STANDARD_BLAST",
       "runtime_type": "pipeline_definition",
       "source_path": "backend/skills/pipelines/android_view_standard_blast.skill.yaml",
-      "source_sha256": "90083492ccbb0d1f041905753b9cef1c896d1d71e6ccf2839551a80620ba61e0",
+      "source_sha256": "9ece4eb7f323d02ab09a9343925e5ee8490a0e7b63be91c1b958f1bc9469bb21",
       "version": "1.0",
       "workflow": "rendering-pipeline"
     },
@@ -1807,7 +1811,7 @@
       "pipeline_id": "ANDROID_VIEW_STANDARD_LEGACY",
       "runtime_type": "pipeline_definition",
       "source_path": "backend/skills/pipelines/android_view_standard_legacy.skill.yaml",
-      "source_sha256": "d8fe546bae8598f1219b54726508d49b14987a39b00eefea27cc12c606be3310",
+      "source_sha256": "5fcdb505d0195faace5ed8bceafc905ab5470b9a6331073e610921350668979a",
       "version": "1.0",
       "workflow": "rendering-pipeline"
     },
@@ -1825,13 +1829,25 @@
     },
     {
       "category": "rendering",
+      "destination": "references/generated/skills/pipeline_aosp_standard.md",
+      "disposition": "exported",
+      "name": "pipeline_aosp_standard",
+      "pipeline_id": "AOSP_STANDARD",
+      "runtime_type": "pipeline_definition",
+      "source_path": "backend/skills/pipelines/aosp_standard.skill.yaml",
+      "source_sha256": "8ef4f43a6a98deea421e0b24b16be99678ef37ac2c9f391d05daf830b9fbed56",
+      "version": "1.0",
+      "workflow": "rendering-pipeline"
+    },
+    {
+      "category": "rendering",
       "destination": "references/generated/skills/pipeline_camera_pipeline.md",
       "disposition": "exported",
       "name": "pipeline_camera_pipeline",
       "pipeline_id": "CAMERA_PIPELINE",
       "runtime_type": "pipeline_definition",
       "source_path": "backend/skills/pipelines/camera_pipeline.skill.yaml",
-      "source_sha256": "bbc49adbaa0fe539e83eb44f5212389a3865881856cf221571a82003264c777e",
+      "source_sha256": "dfd03d55255b61023ee1c0b4d7c285b6d532ca774e6c5dd05674bbece33510d4",
       "version": "1.0",
       "workflow": "rendering-pipeline"
     },
@@ -1856,6 +1872,18 @@
       "runtime_type": "pipeline_definition",
       "source_path": "backend/skills/pipelines/compose_standard.skill.yaml",
       "source_sha256": "180dc9350e5d5388811a4929d7be035ed98364c2a7db912d67c9eb0969750b8c",
+      "version": "1.0",
+      "workflow": "rendering-pipeline"
+    },
+    {
+      "category": "rendering",
+      "destination": "references/generated/skills/pipeline_flutter_surfaceview.md",
+      "disposition": "exported",
+      "name": "pipeline_flutter_surfaceview",
+      "pipeline_id": "FLUTTER_SURFACEVIEW",
+      "runtime_type": "pipeline_definition",
+      "source_path": "backend/skills/pipelines/flutter_surfaceview.skill.yaml",
+      "source_sha256": "99b1980f20e4b3781d8ec326ead8b82d72fc8e2dfa4ed145c51dad00632763ac",
       "version": "1.0",
       "workflow": "rendering-pipeline"
     },
@@ -2017,6 +2045,18 @@
     },
     {
       "category": "rendering",
+      "destination": "references/generated/skills/pipeline_surfaceview.md",
+      "disposition": "exported",
+      "name": "pipeline_surfaceview",
+      "pipeline_id": "SURFACEVIEW",
+      "runtime_type": "pipeline_definition",
+      "source_path": "backend/skills/pipelines/surfaceview.skill.yaml",
+      "source_sha256": "7288ad8e6d68dffa275589ff13b4c9a0c229dcb1d745194365090f6466849a37",
+      "version": "1.0",
+      "workflow": "rendering-pipeline"
+    },
+    {
+      "category": "rendering",
       "destination": "references/generated/skills/pipeline_surfaceview_blast.md",
       "disposition": "exported",
       "name": "pipeline_surfaceview_blast",
@@ -2059,7 +2099,19 @@
       "pipeline_id": "VIDEO_OVERLAY_HWC",
       "runtime_type": "pipeline_definition",
       "source_path": "backend/skills/pipelines/video_overlay_hwc.skill.yaml",
-      "source_sha256": "a2e1f81a3b08c5ad9a10a8bf8975129754d0ad9832c3c58d345da55a5fc21092",
+      "source_sha256": "cdf52ce5a6ae64a4a70b56402994d7b4a5893f578840ce7049860b54d1f3d951",
+      "version": "1.0",
+      "workflow": "rendering-pipeline"
+    },
+    {
+      "category": "rendering",
+      "destination": "references/generated/skills/pipeline_video_playback.md",
+      "disposition": "exported",
+      "name": "pipeline_video_playback",
+      "pipeline_id": "VIDEO_PLAYBACK",
+      "runtime_type": "pipeline_definition",
+      "source_path": "backend/skills/pipelines/video_playback.skill.yaml",
+      "source_sha256": "48c118e271b736ecc90c30c3bf8849e9705f24e7205cc78c94cf2aa6554ffa61",
       "version": "1.0",
       "workflow": "rendering-pipeline"
     },
@@ -2165,7 +2217,7 @@
       "name": "present_fence_timing",
       "runtime_type": "atomic",
       "source_path": "backend/skills/atomic/present_fence_timing.skill.yaml",
-      "source_sha256": "9e5adfaae742b5ab37687acc966a57565c867df82c5a3c63c794d89bf486b258",
+      "source_sha256": "10b97eb7befeb22eb6bbecffde0247df0ad4d74d2b781bfcc26441f3367aa93e",
       "tier": "B",
       "version": "1.0",
       "workflow": "gpu-rendering"
@@ -2237,9 +2289,9 @@
       "name": "rendering_pipeline_detection",
       "runtime_type": "composite",
       "source_path": "backend/skills/atomic/rendering_pipeline_detection.skill.yaml",
-      "source_sha256": "bdb32cee14ce0f8f258001d34bdb35cc39cc71fb98757a956e28b913c1064b73",
+      "source_sha256": "182b5f8be57c3813733568e74008cb4d47a7ae7763bcb5dfbfe81c2bfbb79aa2",
       "tier": "S",
-      "version": "4.0",
+      "version": "5.0",
       "workflow": "rendering-pipeline"
     },
     {
@@ -2391,7 +2443,7 @@
       "name": "scrolling_analysis",
       "runtime_type": "composite",
       "source_path": "backend/skills/composite/scrolling_analysis.skill.yaml",
-      "source_sha256": "7b6db2bdf39a9b8588e3dbec921991ced81edd6d9a6d7426184f2b1a7d9a3c5a",
+      "source_sha256": "c8fa8d9388bb239f0a86f35669ebe6c6c70f8b1cc8e13bdd22531b1fa4a1668f",
       "tier": "S",
       "version": "2.2",
       "workflow": "scrolling"
@@ -2451,7 +2503,7 @@
       "name": "startup_analysis",
       "runtime_type": "composite",
       "source_path": "backend/skills/composite/startup_analysis.skill.yaml",
-      "source_sha256": "fbb6a5c9ba8f80708711920c0134c884175668348635915fa66f38d462d44d93",
+      "source_sha256": "f1db20fbe92a630f049e094ce31ac82e2bd6959658a1fd2350cdff6eff9f37c8",
       "tier": "S",
       "version": "1.0",
       "workflow": "startup"
@@ -2547,7 +2599,7 @@
       "name": "startup_events_in_range",
       "runtime_type": "atomic",
       "source_path": "backend/skills/atomic/startup_events_in_range.skill.yaml",
-      "source_sha256": "84b7f55d58f5678da0404e8beb352a6d2fef99d23643891c09f5cc09abbf735d",
+      "source_sha256": "d18b40a771126f6f1c763132777176b3b2ed839052dba01b332888d3383756b3",
       "tier": "A",
       "version": "1.0",
       "workflow": "startup"
@@ -2714,7 +2766,7 @@
       "name": "surfaceflinger_analysis",
       "runtime_type": "composite",
       "source_path": "backend/skills/composite/surfaceflinger_analysis.skill.yaml",
-      "source_sha256": "4d6e1ad9bf86293bfb2b3488cd30b3ff6d382e7560b18a6923e32b2150de4e27",
+      "source_sha256": "a794835994fbefb7b094d38dec6a447e5c5c3229d7e61937ddc1ce792b3653dd",
       "tier": "S",
       "version": "3.0",
       "workflow": "gpu-rendering"
@@ -2901,7 +2953,7 @@
       "name": "thread_system_summary_in_range",
       "runtime_type": "atomic",
       "source_path": "backend/skills/atomic/thread_system_summary_in_range.skill.yaml",
-      "source_sha256": "e6358509d8a9a3186ecf03f06c455ee186afe0bab18fb1b34f58173e2ac3584a",
+      "source_sha256": "9d692a4bd1145d6fc1e2aa3c2f797d801f5d4ec12b48be553970d629b539fc06",
       "tier": "B",
       "version": "1.2",
       "workflow": "cpu-scheduling"
@@ -2973,7 +3025,7 @@
       "name": "vsync_config",
       "runtime_type": "atomic",
       "source_path": "backend/skills/atomic/vsync_config.skill.yaml",
-      "source_sha256": "858c68177948578c7ae8c5322363a3a413fa92c30afdf297fc3bd64f41a80bef",
+      "source_sha256": "70dde981c9e1419f313fa5afc605115e10f4b4acc4cffc13b945673151f61d0a",
       "tier": "B",
       "version": "1.0",
       "workflow": "scrolling"
@@ -2985,7 +3037,7 @@
       "name": "vsync_period_detection",
       "runtime_type": "atomic",
       "source_path": "backend/skills/atomic/vsync_period_detection.skill.yaml",
-      "source_sha256": "3e6fef81b5490d36eb957296b47334e49b8c55adb5509d01ad7dae8765c6bec1",
+      "source_sha256": "bc6d252098fae01ef88bf0a09c4a47cebfd6b4d8793de3aeaabc983a7deae16e",
       "tier": "B",
       "version": "1.0.0",
       "workflow": "scrolling"
@@ -3069,7 +3121,7 @@
       "name": "webview_drawfunctor_jank_chain",
       "runtime_type": "composite",
       "source_path": "backend/skills/composite/webview_drawfunctor_jank_chain.skill.yaml",
-      "source_sha256": "f955143f2e4366b68abd38648cac6d652dbd08240aecca385340a151f984ca93",
+      "source_sha256": "9a4f57e03a4b9d5b87c89e9d05046d4520832b43bcd747d37309589b207bd6ef",
       "tier": "A",
       "version": "1.0",
       "workflow": "io-network-media"
@@ -3099,10 +3151,10 @@
     }
   ],
   "source": {
-    "commit": "f010de093f5aef46c9baa5c00604f6e4140cfee5",
+    "commit": "cc517b254471cbcf3d3e9b204142bb7929dc6423",
     "dirty": false,
     "policy_path": "backend/skills/public-export.yaml",
-    "policy_sha256": "7172b9845e93bb12855aa9dc51c92cf82d05253f5f013e49bef03e976040486d",
+    "policy_sha256": "59987d2b507a844f805d538c6a48d7725e32d271779dd87b893c4226c114cefa",
     "repository": "https://github.com/Gracker/SmartPerfetto"
   },
   "sql_fragments": [
@@ -3266,7 +3318,7 @@
       "destination": "references/generated/runtime/fragments/main_thread_work.sql",
       "disposition": "exported",
       "source_path": "backend/skills/fragments/main_thread_work.sql",
-      "source_sha256": "dba7758c0c8c29ccf1d027690251f5985beb4f3a46a9b24efdff87f406160d38"
+      "source_sha256": "9024c9208283416a25bb3bebd15182c0f21a4cb9134d10d5f5ab6c7a1427cc10"
     },
     {
       "destination": "references/generated/runtime/fragments/main_thread_work_cadence.sql",
@@ -3296,7 +3348,7 @@
       "destination": "references/generated/runtime/fragments/process_state_scoped_intervals.sql",
       "disposition": "exported",
       "source_path": "backend/skills/fragments/process_state_scoped_intervals.sql",
-      "source_sha256": "e1259d4744754109389cc50fe96e8c95d09a09c9b25f32d258fafaa2462fb498"
+      "source_sha256": "c363e37e2e35fe33c3dc3868533fa8b74020762b2e565fd80e5b33daca220ed8"
     },
     {
       "destination": "references/generated/runtime/fragments/root_cause_sample_cap.sql",
@@ -3333,6 +3385,18 @@
       "disposition": "exported",
       "source_path": "backend/skills/fragments/scene_screen_facts.sql",
       "source_sha256": "e064d74cd1501151bf0dadebddabc3ac0ca8868f0ecf6677e10fa74e418bf866"
+    },
+    {
+      "destination": "references/generated/runtime/fragments/scoped_panel_counter.sql",
+      "disposition": "exported",
+      "source_path": "backend/skills/fragments/scoped_panel_counter.sql",
+      "source_sha256": "96eb4083927badb56d0d1e9f665fd2b90b8744ad42b95efb5799357a33b61795"
+    },
+    {
+      "destination": "references/generated/runtime/fragments/scrolling_frame_system_spans.sql",
+      "disposition": "exported",
+      "source_path": "backend/skills/fragments/scrolling_frame_system_spans.sql",
+      "source_sha256": "04c27d29c2af0b9f6307c0a8c41faf8f8464cdc8e471c596d7d21f2e6ace14fd"
     },
     {
       "disposition": "product-only",
@@ -3422,13 +3486,13 @@
       "destination": "references/generated/runtime/fragments/system_cpu_frequency_spans.sql",
       "disposition": "exported",
       "source_path": "backend/skills/fragments/system_cpu_frequency_spans.sql",
-      "source_sha256": "90cb9ee6db913c6c9dd78fbcf7048a7033489fb884bdbba45175dc697c9e4acc"
+      "source_sha256": "f539312f5c62075fed981a1a282d90a3512764ee9b921d0cc7f2e4d6224ad6f8"
     },
     {
       "destination": "references/generated/runtime/fragments/system_sched_spans.sql",
       "disposition": "exported",
       "source_path": "backend/skills/fragments/system_sched_spans.sql",
-      "source_sha256": "06777e61237b61b3318f9fa40c2714e1b08648d6773844d8ab6c4f1d12ee9184"
+      "source_sha256": "3617ad4ecff5e81ffdafded1d0d326aebbcbc0cee5262c341e20c780503be3cf"
     },
     {
       "destination": "references/generated/runtime/fragments/system_target_threads.sql",
@@ -3440,7 +3504,7 @@
       "destination": "references/generated/runtime/fragments/system_thread_state_spans.sql",
       "disposition": "exported",
       "source_path": "backend/skills/fragments/system_thread_state_spans.sql",
-      "source_sha256": "9731dae208d19f0f96bd0faaa948d92e4be07936331ccc5eb6de57f46b370a53"
+      "source_sha256": "769578e4278d43d4bd1cb30a995c02e0da4b36b186d2931d6effb588a0de3bbc"
     },
     {
       "destination": "references/generated/runtime/fragments/target_threads.sql",
@@ -3488,7 +3552,7 @@
       "destination": "references/generated/runtime/fragments/vsync_config.sql",
       "disposition": "exported",
       "source_path": "backend/skills/fragments/vsync_config.sql",
-      "source_sha256": "96a6e07816d67db7ac8db23c91406a6abca0b42c314c66a06843dbbf57d0faa5"
+      "source_sha256": "2625b9541721cd11b99ba959a0dadbfac2845ce65ee9c3c09170544269f2cef0"
     }
   ],
   "strategies": [
@@ -3547,7 +3611,7 @@
       "destination": "references/generated/strategies/general.strategy.md",
       "disposition": "exported",
       "source_path": "backend/strategies/general.strategy.md",
-      "source_sha256": "27fa8d64bcfd527dd69a7db07074997809bbd6e7d078730c13e14dad0ff3ed0f",
+      "source_sha256": "191c826e4ca64321f0dc0dcb921dac4c218d77dabcc81d6e13535f0f108f6ca5",
       "workflow": "trace-overview"
     },
     {
@@ -3735,7 +3799,7 @@
       "destination": "references/generated/strategies/memory.strategy.md",
       "disposition": "exported",
       "source_path": "backend/strategies/memory.strategy.md",
-      "source_sha256": "1d3773598db42ae79398ef0948e9a7f644e12f818e0e3d11887b9428d7110328",
+      "source_sha256": "3ede3ce76c3a87fa38d4ad710d28026fe402760e571ee51e55e86b522f5d3a99",
       "workflow": "memory"
     },
     {
@@ -3760,10 +3824,16 @@
       "workflow": "trace-overview"
     },
     {
+      "disposition": "product-only",
+      "reason": "SmartPerfetto Pi host instructions for its Viewer focus and restricted chat tools",
+      "source_path": "backend/strategies/perfetto-chat.template.md",
+      "source_sha256": "1f6c4b12349d6e1fd615d85d457c14312efae95cdde7f5683f5bb692ce4beb2a"
+    },
+    {
       "destination": "references/generated/strategies/pipeline.strategy.md",
       "disposition": "exported",
       "source_path": "backend/strategies/pipeline.strategy.md",
-      "source_sha256": "bce923342ec8e8a3ebd14477e2f48931b4511fdbfe96b28915d544a4d42502cd",
+      "source_sha256": "e5bb854c2ce0cfba86958422a204f470531809f68a8e0bd474ef94e96e56594d",
       "workflow": "rendering-pipeline"
     },
     {
@@ -3795,7 +3865,7 @@
       "disposition": "product-only",
       "reason": "SmartPerfetto native runtime intent classification protocol",
       "source_path": "backend/strategies/prompt-analysis-turn-intent.template.md",
-      "source_sha256": "84dd37ccc9354caad51739c25a761cf4534dbb9ae8f4ab2f2a95010837966b0e"
+      "source_sha256": "9df85fdd8350f84eb9db065c4ac44aa53654c772ea1dd667594e7d8dd38f63a8"
     },
     {
       "disposition": "product-only",
@@ -3807,7 +3877,7 @@
       "disposition": "product-only",
       "reason": "SmartPerfetto runtime answer writing guidance for plain assistant answers",
       "source_path": "backend/strategies/prompt-answer-guidance.template.md",
-      "source_sha256": "d3a557d826c533be8d9544c19d9222ef49bf9a768b1f5bf0e3354e110b4bbd08"
+      "source_sha256": "245df2ec2a7a4026388588efed8490446fbffe96a4ff70674db3da48457ac616"
     },
     {
       "disposition": "product-only",
@@ -4244,6 +4314,12 @@
     },
     {
       "disposition": "product-only",
+      "reason": "SmartPerfetto split presentation of measured scrolling results and model explanations",
+      "source_path": "backend/strategies/prompt-scrolling-delivery.template.md",
+      "source_sha256": "7171ad18156be4ed57040d7e738cccf07262882ba28a44a3e752175868fd97ab"
+    },
+    {
+      "disposition": "product-only",
       "reason": "SmartPerfetto on-demand codebase search MCP tool contract",
       "source_path": "backend/strategies/prompt-search-codebase-tool-description.template.md",
       "source_sha256": "31089c3e783f3b401a3c619959b0a9a82ca57f3fa742479f2795d2bc272bffa6"
@@ -4497,7 +4573,7 @@
       "destination": "references/generated/strategies/scrolling.strategy.md",
       "disposition": "exported",
       "source_path": "backend/strategies/scrolling.strategy.md",
-      "source_sha256": "88bd0d09d0650e1a68360696c801ace6d24e93095dc5e90a14a045efec146a0a",
+      "source_sha256": "cdc5ba5524224e89540908b82605c288039865cba76ad8350702503d7d59e299",
       "workflow": "scrolling"
     },
     {
@@ -4542,7 +4618,7 @@
       "destination": "references/generated/strategies/teaching.strategy.md",
       "disposition": "exported",
       "source_path": "backend/strategies/teaching.strategy.md",
-      "source_sha256": "9df354fd6ffe4bb851bfe336768e250886d609740802c7cf222b80c28bc160f4",
+      "source_sha256": "8d00f9254791cc627ccd816b9b7a26e5ba6d17fdaef26beb7c36011350de9e04",
       "workflow": "trace-overview"
     },
     {
@@ -4562,22 +4638,22 @@
   ],
   "summary": {
     "excluded_skill_definitions": 5,
-    "exported_sql_fragments": 57,
+    "exported_sql_fragments": 59,
     "exported_strategy_sources": 47,
     "pipeline_docs": 0,
     "product_only_sql_fragments": 7,
-    "product_only_strategy_sources": 123,
-    "runtime_candidates": 254,
+    "product_only_strategy_sources": 125,
+    "runtime_candidates": 258,
     "runtime_types": {
       "atomic": 134,
       "comparison": 1,
       "composite": 86,
       "deep": 2,
-      "pipeline_definition": 31
+      "pipeline_definition": 35
     },
-    "skill_yaml_files": 259,
-    "sql_fragments": 64,
-    "strategy_sources": 170,
+    "skill_yaml_files": 263,
+    "sql_fragments": 66,
+    "strategy_sources": 172,
     "vendor_overrides": 8
   },
   "vendor_overrides": [

@@ -43,16 +43,16 @@ class UpstreamLockTest(unittest.TestCase):
         )
         self.assertEqual(base_catalog["source_commit"], smart["commit"])
         self.assertEqual(google["schema_version"], 2)
-        self.assertEqual(google["official_reference"]["tag"], "v59.1")
+        self.assertEqual(google["official_reference"]["tag"], "v59.2")
         self.assertEqual(
             google["official_reference"]["commit"],
-            "1e9c61e9844affd7dccd3d42d9ea9f3a3d10cf6d",
+            "66737606c948d6c46aa14f72d62254b7b98e1c63",
         )
         self.assertEqual(
             google["runtime"]["revision"],
-            "1e9c61e9844affd7dccd3d42d9ea9f3a3d10cf6d",
+            "29152f8a351a694abdb6c67cda65084d319b808a",
         )
-        self.assertEqual(google["runtime"]["reported_version"], "v59.1")
+        self.assertEqual(google["runtime"]["reported_version"], "v59.2")
         self.assertEqual(
             google["official_reference"]["skill"]["role"], "gap_check_only"
         )
@@ -169,10 +169,14 @@ class UpstreamLockTest(unittest.TestCase):
             )
             trace["revision"] = "c" * 40
             trace_path.write_text(json.dumps(trace), encoding="utf-8")
+            lock_path = upstreams / "google-perfetto.lock.json"
+            lock_path.write_text(json.dumps(document), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "trace processor lock bytes"):
+                load_and_validate_google_lock(lock_path, validate_snapshots=False)
+
             document["runtime"]["trace_processor"]["lock_sha256"] = hashlib.sha256(
                 trace_path.read_bytes()
             ).hexdigest()
-            lock_path = upstreams / "google-perfetto.lock.json"
             lock_path.write_text(json.dumps(document), encoding="utf-8")
             for name in ("official-skill.json", "stdlib-index.json"):
                 shutil.copyfile(

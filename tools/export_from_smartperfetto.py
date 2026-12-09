@@ -1194,11 +1194,11 @@ def android_query_matrix(
     query_id: str,
     fixture_assertions: dict[str, list[dict[str, Any]]],
 ) -> dict[str, dict[str, Any]]:
-    verified_by_api: dict[int, list[str]] = {}
+    verified_by_api: dict[int, set[str]] = {}
     for assertion in fixture_assertions.get(query_id, []):
         api = assertion.get("api")
         if isinstance(api, int):
-            verified_by_api.setdefault(api, []).append(str(assertion["fixture_id"]))
+            verified_by_api.setdefault(api, set()).add(str(assertion["fixture_id"]))
     return {
         str(api): (
             {"status": "verified", "fixtures": sorted(verified_by_api[api])}

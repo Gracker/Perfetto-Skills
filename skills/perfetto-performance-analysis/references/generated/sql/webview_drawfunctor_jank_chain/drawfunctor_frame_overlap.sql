@@ -1,6 +1,6 @@
 -- GENERATED FILE - DO NOT EDIT.
 -- Source: backend/skills/composite/webview_drawfunctor_jank_chain.skill.yaml
--- Source SHA-256: f955143f2e4366b68abd38648cac6d652dbd08240aecca385340a151f984ca93
+-- Source SHA-256: 9a4f57e03a4b9d5b87c89e9d05046d4520832b43bcd747d37309589b207bd6ef
 
 WITH
 input AS (
@@ -10,7 +10,7 @@ input AS (
     COALESCE(${end_ts}, (SELECT COALESCE(MAX(ts + dur), 0) FROM slice)) AS end_ts
 ),
 -- WEBVIEW_CHROMIUM_SCOPE_CTES_BEGIN
-functor_events AS (
+functor_events AS MATERIALIZED (
   SELECT s.id, s.track_id, s.ts, s.dur,
     CASE
       WHEN s.name GLOB 'WebViewFunctor::postDraw*' OR s.name GLOB '*DrawFn_PostDraw*' THEN 'host_renderthread_functor_post_draw'
@@ -24,14 +24,13 @@ functor_events AS (
     END AS phase
   FROM slice s
   CROSS JOIN input i
-  WHERE s.ts >= i.start_ts AND s.ts < i.end_ts AND s.dur > 0
+  WHERE s.ts >= i.start_ts AND s.ts < i.end_ts AND s.dur > 0 AND phase IS NOT NULL
 ),
-functor_slices AS (
+functor_slices AS MATERIALIZED (
   -- Nested wrappers describe one invocation, not additional output frames.
   SELECT event.*
   FROM functor_events event
-  WHERE event.phase IS NOT NULL
-    AND NOT EXISTS (
+  WHERE NOT EXISTS (
       SELECT 1 FROM functor_events wrapper
       WHERE wrapper.track_id = event.track_id AND wrapper.phase = event.phase
         AND wrapper.ts <= event.ts
@@ -39,7 +38,7 @@ functor_slices AS (
         AND (wrapper.dur > event.dur OR (wrapper.dur = event.dur AND wrapper.id < event.id))
     )
 ),
-scoped_processes AS (
+scoped_processes AS MATERIALIZED (
   SELECT p.upid, p.name AS process_name
   FROM process p
   CROSS JOIN input i
@@ -71,7 +70,7 @@ scoped_processes AS (
       )
     )
 ),
-chromium_identity AS (
+chromium_identity AS MATERIALIZED (
   SELECT CASE WHEN EXISTS (
     SELECT 1
     FROM slice s
@@ -89,7 +88,7 @@ chromium_identity AS (
       )
   ) THEN 1 ELSE 0 END AS has_chromium_identity
 ),
-webview_processes AS (
+webview_processes AS MATERIALIZED (
   SELECT DISTINCT p.upid
   FROM slice s
   JOIN thread_track tt ON s.track_id = tt.id

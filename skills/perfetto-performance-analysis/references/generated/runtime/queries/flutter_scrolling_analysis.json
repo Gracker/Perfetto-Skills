@@ -73,12 +73,12 @@
         "spdx": "AGPL-3.0-or-later"
       },
       "path": "sql/flutter_scrolling_analysis/flutter_frame_overview.sql",
-      "sha256": "761349e468bca9835062fb0720f5de215773bb90d77fcf8273991d5120e8c78f",
+      "sha256": "8d271f07a896bb2df69d9235ca9b538b2b0e7e3e3695bad37b460fd1b27b2cd4",
       "signal_patterns": [
         "${package}",
         "${package}:*",
         "DartWorker*",
-        "VSYNC-sf",
+        "VSYNC-app",
         "[0-9]*.io",
         "[0-9]*.raster",
         "[0-9]*.ui"
@@ -87,7 +87,7 @@
       "source": {
         "path": "backend/skills/composite/flutter_scrolling_analysis.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "1f345fc088535bbce0d3edac849ed979ebf199178b142f2f24cc08d716a5a5f0"
+        "sha256": "bc1a9d090640264149bc238944236a8eb8f3553859be2e91b54923b49f92a6b4"
       },
       "sql_dependencies": {
         "creates": [],
@@ -107,6 +107,16 @@
         "fragments": [
           {
             "order": 0,
+            "source_path": "backend/skills/fragments/vsync_config.sql",
+            "source_sha256": "c04696c2d1bf83a87d388213dd6ceceb5810d40437ca7370d2ae9bdcb3b58638"
+          },
+          {
+            "order": 1,
+            "source_path": "backend/skills/fragments/scoped_panel_counter.sql",
+            "source_sha256": "f5e9dff82b15c9fb42921cadda8fd3f9ae289a50328ec69638e55de5d46547da"
+          },
+          {
+            "order": 2,
             "source_path": "backend/skills/fragments/flutter_process_identity.sql",
             "source_sha256": "64bea70d0bef4cf8162cf6b4bde15949d6dd59739ca25ff30bd8ed970396a95c"
           }
@@ -206,7 +216,7 @@
         "spdx": "AGPL-3.0-or-later"
       },
       "path": "sql/flutter_scrolling_analysis/flutter_thread_analysis.sql",
-      "sha256": "4e89fbc61ad55eaac7619ba2488a438e574a93ccd598efa755292c1def0c248b",
+      "sha256": "352e7b3c540a789757d330b05a35a53cc4eec56b96918b833627a3db972f840a",
       "signal_patterns": [
         "${package}",
         "${package}:*",
@@ -227,7 +237,7 @@
       "source": {
         "path": "backend/skills/composite/flutter_scrolling_analysis.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "1f345fc088535bbce0d3edac849ed979ebf199178b142f2f24cc08d716a5a5f0"
+        "sha256": "bc1a9d090640264149bc238944236a8eb8f3553859be2e91b54923b49f92a6b4"
       },
       "sql_dependencies": {
         "creates": [],
@@ -346,12 +356,12 @@
         "spdx": "AGPL-3.0-or-later"
       },
       "path": "sql/flutter_scrolling_analysis/flutter_consumer_jank.sql",
-      "sha256": "a165cfc0cc872ebe9befbbfd69445f3768f9cad01d36c229940d9899a4da9c63",
+      "sha256": "2f3a53a8322b4565b1d1445a82a8fc4d265eaff999aa4e74a1123ece465dcc7f",
       "signal_patterns": [
         "${package}",
         "${package}:*",
         "DartWorker*",
-        "VSYNC-sf",
+        "VSYNC-app",
         "[0-9]*.io",
         "[0-9]*.raster",
         "[0-9]*.ui"
@@ -360,7 +370,7 @@
       "source": {
         "path": "backend/skills/composite/flutter_scrolling_analysis.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "1f345fc088535bbce0d3edac849ed979ebf199178b142f2f24cc08d716a5a5f0"
+        "sha256": "bc1a9d090640264149bc238944236a8eb8f3553859be2e91b54923b49f92a6b4"
       },
       "sql_dependencies": {
         "creates": [],
@@ -380,6 +390,16 @@
         "fragments": [
           {
             "order": 0,
+            "source_path": "backend/skills/fragments/vsync_config.sql",
+            "source_sha256": "c04696c2d1bf83a87d388213dd6ceceb5810d40437ca7370d2ae9bdcb3b58638"
+          },
+          {
+            "order": 1,
+            "source_path": "backend/skills/fragments/scoped_panel_counter.sql",
+            "source_sha256": "f5e9dff82b15c9fb42921cadda8fd3f9ae289a50328ec69638e55de5d46547da"
+          },
+          {
+            "order": 2,
             "source_path": "backend/skills/fragments/flutter_process_identity.sql",
             "source_sha256": "64bea70d0bef4cf8162cf6b4bde15949d6dd59739ca25ff30bd8ed970396a95c"
           }
@@ -478,7 +498,7 @@
         "spdx": "AGPL-3.0-or-later"
       },
       "path": "sql/flutter_scrolling_analysis/flutter_jank_frames.sql",
-      "sha256": "6ad5a864f06fa18070779d2375c5c52acef8c9de2d84052b773451de44fb6de9",
+      "sha256": "bfb028f56f681d20004e5d86804f134bf04c418d1fbc52cfcf377824e7c45e65",
       "signal_patterns": [
         "${package}",
         "${package}:*",
@@ -491,7 +511,7 @@
       "source": {
         "path": "backend/skills/composite/flutter_scrolling_analysis.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "1f345fc088535bbce0d3edac849ed979ebf199178b142f2f24cc08d716a5a5f0"
+        "sha256": "bc1a9d090640264149bc238944236a8eb8f3553859be2e91b54923b49f92a6b4"
       },
       "sql_dependencies": {
         "creates": [],
@@ -610,7 +630,7 @@
         "spdx": "AGPL-3.0-or-later"
       },
       "path": "sql/flutter_scrolling_analysis/flutter_ui_thread_long_slices.sql",
-      "sha256": "21e0f3f6c5a2cbae306a9646e07c08980e935123f596203204649d073ad476c8",
+      "sha256": "85763919bb16644ae32df47cbfbbadaaa2dc968bae548be0fef939b3d1de9336",
       "signal_patterns": [
         "${package}",
         "${package}:*",
@@ -629,7 +649,7 @@
       "source": {
         "path": "backend/skills/composite/flutter_scrolling_analysis.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "1f345fc088535bbce0d3edac849ed979ebf199178b142f2f24cc08d716a5a5f0"
+        "sha256": "bc1a9d090640264149bc238944236a8eb8f3553859be2e91b54923b49f92a6b4"
       },
       "sql_dependencies": {
         "creates": [],
@@ -748,7 +768,7 @@
         "spdx": "AGPL-3.0-or-later"
       },
       "path": "sql/flutter_scrolling_analysis/flutter_raster_thread_long_slices.sql",
-      "sha256": "7b5fb2b915e417abc230860dadc4ac4f05f29577e2f7ebbb16132778aac7dae1",
+      "sha256": "3f187c6a2b609f337fdaf44392b60e54111507c4cf6669343389af1f90431c73",
       "signal_patterns": [
         "${package}",
         "${package}:*",
@@ -766,7 +786,7 @@
       "source": {
         "path": "backend/skills/composite/flutter_scrolling_analysis.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "1f345fc088535bbce0d3edac849ed979ebf199178b142f2f24cc08d716a5a5f0"
+        "sha256": "bc1a9d090640264149bc238944236a8eb8f3553859be2e91b54923b49f92a6b4"
       },
       "sql_dependencies": {
         "creates": [],

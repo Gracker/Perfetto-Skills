@@ -61,15 +61,15 @@
         "spdx": "AGPL-3.0-or-later"
       },
       "path": "sql/consumer_jank_detection/vsync_config.sql",
-      "sha256": "d91843f1e6d7dc6ea61933cc8c316a98a484e8b99385ebd7859e26b8db0040b6",
+      "sha256": "b179bd3e5a4f85450cbd275f802d35f6ca44b1090e1e02cace4ad7621d3a4de3",
       "signal_patterns": [
-        "VSYNC-sf"
+        "VSYNC-app"
       ],
       "skill_id": "consumer_jank_detection",
       "source": {
         "path": "backend/skills/atomic/consumer_jank_detection.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "1cabbcaffac2059d6095ba3df586dcd0990a0a9879057a8e8d44f7c3bf3756fc"
+        "sha256": "ac3d4d860b931680d35242d13c0c406d5c5f51d5a908725f4f80130a9f622bfa"
       },
       "sql_dependencies": {
         "creates": [],
@@ -86,7 +86,18 @@
       },
       "step_id": "vsync_config",
       "template": {
-        "fragments": [],
+        "fragments": [
+          {
+            "order": 0,
+            "source_path": "backend/skills/fragments/vsync_config.sql",
+            "source_sha256": "2625b9541721cd11b99ba959a0dadbfac2845ce65ee9c3c09170544269f2cef0"
+          },
+          {
+            "order": 1,
+            "source_path": "backend/skills/fragments/scoped_panel_counter.sql",
+            "source_sha256": "96eb4083927badb56d0d1e9f665fd2b90b8744ad42b95efb5799357a33b61795"
+          }
+        ],
         "name_parameters": [],
         "parameters": [
           "end_ts",
@@ -166,15 +177,15 @@
         "spdx": "AGPL-3.0-or-later"
       },
       "path": "sql/consumer_jank_detection/presentation_cadence_audit.sql",
-      "sha256": "7401dda265d88d9c4723213c79c90c517b5df00368832f2028fa2dfe904df252",
+      "sha256": "b636f18a85979b3748fea35a7680a28c390ee631424db14516999ce87b8365bd",
       "signal_patterns": [
-        "VSYNC-sf"
+        "VSYNC-app"
       ],
       "skill_id": "consumer_jank_detection",
       "source": {
         "path": "backend/skills/atomic/consumer_jank_detection.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "1cabbcaffac2059d6095ba3df586dcd0990a0a9879057a8e8d44f7c3bf3756fc"
+        "sha256": "ac3d4d860b931680d35242d13c0c406d5c5f51d5a908725f4f80130a9f622bfa"
       },
       "sql_dependencies": {
         "creates": [],
@@ -191,7 +202,18 @@
       },
       "step_id": "presentation_cadence_audit",
       "template": {
-        "fragments": [],
+        "fragments": [
+          {
+            "order": 0,
+            "source_path": "backend/skills/fragments/vsync_config.sql",
+            "source_sha256": "2625b9541721cd11b99ba959a0dadbfac2845ce65ee9c3c09170544269f2cef0"
+          },
+          {
+            "order": 1,
+            "source_path": "backend/skills/fragments/scoped_panel_counter.sql",
+            "source_sha256": "96eb4083927badb56d0d1e9f665fd2b90b8744ad42b95efb5799357a33b61795"
+          }
+        ],
         "name_parameters": [],
         "parameters": [
           "end_ts",
@@ -273,15 +295,15 @@
         "spdx": "AGPL-3.0-or-later"
       },
       "path": "sql/consumer_jank_detection/consumer_jank_frames.sql",
-      "sha256": "c17e9508b0369f70f4da883937594ee6eb70f43c3e2b4feaea1cbf9afe313141",
+      "sha256": "5df1b43e795831ddb9954791dd46ae03bd6d4f87bf623857d96c08094b06923a",
       "signal_patterns": [
-        "VSYNC-sf"
+        "VSYNC-app"
       ],
       "skill_id": "consumer_jank_detection",
       "source": {
         "path": "backend/skills/atomic/consumer_jank_detection.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "1cabbcaffac2059d6095ba3df586dcd0990a0a9879057a8e8d44f7c3bf3756fc"
+        "sha256": "ac3d4d860b931680d35242d13c0c406d5c5f51d5a908725f4f80130a9f622bfa"
       },
       "sql_dependencies": {
         "creates": [],
@@ -298,7 +320,18 @@
       },
       "step_id": "consumer_jank_frames",
       "template": {
-        "fragments": [],
+        "fragments": [
+          {
+            "order": 0,
+            "source_path": "backend/skills/fragments/vsync_config.sql",
+            "source_sha256": "2625b9541721cd11b99ba959a0dadbfac2845ce65ee9c3c09170544269f2cef0"
+          },
+          {
+            "order": 1,
+            "source_path": "backend/skills/fragments/scoped_panel_counter.sql",
+            "source_sha256": "96eb4083927badb56d0d1e9f665fd2b90b8744ad42b95efb5799357a33b61795"
+          }
+        ],
         "name_parameters": [],
         "parameters": [
           "end_ts",
@@ -380,15 +413,15 @@
         "spdx": "AGPL-3.0-or-later"
       },
       "path": "sql/consumer_jank_detection/consumer_jank_summary.sql",
-      "sha256": "18ac62f7e59cc680031d847697029ea4e2ef19cd8ca3215fe520091390d31cc5",
+      "sha256": "6ab09dc723b2a737f7973f16cad1c695fe16a6d7f3819c4280464b08643366bd",
       "signal_patterns": [
-        "VSYNC-sf"
+        "VSYNC-app"
       ],
       "skill_id": "consumer_jank_detection",
       "source": {
         "path": "backend/skills/atomic/consumer_jank_detection.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "1cabbcaffac2059d6095ba3df586dcd0990a0a9879057a8e8d44f7c3bf3756fc"
+        "sha256": "ac3d4d860b931680d35242d13c0c406d5c5f51d5a908725f4f80130a9f622bfa"
       },
       "sql_dependencies": {
         "creates": [],
@@ -405,7 +438,18 @@
       },
       "step_id": "consumer_jank_summary",
       "template": {
-        "fragments": [],
+        "fragments": [
+          {
+            "order": 0,
+            "source_path": "backend/skills/fragments/vsync_config.sql",
+            "source_sha256": "2625b9541721cd11b99ba959a0dadbfac2845ce65ee9c3c09170544269f2cef0"
+          },
+          {
+            "order": 1,
+            "source_path": "backend/skills/fragments/scoped_panel_counter.sql",
+            "source_sha256": "96eb4083927badb56d0d1e9f665fd2b90b8744ad42b95efb5799357a33b61795"
+          }
+        ],
         "name_parameters": [],
         "parameters": [
           "end_ts",
@@ -487,15 +531,15 @@
         "spdx": "AGPL-3.0-or-later"
       },
       "path": "sql/consumer_jank_detection/jank_severity_distribution.sql",
-      "sha256": "bf84851164958f8bfd9b9edf96072dc22cb3deea6466e3593161c200f4d0e2e9",
+      "sha256": "1e970e1f5c7b20b684b76867b677bf86545b59e30c72e8f8b53d2c1409492382",
       "signal_patterns": [
-        "VSYNC-sf"
+        "VSYNC-app"
       ],
       "skill_id": "consumer_jank_detection",
       "source": {
         "path": "backend/skills/atomic/consumer_jank_detection.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "1cabbcaffac2059d6095ba3df586dcd0990a0a9879057a8e8d44f7c3bf3756fc"
+        "sha256": "ac3d4d860b931680d35242d13c0c406d5c5f51d5a908725f4f80130a9f622bfa"
       },
       "sql_dependencies": {
         "creates": [],
@@ -512,7 +556,18 @@
       },
       "step_id": "jank_severity_distribution",
       "template": {
-        "fragments": [],
+        "fragments": [
+          {
+            "order": 0,
+            "source_path": "backend/skills/fragments/vsync_config.sql",
+            "source_sha256": "2625b9541721cd11b99ba959a0dadbfac2845ce65ee9c3c09170544269f2cef0"
+          },
+          {
+            "order": 1,
+            "source_path": "backend/skills/fragments/scoped_panel_counter.sql",
+            "source_sha256": "96eb4083927badb56d0d1e9f665fd2b90b8744ad42b95efb5799357a33b61795"
+          }
+        ],
         "name_parameters": [],
         "parameters": [
           "end_ts",

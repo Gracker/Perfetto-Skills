@@ -1,6 +1,6 @@
 GENERATED FILE - DO NOT EDIT.
 Source: backend/skills/pipelines/android_view_standard_blast.skill.yaml
-Source SHA-256: 90083492ccbb0d1f041905753b9cef1c896d1d71e6ccf2839551a80620ba61e0
+Source SHA-256: 9ece4eb7f323d02ab09a9343925e5ee8490a0e7b63be91c1b958f1bc9469bb21
 # 标准 Android View (BLAST)
 
 This reference is the portable Agent Skill projection of the source definition. Execute SQL with `perfetto_query.py`; bind declared scalar or JSON-array inputs through `--param`, load prerequisites through `--module`, and pass non-empty saved rows from prior steps through `--result`; dotted fields and numeric indexes select saved scalar values. Evaluate conditions and dependent Skill calls in the listed order.
@@ -43,8 +43,6 @@ deviation_anchors: baseline_complete_1_to_12
 required_signals:
 - thread: RenderThread
   min_count: 1
-- thread: main
-  min_count: 1
 scoring_signals:
 - signal: has_draw_frame
   slice_pattern: DrawFrame*
@@ -56,7 +54,7 @@ scoring_signals:
   slice_pattern: '*syncFrameState*'
   weight: 15
 - signal: has_queue_buffer
-  slice_pattern: '*queueBuffer*'
+  slice_pattern: queueBuffer*
   weight: 12
 - signal: has_blast_buffer_queue_hint
   slice_pattern: '*BLASTBufferQueue*'
@@ -67,12 +65,6 @@ scoring_signals:
 - signal: has_apply_transaction
   slice_pattern: '*applyTransaction*'
   weight: 12
-exclude_if:
-- thread: 1.ui
-- thread: 1.raster
-- thread: CrRendererMain
-- thread: UnityMain
-- thread: UnityGfx
 ```
 
 ## Teaching model

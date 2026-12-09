@@ -1,6 +1,6 @@
 -- GENERATED FILE - DO NOT EDIT.
 -- Source: backend/skills/fragments/system_cpu_frequency_spans.sql
--- Source SHA-256: 90cb9ee6db913c6c9dd78fbcf7048a7033489fb884bdbba45175dc697c9e4acc
+-- Source SHA-256: f539312f5c62075fed981a1a282d90a3512764ee9b921d0cc7f2e4d6224ad6f8
 
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Copyright (C) 2024-2026 Gracker (Chris)
@@ -19,15 +19,21 @@ system_cpu_frequency_spans AS (
     f.ts AS raw_start_ts, f.dur AS raw_dur,
     CASE WHEN f.dur >= 0 THEN f.ts + f.dur END AS raw_end_ts,
     MAX(f.ts, w.window_start_ts) AS clipped_start_ts,
-    MIN(CASE WHEN f.dur = -1 THEN (SELECT end_ts FROM trace_bounds)
+    MIN(CASE WHEN f.dur = -1 THEN COALESCE(
+        (SELECT MIN(n.ts) FROM cpu_frequency_counters n WHERE n.track_id = f.track_id AND n.ucpu = f.ucpu AND n.ts > f.ts),
+        (SELECT end_ts FROM trace_bounds))
       ELSE f.ts + f.dur END, w.window_end_ts) AS clipped_end_ts,
-    MIN(CASE WHEN f.dur = -1 THEN (SELECT end_ts FROM trace_bounds)
+    MIN(CASE WHEN f.dur = -1 THEN COALESCE(
+        (SELECT MIN(n.ts) FROM cpu_frequency_counters n WHERE n.track_id = f.track_id AND n.ucpu = f.ucpu AND n.ts > f.ts),
+        (SELECT end_ts FROM trace_bounds))
       ELSE f.ts + f.dur END, w.window_end_ts) - MAX(f.ts, w.window_start_ts) AS dur_ns,
     f.dur = -1 AS is_unfinished,
     'linux.cpu.frequency:cpu_frequency_counters' AS frequency_source
   FROM system_windows w JOIN cpu_frequency_counters f
     ON f.ts < w.window_end_ts AND f.dur >= -1 AND f.dur != 0 AND f.freq >= 0
-      AND CASE WHEN f.dur = -1 THEN (SELECT end_ts FROM trace_bounds)
+      AND CASE WHEN f.dur = -1 THEN COALESCE(
+        (SELECT MIN(n.ts) FROM cpu_frequency_counters n WHERE n.track_id = f.track_id AND n.ucpu = f.ucpu AND n.ts > f.ts),
+        (SELECT end_ts FROM trace_bounds))
         ELSE f.ts + f.dur END > w.window_start_ts
   JOIN system_frequency_cpu_mapping m ON m.ucpu=f.ucpu AND m.cpu=f.cpu
   WHERE w.window_end_ts > w.window_start_ts

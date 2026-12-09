@@ -1,6 +1,6 @@
 GENERATED FILE - DO NOT EDIT.
 Source: backend/skills/atomic/startup_events_in_range.skill.yaml
-Source SHA-256: 84b7f55d58f5678da0404e8beb352a6d2fef99d23643891c09f5cc09abbf735d
+Source SHA-256: d18b40a771126f6f1c763132777176b3b2ed839052dba01b332888d3383756b3
 # 启动事件列表 (区间)
 
 This reference is the portable Agent Skill projection of the source definition. Execute SQL with `perfetto_query.py`; bind declared scalar or JSON-array inputs through `--param`, load prerequisites through `--module`, and pass non-empty saved rows from prior steps through `--result`; dotted fields and numeric indexes select saved scalar values. Evaluate conditions and dependent Skill calls in the listed order.
@@ -146,6 +146,27 @@ columns:
   label_i18n:
     en: Skill classification basis
   type: string
+- name: bind_application_dur_ms
+  label: bindApplication 累计耗时
+  label_i18n:
+    en: bindApplication total duration
+  type: duration
+  format: duration_ms
+  unit: ms
+- name: activity_start_dur_ms
+  label: activityStart 累计耗时
+  label_i18n:
+    en: activityStart total duration
+  type: duration
+  format: duration_ms
+  unit: ms
+- name: activity_resume_dur_ms
+  label: activityResume 累计耗时
+  label_i18n:
+    en: activityResume total duration
+  type: duration
+  format: duration_ms
+  unit: ms
 - name: bind_app_start_ts
   label: bindApplication 开始
   label_i18n:

@@ -1,6 +1,6 @@
 GENERATED FILE - DO NOT EDIT.
 Source: backend/skills/atomic/android_heap_graph_leak_candidates.skill.yaml
-Source SHA-256: e2af69bca6b92ed9ca91e615637c3e86b5fc9daba767af5db4f2ef7225f98f20
+Source SHA-256: c41f0120b9b755668072774b21de95a9e92de6717518aeebbb447c4fceab13c0
 # Android Heap Graph Leak Candidates
 
 This reference is the portable Agent Skill projection of the source definition. Execute SQL with `perfetto_query.py`; bind declared scalar or JSON-array inputs through `--param`, load prerequisites through `--module`, and pass non-empty saved rows from prior steps through `--result`; dotted fields and numeric indexes select saved scalar values. Evaluate conditions and dependent Skill calls in the listed order.
@@ -57,8 +57,6 @@ patterns:
 ## Prerequisites
 
 ```yaml
-modules:
-- android.memory.heap_graph.excluded_refs
 required_tables:
 - heap_graph_object
 - heap_graph_class
@@ -220,6 +218,6 @@ fields:
   description: Reachable Activity/Fragment heap objects classified against sample-time lifecycle evidence; placeholder objects
     (self_size = -1) are excluded, and dump_completeness=incomplete_dump means counts and sizes are lower bounds
 - name: reference_holders
-  description: Small-scope incoming retaining references for suspect heap objects, excluding Perfetto _excluded_refs referent
-    edges (weak/phantom/finalizer in v56; soft reference edges are not filtered by this stdlib helper)
+  description: Small-scope incoming retaining references for suspect heap objects, excluding weak/phantom/finalizer referent
+    edges; soft reference edges are not filtered
 ```

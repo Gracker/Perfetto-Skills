@@ -1,6 +1,6 @@
 -- GENERATED FILE - DO NOT EDIT.
 -- Source: backend/skills/atomic/android_heap_graph_summary.skill.yaml
--- Source SHA-256: de6251b10137d1d773f7eef2c440c14fbe12fc4312d3dee7872e20ec632eb0e8
+-- Source SHA-256: f5350626d3f1c9d6f557b8b28012f94a39bdc438f4068e29b6fe3190c8a73bb4
 
 WITH
 -- SPDX-License-Identifier: AGPL-3.0-or-later
@@ -139,7 +139,8 @@ SELECT
   ROUND(classes.cumulative_size / 1048576.0, 2) AS cumulative_size_mb,
   ROUND(100.0 * classes.cumulative_size / NULLIF(z.reachable_heap_size, 0), 2) AS retained_pct_of_sample,
   CASE
-    WHEN classes.root_type IN ('ROOT_JAVA_FRAME', 'ROOT_JNI_GLOBAL') AND classes.cumulative_size > 1048576 THEN 'root_retainer'
+    -- ART hprof on v59.1 uses JAVA_FRAME/JNI_GLOBAL. Keep the imported label in root_type.
+    WHEN classes.root_type IN ('JAVA_FRAME', 'ROOT_JAVA_FRAME', 'JNI_GLOBAL', 'ROOT_JNI_GLOBAL') AND classes.cumulative_size > 1048576 THEN 'root_retainer'
     WHEN classes.name GLOB '*Activity*' AND classes.self_count > 1 THEN 'activity_instances'
     WHEN classes.name GLOB '*Fragment*' AND classes.self_count > 5 THEN 'fragment_instances'
     WHEN classes.cumulative_size > z.reachable_heap_size * 0.2 THEN 'dominant_retainer'

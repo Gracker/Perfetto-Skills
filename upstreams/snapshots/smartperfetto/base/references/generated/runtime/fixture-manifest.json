@@ -70,6 +70,15 @@
           "kind": "field_equals",
           "query_id": "scrolling_analysis/frame_timeline_check",
           "value": 1
+        },
+        {
+          "field": "observed_path",
+          "kind": "field_equals",
+          "params": {
+            "package": "com.example.wechatfriendforcustomscroller"
+          },
+          "query_id": "rendering_pipeline_detection/layer_signals",
+          "value": "hwui_blast"
         }
       ],
       "capture_config": "embedded_in_trace",
@@ -102,6 +111,14 @@
             "package": "com.example.friendscircle.v27.textureview"
           },
           "query_id": "rendering_pipeline_detection/bufferqueue_path_signals"
+        },
+        {
+          "field": "texture_submissions",
+          "kind": "field_positive",
+          "params": {
+            "package": "com.example.friendscircle.v27.textureview"
+          },
+          "query_id": "rendering_pipeline_detection/layer_signals"
         }
       ],
       "capture_config": "embedded_in_trace",
@@ -118,7 +135,17 @@
         "oem": "Nubia",
         "qpr": "unknown"
       },
-      "assertions": [],
+      "assertions": [
+        {
+          "field": "observed_path",
+          "kind": "field_equals",
+          "params": {
+            "package": "com.tencent.mm"
+          },
+          "query_id": "rendering_pipeline_detection/layer_signals",
+          "value": "flutter_surface"
+        }
+      ],
       "capture_config": "embedded_in_trace",
       "id": "smart-flutter-surface-api35",
       "kernel": "6.6.56-android15-8-g1b3a8e682e47-ab101-4k",
@@ -175,6 +202,45 @@
           "kind": "field_equals",
           "query_id": "startup_slow_reasons/startup_overview",
           "value": "cold"
+        },
+        {
+          "field": "bind_application_dur_ms",
+          "kind": "field_equals",
+          "params": {
+            "end_ts": null,
+            "package": "",
+            "start_ts": null,
+            "startup_id": 0,
+            "startup_type": ""
+          },
+          "query_id": "startup_events_in_range/root",
+          "value": 17.565939
+        },
+        {
+          "field": "activity_start_dur_ms",
+          "kind": "field_equals",
+          "params": {
+            "end_ts": null,
+            "package": "",
+            "start_ts": null,
+            "startup_id": 0,
+            "startup_type": ""
+          },
+          "query_id": "startup_events_in_range/root",
+          "value": 29.580628
+        },
+        {
+          "field": "activity_resume_dur_ms",
+          "kind": "field_equals",
+          "params": {
+            "end_ts": null,
+            "package": "",
+            "start_ts": null,
+            "startup_id": 0,
+            "startup_type": ""
+          },
+          "query_id": "startup_events_in_range/root",
+          "value": 6.570418
         }
       ],
       "capture_config": "upstream_diff_test",
@@ -197,6 +263,45 @@
           "kind": "field_equals",
           "query_id": "startup_slow_reasons/startup_overview",
           "value": "warm"
+        },
+        {
+          "field": "bind_application_dur_ms",
+          "kind": "field_equals",
+          "params": {
+            "end_ts": null,
+            "package": "",
+            "start_ts": null,
+            "startup_id": 28,
+            "startup_type": ""
+          },
+          "query_id": "startup_events_in_range/root",
+          "value": null
+        },
+        {
+          "field": "activity_start_dur_ms",
+          "kind": "field_equals",
+          "params": {
+            "end_ts": null,
+            "package": "",
+            "start_ts": null,
+            "startup_id": 28,
+            "startup_type": ""
+          },
+          "query_id": "startup_events_in_range/root",
+          "value": 10.195231
+        },
+        {
+          "field": "activity_resume_dur_ms",
+          "kind": "field_equals",
+          "params": {
+            "end_ts": null,
+            "package": "",
+            "start_ts": null,
+            "startup_id": 28,
+            "startup_type": ""
+          },
+          "query_id": "startup_events_in_range/root",
+          "value": 106.506104
         }
       ],
       "capture_config": "upstream_diff_test",
@@ -251,5 +356,5 @@
   ],
   "schema_version": 1,
   "source_path": "backend/skills/public-fixtures.yaml",
-  "source_sha256": "f58c509c360aa195999ebe6293af41cff16f33b1a6eeb42501a77a55c310599d"
+  "source_sha256": "62797fd6ce3b7432d7ccd769253026883e65e13ae182beb3a96818b482c0b000"
 }

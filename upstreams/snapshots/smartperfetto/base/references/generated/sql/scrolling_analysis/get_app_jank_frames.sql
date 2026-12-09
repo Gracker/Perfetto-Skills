@@ -1,8 +1,71 @@
 -- GENERATED FILE - DO NOT EDIT.
 -- Source: backend/skills/composite/scrolling_analysis.skill.yaml
--- Source SHA-256: 7b6db2bdf39a9b8588e3dbec921991ced81edd6d9a6d7426184f2b1a7d9a3c5a
+-- Source SHA-256: c8fa8d9388bb239f0a86f35669ebe6c6c70f8b1cc8e13bdd22531b1fa4a1668f
 
 WITH
+-- Fragment: vsync_config
+-- Estimates VSync period using scoped then trace-wide VSYNC/FrameTimeline evidence.
+-- The explicit 16.67ms default is used only when the trace has no usable timing evidence.
+-- Snaps to nearest standard refresh rate (30/60/90/120/144/165 Hz) to avoid
+-- half-period toggle contamination and jitter-induced miscalculation.
+-- Params: ${start_ts}, ${end_ts}
+vsync_counter_intervals AS (
+  SELECT t.name AS track_name, c.ts,
+    c.ts - LAG(c.ts) OVER (PARTITION BY c.track_id ORDER BY c.ts) AS interval_ns
+  FROM counter_track t JOIN counter c ON c.track_id = t.id
+  WHERE t.name IN ('VSYNC-app', 'VSYNC-sf')
+),
+-- SF can sleep through display ticks when the app produces frames slowly.
+-- Keep both ends of each scoped interval inside the padded window.
+vsync_counter_periods AS (
+  SELECT track_name,
+    PERCENTILE(interval_ns, 50) FILTER (WHERE
+      (${start_ts} IS NULL OR ts - interval_ns >= ${start_ts} - 100000000)
+      AND (${end_ts} IS NULL OR ts < ${end_ts} + 100000000)) AS scoped_ns,
+    PERCENTILE(interval_ns, 50) AS trace_ns
+  FROM vsync_counter_intervals
+  WHERE interval_ns > 5500000 AND interval_ns < 50000000
+  GROUP BY track_name
+),
+vsync_candidates AS (
+  SELECT scoped_ns AS period_ns, 1 AS priority, track_name, 'vsync_counter' AS source
+    FROM vsync_counter_periods
+  UNION ALL
+  SELECT PERCENTILE(dur, 50), 2, NULL, 'expected_frame'
+    FROM expected_frame_timeline_slice WHERE dur > 5000000 AND dur < 50000000
+    AND (${start_ts} IS NULL OR ts >= ${start_ts})
+    AND (${end_ts} IS NULL OR ts < ${end_ts})
+  UNION ALL
+  SELECT trace_ns, 3, track_name, 'vsync_counter' FROM vsync_counter_periods
+  UNION ALL
+  SELECT PERCENTILE(dur, 50), 4, NULL, 'expected_frame'
+    FROM expected_frame_timeline_slice WHERE dur > 5000000 AND dur < 50000000
+  UNION ALL
+  SELECT 16666667, 5, NULL, 'default_60hz_no_trace_timing'
+),
+raw_vsync_config AS (
+  SELECT CAST(period_ns AS INTEGER) AS raw_ns, track_name,
+    CASE WHEN priority = 5 THEN source
+      WHEN priority <= 2 AND ${start_ts} IS NOT NULL AND ${end_ts} IS NOT NULL THEN 'scoped_' || source
+      ELSE 'trace_wide_' || source END AS vsync_source
+  FROM vsync_candidates WHERE period_ns > 0
+  ORDER BY priority, CASE WHEN track_name = 'VSYNC-app' THEN 0 ELSE 1 END LIMIT 1
+),
+vsync_config AS (
+  SELECT
+    CASE
+      WHEN raw_ns BETWEEN 5500000 AND 6500000 THEN 6060606
+      WHEN raw_ns BETWEEN 6500001 AND 7500000 THEN 6944444
+      WHEN raw_ns BETWEEN 7500001 AND 9500000 THEN 8333333
+      WHEN raw_ns BETWEEN 9500001 AND 12500000 THEN 11111111
+      WHEN raw_ns BETWEEN 12500001 AND 20000000 THEN 16666667
+      WHEN raw_ns BETWEEN 20000001 AND 35000000 THEN 33333333
+      ELSE raw_ns
+    END AS vsync_period_ns,
+    vsync_source, track_name AS counter_source
+  FROM raw_vsync_config
+)
+,
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Copyright (C) 2024-2026 Gracker (Chris)
 -- This file is part of SmartPerfetto. See LICENSE for details.
@@ -30,34 +93,6 @@ root_cause_sample_config AS (
   END as root_cause_sample_limit_per_session
 )
 ,
--- VSync 周期（限定在分析区间内，避免 VRR 省电时段干扰）
-vsync_intervals AS (
-  SELECT c.ts - LAG(c.ts) OVER (ORDER BY c.ts) as interval_ns
-  FROM counter c
-  JOIN counter_track t ON c.track_id = t.id
-  WHERE t.name = 'VSYNC-sf'
-    AND (${start_ts} IS NULL OR c.ts >= ${start_ts})
-    AND (${end_ts} IS NULL OR c.ts < ${end_ts})
-),
-timing_config AS (
-  SELECT CASE
-    WHEN raw_ns BETWEEN 5500000 AND 6500000 THEN 6060606
-    WHEN raw_ns BETWEEN 6500001 AND 7500000 THEN 6944444
-    WHEN raw_ns BETWEEN 7500001 AND 9500000 THEN 8333333
-    WHEN raw_ns BETWEEN 9500001 AND 12500000 THEN 11111111
-    WHEN raw_ns BETWEEN 12500001 AND 20000000 THEN 16666667
-    WHEN raw_ns BETWEEN 20000001 AND 35000000 THEN 33333333
-    ELSE raw_ns
-  END AS vsync_period_ns
-  FROM (
-    SELECT CAST(COALESCE(
-      (SELECT PERCENTILE(interval_ns, 50)
-       FROM vsync_intervals
-       WHERE interval_ns > 5500000 AND interval_ns < 50000000),
-      16666667
-    ) AS INTEGER) AS raw_ns
-  )
-),
 -- Per-layer 帧序列：按 layer_name 分组，计算 token gap + 时间 gap
 layer_frames AS (
   SELECT
@@ -118,7 +153,7 @@ layer_frames AS (
 session_markers AS (
   SELECT
     *,
-    CASE WHEN time_gap_ns IS NULL OR time_gap_ns > (SELECT vsync_period_ns * 6 FROM timing_config) THEN 1 ELSE 0 END as new_session
+    CASE WHEN time_gap_ns IS NULL OR time_gap_ns > (SELECT vsync_period_ns * 6 FROM vsync_config) THEN 1 ELSE 0 END as new_session
   FROM layer_frames
 ),
 sessions_map AS (
@@ -157,7 +192,7 @@ jank_frames AS (
     -- 隐形掉帧标记
     CASE WHEN sm.jank_type = 'None' OR sm.jank_type IS NULL THEN 1 ELSE 0 END as is_hidden_jank
   FROM sessions_map sm
-  CROSS JOIN timing_config tc
+  CROSS JOIN vsync_config tc
   WHERE (
     -- 非 BS：present_type 为权威信号
     (sm.present_type IN ('Late Present', 'Dropped Frame')
@@ -188,7 +223,7 @@ guilty_frame_candidates AS (
       ORDER BY prev.dur DESC
     ) AS guilt_rank
   FROM jank_frames jf
-  CROSS JOIN timing_config tc
+  CROSS JOIN vsync_config tc
   JOIN sessions_map prev
     ON prev.layer_name = jf.layer_name
     AND prev.session_id = jf.session_id

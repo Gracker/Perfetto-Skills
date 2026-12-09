@@ -1,6 +1,6 @@
 -- GENERATED FILE - DO NOT EDIT.
 -- Source: backend/skills/atomic/android_heap_graph_class_growth.skill.yaml
--- Source SHA-256: 7f3005702a7a0b160c86748bb1b535119fb9647f5d1bfa60496bf33c11551a55
+-- Source SHA-256: 40b459de42bfa853710336f7f47aec2fe849028924a67ebb23858b458a589858
 
 WITH RECURSIVE
 -- SPDX-License-Identifier: AGPL-3.0-or-later

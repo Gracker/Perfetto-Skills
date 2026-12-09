@@ -1,6 +1,6 @@
 GENERATED FILE - DO NOT EDIT.
 Source: backend/skills/composite/webview_drawfunctor_jank_chain.skill.yaml
-Source SHA-256: f955143f2e4366b68abd38648cac6d652dbd08240aecca385340a151f984ca93
+Source SHA-256: 9a4f57e03a4b9d5b87c89e9d05046d4520832b43bcd747d37309589b207bd6ef
 # WebView GL Functor 卡顿链路
 
 This reference is the portable Agent Skill projection of the source definition. Execute SQL with `perfetto_query.py`; bind declared scalar or JSON-array inputs through `--param`, load prerequisites through `--module`, and pass non-empty saved rows from prior steps through `--result`; dotted fields and numeric indexes select saved scalar values. Evaluate conditions and dependent Skill calls in the listed order.

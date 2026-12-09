@@ -1,6 +1,6 @@
 GENERATED FILE - DO NOT EDIT.
 Source: backend/skills/pipelines/android_view_standard_legacy.skill.yaml
-Source SHA-256: d8fe546bae8598f1219b54726508d49b14987a39b00eefea27cc12c606be3310
+Source SHA-256: 5fcdb505d0195faace5ed8bceafc905ab5470b9a6331073e610921350668979a
 # 标准 Android View (Legacy)
 
 This reference is the portable Agent Skill projection of the source definition. Execute SQL with `perfetto_query.py`; bind declared scalar or JSON-array inputs through `--param`, load prerequisites through `--module`, and pass non-empty saved rows from prior steps through `--result`; dotted fields and numeric indexes select saved scalar values. Evaluate conditions and dependent Skill calls in the listed order.
@@ -43,11 +43,9 @@ deviation_anchors: baseline_legacy_no_blast_anchor_6
 required_signals:
 - thread: RenderThread
   min_count: 1
-- thread: main
-  min_count: 1
 scoring_signals:
 - signal: has_queue_buffer
-  slice_pattern: '*queueBuffer*'
+  slice_pattern: queueBuffer*
   weight: 30
 - signal: has_dequeue_buffer
   slice_pattern: '*dequeueBuffer*'
@@ -58,10 +56,6 @@ scoring_signals:
 exclude_if:
 - slice_pattern: '*BLASTBufferQueue*'
 - slice_pattern: '*applyTransaction*'
-- thread: 1.ui
-- thread: CrRendererMain
-- thread: UnityMain
-- thread: UnityGfx
 ```
 
 ## Teaching model

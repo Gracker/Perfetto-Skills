@@ -1,8 +1,71 @@
 -- GENERATED FILE - DO NOT EDIT.
 -- Source: backend/skills/composite/scrolling_analysis.skill.yaml
--- Source SHA-256: 7b6db2bdf39a9b8588e3dbec921991ced81edd6d9a6d7426184f2b1a7d9a3c5a
+-- Source SHA-256: c8fa8d9388bb239f0a86f35669ebe6c6c70f8b1cc8e13bdd22531b1fa4a1668f
 
 WITH
+-- Fragment: vsync_config
+-- Estimates VSync period using scoped then trace-wide VSYNC/FrameTimeline evidence.
+-- The explicit 16.67ms default is used only when the trace has no usable timing evidence.
+-- Snaps to nearest standard refresh rate (30/60/90/120/144/165 Hz) to avoid
+-- half-period toggle contamination and jitter-induced miscalculation.
+-- Params: ${start_ts}, ${end_ts}
+vsync_counter_intervals AS (
+  SELECT t.name AS track_name, c.ts,
+    c.ts - LAG(c.ts) OVER (PARTITION BY c.track_id ORDER BY c.ts) AS interval_ns
+  FROM counter_track t JOIN counter c ON c.track_id = t.id
+  WHERE t.name IN ('VSYNC-app', 'VSYNC-sf')
+),
+-- SF can sleep through display ticks when the app produces frames slowly.
+-- Keep both ends of each scoped interval inside the padded window.
+vsync_counter_periods AS (
+  SELECT track_name,
+    PERCENTILE(interval_ns, 50) FILTER (WHERE
+      (${start_ts} IS NULL OR ts - interval_ns >= ${start_ts} - 100000000)
+      AND (${end_ts} IS NULL OR ts < ${end_ts} + 100000000)) AS scoped_ns,
+    PERCENTILE(interval_ns, 50) AS trace_ns
+  FROM vsync_counter_intervals
+  WHERE interval_ns > 5500000 AND interval_ns < 50000000
+  GROUP BY track_name
+),
+vsync_candidates AS (
+  SELECT scoped_ns AS period_ns, 1 AS priority, track_name, 'vsync_counter' AS source
+    FROM vsync_counter_periods
+  UNION ALL
+  SELECT PERCENTILE(dur, 50), 2, NULL, 'expected_frame'
+    FROM expected_frame_timeline_slice WHERE dur > 5000000 AND dur < 50000000
+    AND (${start_ts} IS NULL OR ts >= ${start_ts})
+    AND (${end_ts} IS NULL OR ts < ${end_ts})
+  UNION ALL
+  SELECT trace_ns, 3, track_name, 'vsync_counter' FROM vsync_counter_periods
+  UNION ALL
+  SELECT PERCENTILE(dur, 50), 4, NULL, 'expected_frame'
+    FROM expected_frame_timeline_slice WHERE dur > 5000000 AND dur < 50000000
+  UNION ALL
+  SELECT 16666667, 5, NULL, 'default_60hz_no_trace_timing'
+),
+raw_vsync_config AS (
+  SELECT CAST(period_ns AS INTEGER) AS raw_ns, track_name,
+    CASE WHEN priority = 5 THEN source
+      WHEN priority <= 2 AND ${start_ts} IS NOT NULL AND ${end_ts} IS NOT NULL THEN 'scoped_' || source
+      ELSE 'trace_wide_' || source END AS vsync_source
+  FROM vsync_candidates WHERE period_ns > 0
+  ORDER BY priority, CASE WHEN track_name = 'VSYNC-app' THEN 0 ELSE 1 END LIMIT 1
+),
+vsync_config AS (
+  SELECT
+    CASE
+      WHEN raw_ns BETWEEN 5500000 AND 6500000 THEN 6060606
+      WHEN raw_ns BETWEEN 6500001 AND 7500000 THEN 6944444
+      WHEN raw_ns BETWEEN 7500001 AND 9500000 THEN 8333333
+      WHEN raw_ns BETWEEN 9500001 AND 12500000 THEN 11111111
+      WHEN raw_ns BETWEEN 12500001 AND 20000000 THEN 16666667
+      WHEN raw_ns BETWEEN 20000001 AND 35000000 THEN 33333333
+      ELSE raw_ns
+    END AS vsync_period_ns,
+    vsync_source, track_name AS counter_source
+  FROM raw_vsync_config
+)
+,
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Copyright (C) 2024-2026 Gracker (Chris)
 -- This file is part of SmartPerfetto. See LICENSE for details.
@@ -14,35 +77,6 @@ effective_target_processes AS (
   WHERE ${__process_scope.upid} IS NULL OR upid = ${__process_scope.upid}
 )
 ,
--- 获取 VSync 周期（从 VSYNC-sf 信号计算，限定在分析区间内）
-vsync_intervals AS (
-  SELECT
-    c.ts - LAG(c.ts) OVER (ORDER BY c.ts) as interval_ns
-  FROM counter c
-  JOIN counter_track t ON c.track_id = t.id
-  WHERE t.name = 'VSYNC-sf'
-    AND (${start_ts} IS NULL OR c.ts >= ${start_ts})
-    AND (${end_ts} IS NULL OR c.ts < ${end_ts})
-),
-timing_config AS (
-  SELECT CASE
-    WHEN raw_ns BETWEEN 5500000 AND 6500000 THEN 6060606
-    WHEN raw_ns BETWEEN 6500001 AND 7500000 THEN 6944444
-    WHEN raw_ns BETWEEN 7500001 AND 9500000 THEN 8333333
-    WHEN raw_ns BETWEEN 9500001 AND 12500000 THEN 11111111
-    WHEN raw_ns BETWEEN 12500001 AND 20000000 THEN 16666667
-    WHEN raw_ns BETWEEN 20000001 AND 35000000 THEN 33333333
-    ELSE raw_ns
-  END AS vsync_period_ns
-  FROM (
-    SELECT CAST(COALESCE(
-      (SELECT PERCENTILE(interval_ns, 50)
-       FROM vsync_intervals
-       WHERE interval_ns > 5500000 AND interval_ns < 50000000),
-      16666667
-    ) AS INTEGER) AS raw_ns
-  )
-),
 -- APP_FRAME_DEDUP_CTES_BEGIN
 app_frame_rows AS (
   SELECT
@@ -103,7 +137,7 @@ frame_time_range_stats AS (
     COALESCE(SUM(
       CASE
         WHEN prev_present_ts IS NOT NULL
-          AND frame_ts - prev_present_ts > (SELECT vsync_period_ns * 6 FROM timing_config)
+          AND frame_ts - prev_present_ts > (SELECT vsync_period_ns * 6 FROM vsync_config)
         THEN frame_ts - prev_present_ts
         ELSE 0
       END
@@ -111,7 +145,7 @@ frame_time_range_stats AS (
     COALESCE(SUM(
       CASE
         WHEN prev_present_ts IS NOT NULL
-          AND frame_ts - prev_present_ts > (SELECT vsync_period_ns * 6 FROM timing_config)
+          AND frame_ts - prev_present_ts > (SELECT vsync_period_ns * 6 FROM vsync_config)
         THEN 1
         ELSE 0
       END
@@ -127,10 +161,10 @@ time_range AS (
     session_break_count,
     CASE
       WHEN raw_duration_ns IS NULL OR raw_duration_ns <= 0
-        THEN (SELECT vsync_period_ns FROM timing_config)
+        THEN (SELECT vsync_period_ns FROM vsync_config)
       ELSE MAX(
         raw_duration_ns - inter_session_idle_ns,
-        (SELECT vsync_period_ns FROM timing_config)
+        (SELECT vsync_period_ns FROM vsync_config)
       )
     END as duration_ns
   FROM frame_time_range_stats
@@ -149,8 +183,8 @@ valid_frame_intervals AS (
   FROM app_frame_intervals
   WHERE prev_present_ts IS NOT NULL
     AND present_ts > prev_present_ts
-    AND present_ts - prev_present_ts >= (SELECT vsync_period_ns FROM timing_config) * 0.5
-    AND present_ts - prev_present_ts <= (SELECT vsync_period_ns FROM timing_config) * 6
+    AND present_ts - prev_present_ts >= (SELECT vsync_period_ns FROM vsync_config) * 0.5
+    AND present_ts - prev_present_ts <= (SELECT vsync_period_ns FROM vsync_config) * 6
 ),
 -- App 报告的掉帧（旧逻辑，仅供参考）
 -- Present-interval columns come from present gaps only. Without a valid
@@ -206,8 +240,8 @@ consumer_frame_signals AS (
         AND (jank_responsibility != 'BUFFER_STUFFING' OR android_is_missed_frame_type(jank_type)) THEN 1
       WHEN jank_responsibility = 'BUFFER_STUFFING'
         AND prev_present_ts IS NOT NULL
-        AND present_ts - prev_present_ts > (SELECT vsync_period_ns FROM timing_config) * 1.5
-        AND present_ts - prev_present_ts <= (SELECT vsync_period_ns FROM timing_config) * 6 THEN 1
+        AND present_ts - prev_present_ts > (SELECT vsync_period_ns FROM vsync_config) * 1.5
+        AND present_ts - prev_present_ts <= (SELECT vsync_period_ns FROM vsync_config) * 6 THEN 1
       ELSE 0
     END as consumer_jank,
     CASE
@@ -221,11 +255,11 @@ consumer_frame_signals AS (
         (present_type IN ('Late Present', 'Dropped Frame')
           AND (jank_responsibility != 'BUFFER_STUFFING' OR android_is_missed_frame_type(jank_type)))
         OR (jank_responsibility = 'BUFFER_STUFFING' AND prev_present_ts IS NOT NULL
-            AND present_ts - prev_present_ts > (SELECT vsync_period_ns FROM timing_config) * 1.5
-            AND present_ts - prev_present_ts <= (SELECT vsync_period_ns FROM timing_config) * 6)
+            AND present_ts - prev_present_ts > (SELECT vsync_period_ns FROM vsync_config) * 1.5
+            AND present_ts - prev_present_ts <= (SELECT vsync_period_ns FROM vsync_config) * 6)
       ) AND prev_present_ts IS NOT NULL
-        AND present_ts - prev_present_ts > (SELECT vsync_period_ns FROM timing_config) * 1.5
-      THEN MAX(CAST(ROUND((present_ts - prev_present_ts) * 1.0 / (SELECT vsync_period_ns FROM timing_config) - 1, 0) AS INTEGER), 0)
+        AND present_ts - prev_present_ts > (SELECT vsync_period_ns FROM vsync_config) * 1.5
+      THEN MAX(CAST(ROUND((present_ts - prev_present_ts) * 1.0 / (SELECT vsync_period_ns FROM vsync_config) - 1, 0) AS INTEGER), 0)
       ELSE 0
     END as vsync_missed
   FROM consumer_layer_frames
@@ -263,9 +297,9 @@ resolved_jank AS (
 )
 SELECT
   (SELECT total FROM app_stats) as total_frames,
-  -- 感知掉帧（排除 Buffer Stuffing）— 用户真正能感知到的掉帧
+  -- 混合信号含框架晚拍，呈现评级由 smoothness_basis 单独给出
   (SELECT perceived_jank_frames FROM resolved_jank) as perceived_jank_frames,
-  -- 感知掉帧率（主指标，用于 rating）
+  -- Skill 混合口径
   ROUND(
     100.0 * (SELECT perceived_jank_frames FROM resolved_jank) / NULLIF((SELECT total FROM app_stats), 0),
     2
@@ -299,32 +333,13 @@ SELECT
   ROUND((SELECT duration_ns FROM time_range) / 1e9, 2) as duration_sec,
   MIN(
     ROUND(1e9 * (SELECT total FROM app_stats) / NULLIF((SELECT duration_ns FROM time_range), 0), 1),
-    CAST(ROUND(1e9 / (SELECT vsync_period_ns FROM timing_config)) AS INTEGER)
+    CAST(ROUND(1e9 / (SELECT vsync_period_ns FROM vsync_config)) AS INTEGER)
   ) as actual_fps,
-  CAST(ROUND(1e9 / (SELECT vsync_period_ns FROM timing_config)) AS INTEGER) as refresh_rate,
-  -- 评级基于感知掉帧率（排除 Buffer Stuffing），但先过两道门。
-  CASE
-    -- ① 样本量门槛。5 帧（一次 65ms 通知栏窗口）曾被评成「较差」——
-    -- 那不是评价，是把噪声打扮成结论。20 帧在 120Hz 下不到 0.2s、
-    -- 60Hz 下不到 0.4s，真实的短手势仍然评得出来。
-    WHEN (SELECT total FROM app_stats) < 20 THEN '样本不足'
-    -- ② 帧率达成率门槛。只看掉帧率时，120Hz 屏上 31fps 因为「每一帧都准时」
-    -- 被评成「优秀」。准时地少给一半以上的帧不是优秀。
-    WHEN MIN(
-           ROUND(1e9 * (SELECT total FROM app_stats) / NULLIF((SELECT duration_ns FROM time_range), 0), 1),
-           CAST(ROUND(1e9 / (SELECT vsync_period_ns FROM timing_config)) AS INTEGER)
-         ) < CAST(ROUND(1e9 / (SELECT vsync_period_ns FROM timing_config)) AS INTEGER) * 0.5
-      THEN '一般'
-    WHEN (SELECT perceived_jank_frames FROM resolved_jank) = 0 THEN '优秀'
-    WHEN 100.0 * (SELECT perceived_jank_frames FROM resolved_jank) / NULLIF((SELECT total FROM app_stats), 0) < 1 THEN '优秀'
-    WHEN 100.0 * (SELECT perceived_jank_frames FROM resolved_jank) / NULLIF((SELECT total FROM app_stats), 0) < 5 THEN '良好'
-    WHEN 100.0 * (SELECT perceived_jank_frames FROM resolved_jank) / NULLIF((SELECT total FROM app_stats), 0) < 15 THEN '一般'
-    ELSE '较差'
-  END as rating,
+  CAST(ROUND(1e9 / (SELECT vsync_period_ns FROM vsync_config)) AS INTEGER) as refresh_rate,
   (SELECT fps_source FROM resolved_jank) as fps_source,
   (SELECT max_vsync_missed FROM resolved_jank) as max_vsync_missed,
   (SELECT total_vsync_missed FROM resolved_jank) as total_vsync_missed,
-  ROUND((SELECT vsync_period_ns FROM timing_config) / 1e6, 2) as vsync_period_ms,
+  ROUND((SELECT vsync_period_ns FROM vsync_config) / 1e6, 2) as vsync_period_ms,
   -- Producer-bound ledger columns. The window is the analysed frame range
   -- rather than the requested range, so a later requirement binds to what
   -- was actually measured. Status is `unavailable` rather than a zero rate

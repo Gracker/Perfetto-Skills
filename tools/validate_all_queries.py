@@ -60,6 +60,15 @@ def validate_sql_syntax(
     )
     rendered = re.sub(r"\$table\b", "__perfetto_macro_table", rendered)
     rendered = re.sub(r"\$[A-Za-z_][A-Za-z0-9_]*", "NULL", rendered)
+    # Perfetto's interval intersection takes a list of tables and a list of
+    # partition columns. Its empty column list () is not a SQLite expression.
+    rendered = re.sub(
+        r"(\b_interval_intersect!\(\s*\(\s*[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)+\s*\)\s*,\s*)"
+        r"\(\s*\)(\s*\))",
+        r"\g<1>NULL\2",
+        rendered,
+        flags=re.IGNORECASE,
+    )
     rendered = re.sub(r"\b([A-Za-z_][A-Za-z0-9_]*)!\(", r"\1(", rendered)
     rendered = re.sub(
         r"INCLUDE\s+PERFETTO\s+MODULE\s+[A-Za-z_][A-Za-z0-9_.]*\s*;",
@@ -358,7 +367,7 @@ def assert_rows(rows: list[dict[str, object]], assertion: dict[str, object]) -> 
     field = assertion.get("field")
     kind = assertion.get("kind")
     if kind == "field_equals":
-        if rows[0].get(field) != assertion.get("value"):
+        if "value" not in assertion or field not in rows[0] or rows[0][field] != assertion["value"]:
             raise AssertionError(f"{field} did not equal expected value")
     elif kind == "field_positive":
         if not isinstance(rows[0].get(field), (int, float)) or rows[0][field] <= 0:

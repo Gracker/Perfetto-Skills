@@ -1,6 +1,6 @@
 GENERATED FILE - DO NOT EDIT.
 Source: backend/skills/composite/flutter_scrolling_analysis.skill.yaml
-Source SHA-256: 1f345fc088535bbce0d3edac849ed979ebf199178b142f2f24cc08d716a5a5f0
+Source SHA-256: bc1a9d090640264149bc238944236a8eb8f3553859be2e91b54923b49f92a6b4
 # Flutter 滑动分析
 
 This reference is the portable Agent Skill projection of the source definition. Execute SQL with `perfetto_query.py`; bind declared scalar or JSON-array inputs through `--param`, load prerequisites through `--module`, and pass non-empty saved rows from prior steps through `--result`; dotted fields and numeric indexes select saved scalar values. Evaluate conditions and dependent Skill calls in the listed order.
@@ -85,6 +85,8 @@ display:
   title: Flutter 帧渲染概览
   format: table
 sql_fragments:
+- fragments/vsync_config.sql
+- fragments/scoped_panel_counter.sql
 - fragments/flutter_process_identity.sql
 save_as: overview
 ```
@@ -153,6 +155,8 @@ display:
     label: 结论边界
     type: string
 sql_fragments:
+- fragments/vsync_config.sql
+- fragments/scoped_panel_counter.sql
 - fragments/flutter_process_identity.sql
 save_as: flutter_jank_stats
 ```

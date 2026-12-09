@@ -73,13 +73,13 @@
         "spdx": "AGPL-3.0-or-later"
       },
       "path": "sql/android_heap_graph_summary/heap_graph_dump_sizes.sql",
-      "sha256": "43473852e5ecfaec3294220feef3bb4db1a805f7736d37def7738b3cd3892281",
+      "sha256": "a98742381feacba72cf98346905bbd303d745d9c6a5228f71374e2d9db057b32",
       "signal_patterns": [],
       "skill_id": "android_heap_graph_summary",
       "source": {
         "path": "backend/skills/atomic/android_heap_graph_summary.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "de6251b10137d1d773f7eef2c440c14fbe12fc4312d3dee7872e20ec632eb0e8"
+        "sha256": "f5350626d3f1c9d6f557b8b28012f94a39bdc438f4068e29b6fe3190c8a73bb4"
       },
       "sql_dependencies": {
         "creates": [
@@ -188,7 +188,7 @@
         "spdx": "AGPL-3.0-or-later"
       },
       "path": "sql/android_heap_graph_summary/heap_graph_availability.sql",
-      "sha256": "bdcea42375cd1b788a552c1857a200960dc0572e1243b88f08f3d1f59feb5144",
+      "sha256": "6607c7ee5a51ea3432e5da6918fce75470d1504d4ad75d0a9a3c27a56f3161cc",
       "signal_patterns": [
         "heap_graph*",
         "hprof*",
@@ -198,7 +198,7 @@
       "source": {
         "path": "backend/skills/atomic/android_heap_graph_summary.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "de6251b10137d1d773f7eef2c440c14fbe12fc4312d3dee7872e20ec632eb0e8"
+        "sha256": "f5350626d3f1c9d6f557b8b28012f94a39bdc438f4068e29b6fe3190c8a73bb4"
       },
       "sql_dependencies": {
         "creates": [],
@@ -325,7 +325,7 @@
         "spdx": "AGPL-3.0-or-later"
       },
       "path": "sql/android_heap_graph_summary/heap_graph_samples.sql",
-      "sha256": "020b17b4f81be6861cd6da466e1397fb64d0184b7dc291206771fb340cb43fcd",
+      "sha256": "cb4f3b7abb5212bfa4bf6153776442f166e32943566a0e081666bfbccb0b0883",
       "signal_patterns": [
         "heap_graph*",
         "hprof*"
@@ -334,7 +334,7 @@
       "source": {
         "path": "backend/skills/atomic/android_heap_graph_summary.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "de6251b10137d1d773f7eef2c440c14fbe12fc4312d3dee7872e20ec632eb0e8"
+        "sha256": "f5350626d3f1c9d6f557b8b28012f94a39bdc438f4068e29b6fe3190c8a73bb4"
       },
       "sql_dependencies": {
         "creates": [],
@@ -461,7 +461,7 @@
         "spdx": "AGPL-3.0-or-later"
       },
       "path": "sql/android_heap_graph_summary/heap_graph_truncation.sql",
-      "sha256": "c620037f1cba1524d8a1db46c2ed45e234fb04fef809e1a0d96f07d712d492eb",
+      "sha256": "dbe658bcabf32d4149c3cb1b93a323f0c47aec8e6be4a360da860d204e39d8c0",
       "signal_patterns": [
         "heap_graph*",
         "hprof*"
@@ -470,7 +470,7 @@
       "source": {
         "path": "backend/skills/atomic/android_heap_graph_summary.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "de6251b10137d1d773f7eef2c440c14fbe12fc4312d3dee7872e20ec632eb0e8"
+        "sha256": "f5350626d3f1c9d6f557b8b28012f94a39bdc438f4068e29b6fe3190c8a73bb4"
       },
       "sql_dependencies": {
         "creates": [],
@@ -595,7 +595,7 @@
         "spdx": "AGPL-3.0-or-later"
       },
       "path": "sql/android_heap_graph_summary/top_retained_classes.sql",
-      "sha256": "5129a4fc4e0e7f8da40a481d916daea64723fa06c42c6309f932ee0efc105eb1",
+      "sha256": "c958f5b83a08b5f58d9c77c421f9e825113db32566f7cd46942129c87cf0ad73",
       "signal_patterns": [
         "*Activity*",
         "*Fragment*",
@@ -606,7 +606,7 @@
       "source": {
         "path": "backend/skills/atomic/android_heap_graph_summary.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "de6251b10137d1d773f7eef2c440c14fbe12fc4312d3dee7872e20ec632eb0e8"
+        "sha256": "f5350626d3f1c9d6f557b8b28012f94a39bdc438f4068e29b6fe3190c8a73bb4"
       },
       "sql_dependencies": {
         "creates": [],

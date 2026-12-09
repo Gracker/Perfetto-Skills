@@ -1,6 +1,6 @@
 GENERATED FILE - DO NOT EDIT.
 Source: backend/skills/atomic/present_fence_timing.skill.yaml
-Source SHA-256: 9e5adfaae742b5ab37687acc966a57565c867df82c5a3c63c794d89bf486b258
+Source SHA-256: 10b97eb7befeb22eb6bbecffde0247df0ad4d74d2b781bfcc26441f3367aa93e
 # Present Fence 时序分析
 
 This reference is the portable Agent Skill projection of the source definition. Execute SQL with `perfetto_query.py`; bind declared scalar or JSON-array inputs through `--param`, load prerequisites through `--module`, and pass non-empty saved rows from prior steps through `--result`; dotted fields and numeric indexes select saved scalar values. Evaluate conditions and dependent Skill calls in the listed order.
@@ -116,6 +116,8 @@ display:
   - name: gpu_status
     label: GPU 状态
     type: string
+sql_fragments:
+- fragments/vsync_config.sql
 save_as: fence_stats
 optional: true
 ```

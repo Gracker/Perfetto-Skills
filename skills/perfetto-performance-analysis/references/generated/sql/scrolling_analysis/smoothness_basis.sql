@@ -1,6 +1,6 @@
 -- GENERATED FILE - DO NOT EDIT.
 -- Source: backend/skills/composite/scrolling_analysis.skill.yaml
--- Source SHA-256: 7b6db2bdf39a9b8588e3dbec921991ced81edd6d9a6d7426184f2b1a7d9a3c5a
+-- Source SHA-256: c8fa8d9388bb239f0a86f35669ebe6c6c70f8b1cc8e13bdd22531b1fa4a1668f
 
 WITH
 -- SPDX-License-Identifier: AGPL-3.0-or-later
@@ -20,62 +20,47 @@ effective_target_processes AS (
 -- Snaps to nearest standard refresh rate (30/60/90/120/144/165 Hz) to avoid
 -- half-period toggle contamination and jitter-induced miscalculation.
 -- Params: ${start_ts}, ${end_ts}
-vsync_ticks AS (
-  SELECT c.ts, c.ts - LAG(c.ts) OVER (ORDER BY c.ts) as interval_ns
-  FROM counter c
-  JOIN counter_track t ON c.track_id = t.id
-  WHERE t.name = 'VSYNC-sf'
-    AND (${start_ts} IS NULL OR c.ts >= ${start_ts} - 100000000)
-    AND (${end_ts} IS NULL OR c.ts < ${end_ts} + 100000000)
+vsync_counter_intervals AS (
+  SELECT t.name AS track_name, c.ts,
+    c.ts - LAG(c.ts) OVER (PARTITION BY c.track_id ORDER BY c.ts) AS interval_ns
+  FROM counter_track t JOIN counter c ON c.track_id = t.id
+  WHERE t.name IN ('VSYNC-app', 'VSYNC-sf')
 ),
-trace_vsync_ticks AS (
-  SELECT c.ts, c.ts - LAG(c.ts) OVER (ORDER BY c.ts) as interval_ns
-  FROM counter c
-  JOIN counter_track t ON c.track_id = t.id
-  WHERE t.name = 'VSYNC-sf'
+-- SF can sleep through display ticks when the app produces frames slowly.
+-- Keep both ends of each scoped interval inside the padded window.
+vsync_counter_periods AS (
+  SELECT track_name,
+    PERCENTILE(interval_ns, 50) FILTER (WHERE
+      (${start_ts} IS NULL OR ts - interval_ns >= ${start_ts} - 100000000)
+      AND (${end_ts} IS NULL OR ts < ${end_ts} + 100000000)) AS scoped_ns,
+    PERCENTILE(interval_ns, 50) AS trace_ns
+  FROM vsync_counter_intervals
+  WHERE interval_ns > 5500000 AND interval_ns < 50000000
+  GROUP BY track_name
 ),
-expected_frame_vsync AS (
-  SELECT CAST(PERCENTILE(dur, 50) AS INTEGER) as period_ns
-  FROM expected_frame_timeline_slice
-  WHERE dur > 5000000 AND dur < 50000000
+vsync_candidates AS (
+  SELECT scoped_ns AS period_ns, 1 AS priority, track_name, 'vsync_counter' AS source
+    FROM vsync_counter_periods
+  UNION ALL
+  SELECT PERCENTILE(dur, 50), 2, NULL, 'expected_frame'
+    FROM expected_frame_timeline_slice WHERE dur > 5000000 AND dur < 50000000
     AND (${start_ts} IS NULL OR ts >= ${start_ts})
     AND (${end_ts} IS NULL OR ts < ${end_ts})
-),
-trace_expected_frame_vsync AS (
-  SELECT CAST(PERCENTILE(dur, 50) AS INTEGER) as period_ns
-  FROM expected_frame_timeline_slice
-  WHERE dur > 5000000 AND dur < 50000000
+  UNION ALL
+  SELECT trace_ns, 3, track_name, 'vsync_counter' FROM vsync_counter_periods
+  UNION ALL
+  SELECT PERCENTILE(dur, 50), 4, NULL, 'expected_frame'
+    FROM expected_frame_timeline_slice WHERE dur > 5000000 AND dur < 50000000
+  UNION ALL
+  SELECT 16666667, 5, NULL, 'default_60hz_no_trace_timing'
 ),
 raw_vsync_config AS (
-  SELECT
-    CAST(COALESCE(
-      (SELECT PERCENTILE(interval_ns, 50)
-       FROM vsync_ticks
-       WHERE interval_ns > 5500000 AND interval_ns < 50000000),
-      (SELECT period_ns FROM expected_frame_vsync WHERE period_ns > 0),
-      (SELECT PERCENTILE(interval_ns, 50)
-       FROM trace_vsync_ticks
-       WHERE interval_ns > 5500000 AND interval_ns < 50000000),
-      (SELECT period_ns FROM trace_expected_frame_vsync WHERE period_ns > 0),
-      16666667
-    ) AS INTEGER) as raw_ns,
-    CASE
-      WHEN (SELECT COUNT(*) FROM vsync_ticks WHERE interval_ns > 5500000 AND interval_ns < 50000000) > 0
-        THEN CASE
-          WHEN ${start_ts} IS NULL OR ${end_ts} IS NULL THEN 'trace_wide_vsync_counter'
-          ELSE 'scoped_vsync_counter'
-        END
-      WHEN (SELECT period_ns FROM expected_frame_vsync WHERE period_ns > 0) IS NOT NULL
-        THEN CASE
-          WHEN ${start_ts} IS NULL OR ${end_ts} IS NULL THEN 'trace_wide_expected_frame'
-          ELSE 'scoped_expected_frame'
-        END
-      WHEN (SELECT COUNT(*) FROM trace_vsync_ticks WHERE interval_ns > 5500000 AND interval_ns < 50000000) > 0
-        THEN 'trace_wide_vsync_counter'
-      WHEN (SELECT period_ns FROM trace_expected_frame_vsync WHERE period_ns > 0) IS NOT NULL
-        THEN 'trace_wide_expected_frame'
-      ELSE 'default_60hz_no_trace_timing'
-    END as vsync_source
+  SELECT CAST(period_ns AS INTEGER) AS raw_ns, track_name,
+    CASE WHEN priority = 5 THEN source
+      WHEN priority <= 2 AND ${start_ts} IS NOT NULL AND ${end_ts} IS NOT NULL THEN 'scoped_' || source
+      ELSE 'trace_wide_' || source END AS vsync_source
+  FROM vsync_candidates WHERE period_ns > 0
+  ORDER BY priority, CASE WHEN track_name = 'VSYNC-app' THEN 0 ELSE 1 END LIMIT 1
 ),
 vsync_config AS (
   SELECT
@@ -88,7 +73,7 @@ vsync_config AS (
       WHEN raw_ns BETWEEN 20000001 AND 35000000 THEN 33333333
       ELSE raw_ns
     END AS vsync_period_ns,
-    vsync_source
+    vsync_source, track_name AS counter_source
   FROM raw_vsync_config
 )
 ,
@@ -180,10 +165,6 @@ mtw_events AS (
   UNION ALL SELECT utid, end_ts, kind, -1 FROM mtw_intervals
   UNION ALL SELECT utid, window_start_ts, 'boundary', 0 FROM mtw_threads
   UNION ALL SELECT utid, window_end_ts, 'boundary', 0 FROM mtw_threads
-  -- Zero-delta annotation endpoints let task/hotspot integrals use equality
-  -- joins. This adds O(scoped slices) events, never endpoints x all slices.
-  UNION ALL SELECT utid, start_ts, 'boundary', 0 FROM mtw_slices
-  UNION ALL SELECT utid, end_ts, 'boundary', 0 FROM mtw_slices
 ),
 mtw_event_deltas AS (
   SELECT utid, ts,
@@ -230,18 +211,25 @@ mtw_segments AS MATERIALIZED (
   FROM mtw_sweep s LEFT JOIN mtw_frame_bounds f USING (utid)
   WHERE s.end_ts > s.start_ts
 ),
-mtw_segment_integrals AS (
-  SELECT utid, start_ts, end_ts,
-    SUM(CASE WHEN phase != 'inside_doFrame' THEN end_ts - start_ts ELSE 0 END)
-      OVER (PARTITION BY utid ORDER BY start_ts ROWS UNBOUNDED PRECEDING) AS outside_at_end_ns,
-    CASE WHEN phase != 'inside_doFrame' THEN end_ts - start_ts ELSE 0 END AS outside_ns
-  FROM mtw_segments
+-- Task ranking needs outside-doFrame time at slice endpoints. Keep this
+-- one-dimensional union integral separate from the thread-state sweep.
+mtw_frame_events AS (
+  SELECT utid, start_ts AS ts, 1 AS delta FROM mtw_frames
+  UNION ALL SELECT utid, end_ts, -1 FROM mtw_frames
+  UNION ALL SELECT utid, start_ts, 0 FROM mtw_slices
+  UNION ALL SELECT utid, end_ts, 0 FROM mtw_slices
+  UNION ALL SELECT utid, window_start_ts, 0 FROM mtw_threads
+  UNION ALL SELECT utid, window_end_ts, 0 FROM mtw_threads
+),
+mtw_frame_endpoints AS (
+  SELECT utid, ts, SUM(SUM(delta)) OVER w AS depth, LEAD(ts) OVER w AS next_ts
+  FROM mtw_frame_events GROUP BY utid, ts
+  WINDOW w AS (PARTITION BY utid ORDER BY ts ROWS UNBOUNDED PRECEDING)
 ),
 mtw_outside_integrals AS MATERIALIZED (
-  SELECT utid, start_ts AS ts, outside_at_end_ns - outside_ns AS outside_ns FROM mtw_segment_integrals
-  UNION ALL
-  SELECT s.utid, s.end_ts, s.outside_at_end_ns FROM mtw_segment_integrals s
-    JOIN mtw_threads t ON s.utid = t.utid AND s.end_ts = t.window_end_ts
+  SELECT utid, ts, COALESCE(SUM(CASE WHEN depth = 0 THEN next_ts - ts ELSE 0 END)
+    OVER (PARTITION BY utid ORDER BY ts ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING), 0) AS outside_ns
+  FROM mtw_frame_endpoints
 ),
 mtw_summary_segments AS (
   SELECT *, phase AS summary_phase FROM mtw_segments
@@ -357,39 +345,10 @@ ft_frames AS MATERIALIZED (
     AND (${end_ts} IS NULL OR a.ts < ${end_ts})
     AND COALESCE(a.display_frame_token, a.surface_frame_token) IS NOT NULL
 ),
--- The split period of scroll_sessions (VSYNC-sf median in the window,
--- else 60Hz), so session ids and bounds match that list.
-session_split_intervals AS (
-  SELECT c.ts - LAG(c.ts) OVER (ORDER BY c.ts) as interval_ns
-  FROM counter c
-  JOIN counter_track t ON c.track_id = t.id
-  WHERE t.name = 'VSYNC-sf'
-    AND (${start_ts} IS NULL OR c.ts >= ${start_ts})
-    AND (${end_ts} IS NULL OR c.ts < ${end_ts})
-),
-session_split_config AS (
-  SELECT CASE
-    WHEN raw_ns BETWEEN 5500000 AND 6500000 THEN 6060606
-    WHEN raw_ns BETWEEN 6500001 AND 7500000 THEN 6944444
-    WHEN raw_ns BETWEEN 7500001 AND 9500000 THEN 8333333
-    WHEN raw_ns BETWEEN 9500001 AND 12500000 THEN 11111111
-    WHEN raw_ns BETWEEN 12500001 AND 20000000 THEN 16666667
-    WHEN raw_ns BETWEEN 20000001 AND 35000000 THEN 33333333
-    ELSE raw_ns
-  END AS vsync_period_ns
-  FROM (
-    SELECT CAST(COALESCE(
-      (SELECT PERCENTILE(interval_ns, 50)
-       FROM session_split_intervals
-       WHERE interval_ns > 5500000 AND interval_ns < 50000000),
-      16666667
-    ) AS INTEGER) AS raw_ns
-  )
-),
 session_markers AS (
   SELECT upid, ts, dur,
     CASE WHEN ts - LAG(ts + dur) OVER (PARTITION BY upid ORDER BY ts)
-        <= (SELECT vsync_period_ns * 6 FROM session_split_config)
+        <= (SELECT vsync_period_ns * 6 FROM vsync_config)
       THEN 0 ELSE 1 END AS new_session
   FROM ft_frames WHERE dur > 0
 ),
@@ -440,24 +399,52 @@ gap_stats AS (
   GROUP BY upid, session_id, layer_name
 ),
 layer_stats AS (
-  SELECT upid, process_name, session_id, layer_name,
-    MIN(ts) AS start_ts, MAX(ts + MAX(dur, 0)) AS end_ts, COUNT(*) AS frames,
-    CAST(PERCENTILE(CASE WHEN dur > 0 THEN dur END, 50) AS INTEGER) AS dur_p50_ns,
-    CAST(PERCENTILE(CASE WHEN dur > 0 THEN dur END, 95) AS INTEGER) AS dur_p95_ns,
-    MAX(CASE WHEN dur > 0 THEN dur END) AS dur_max_ns,
-    SUM(CASE WHEN jank_type GLOB '*Buffer Stuffing*' THEN 1 ELSE 0 END) AS buffer_stuffing_frames,
-    SUM(CASE WHEN present_type = 'Dropped Frame' THEN 1 ELSE 0 END) AS dropped_frames,
-    SUM(CASE WHEN dur IS NULL OR dur <= 0 THEN 1 ELSE 0 END) AS incomplete_frames
-  FROM session_rows
-  GROUP BY upid, session_id, layer_name
+  SELECT r.upid, r.process_name, r.session_id, r.layer_name,
+    MIN(r.ts) AS start_ts, MAX(r.ts + MAX(r.dur, 0)) AS end_ts, COUNT(*) AS frames,
+    CAST(PERCENTILE(CASE WHEN r.dur > 0 THEN r.dur END, 50) AS INTEGER) AS dur_p50_ns,
+    CAST(PERCENTILE(CASE WHEN r.dur > 0 THEN r.dur END, 95) AS INTEGER) AS dur_p95_ns,
+    MAX(CASE WHEN r.dur > 0 THEN r.dur END) AS dur_max_ns,
+    SUM(CASE WHEN r.jank_type GLOB '*Buffer Stuffing*' THEN 1 ELSE 0 END) AS buffer_stuffing_frames,
+    SUM(CASE WHEN r.present_type = 'Dropped Frame' THEN 1 ELSE 0 END) AS dropped_frames,
+    SUM(CASE WHEN r.dur IS NULL OR r.dur <= 0 THEN 1 ELSE 0 END) AS incomplete_frames,
+    SUM(COALESCE(r.jank_type, 'None') != 'None') AS tagged_frames,
+    SUM(CASE
+      WHEN r.present_type = 'Dropped Frame' THEN 1
+      WHEN r.present_type = 'Late Present' AND (
+        COALESCE(r.jank_type, '') NOT GLOB '*Buffer Stuffing*'
+        OR r.jank_type GLOB '*Self Jank*'
+        OR r.jank_type GLOB '*SurfaceFlinger*'
+        OR android_is_app_jank_type(r.jank_type)
+        OR android_is_missed_frame_type(r.jank_type)
+      ) THEN 1
+      WHEN r.jank_type GLOB '*Buffer Stuffing*'
+        AND n.gap_ns > v.vsync_period_ns * 1.5
+        AND n.gap_ns <= v.vsync_period_ns * 6 THEN 1
+      ELSE 0
+    END) AS hybrid_frames
+  FROM session_rows r
+  LEFT JOIN presented_neighbors n ON n.id = r.id AND n.session_id = r.session_id
+  CROSS JOIN vsync_config v
+  GROUP BY r.upid, r.session_id, r.layer_name
 ),
--- One row per observed doFrame start, read only when the target has no
--- FrameTimeline frame in the window; a duration needs one complete marker.
+layer_totals AS (
+  SELECT l.upid, l.layer_name, SUM(l.frames) AS frames,
+    SUM(l.tagged_frames) AS tagged_frames, SUM(l.hybrid_frames) AS hybrid_frames,
+    SUM(g.gap_count) AS present_gap_count, SUM(g.gaps_over_budget) AS over_budget_gaps
+  FROM layer_stats l LEFT JOIN gap_stats g USING (upid, session_id, layer_name)
+  GROUP BY l.upid, l.layer_name
+),
+layer_samples AS (
+  SELECT *,
+    ROW_NUMBER() OVER (PARTITION BY upid ORDER BY frames DESC, layer_name) = 1 AS primary_layer,
+    COALESCE(present_gap_count, 0) >= 19 AS sufficient_sample
+  FROM layer_totals
+),
 doframe_starts AS (
   SELECT f.utid, f.raw_ts - f.previous_start_ts AS gap_ns,
     CASE WHEN f.marker_count = 1 THEN f.execution_end_ts - f.raw_ts END AS dur_ns
   FROM mtw_frame_sequence f
-  WHERE NOT EXISTS (SELECT 1 FROM ft_frames)
+  WHERE f.upid NOT IN (SELECT upid FROM layer_samples WHERE primary_layer AND sufficient_sample)
 ),
 doframe_stats AS (
   SELECT t.upid, t.process_name, t.window_start_ts, t.window_end_ts,
@@ -520,12 +507,46 @@ budgeted_rows AS (
       WHEN v.vsync_source NOT IN ('scoped_vsync_counter', 'trace_wide_vsync_counter')
         THEN 'derived_from_expected_frames'
       WHEN r.gap_p50_ns * 1.5 < v.vsync_period_ns THEN 'contradicted_by_observed_cadence'
+      WHEN v.counter_source = 'VSYNC-sf' AND v.vsync_period_ns BETWEEN
+        0.8 * app_cadence.gap_ns AND 1.25 * app_cadence.gap_ns
+        THEN 'unverified_app_cadence'
       ELSE 'measured'
     END AS budget_status
   FROM basis_rows r CROSS JOIN vsync_config v
+  LEFT JOIN (
+    SELECT upid, PERCENTILE(raw_ts - previous_start_ts, 50) AS gap_ns
+    FROM mtw_frame_sequence
+    WHERE previous_start_ts IS NOT NULL
+      AND (SELECT counter_source FROM vsync_config) = 'VSYNC-sf'
+    GROUP BY upid
+  ) app_cadence ON app_cadence.upid = r.upid
+),
+layer_budgets AS (
+  SELECT upid, layer_name,
+    MIN(budget_status IN ('measured', 'derived_from_expected_frames')) AS has_supported_budget
+  FROM budgeted_rows WHERE layer_name IS NOT NULL
+  GROUP BY upid, layer_name
+),
+rated_layers AS (
+  SELECT *,
+    CASE
+      WHEN COALESCE(has_supported_budget, 0) != 1 OR NOT sufficient_sample THEN 'unrated'
+      WHEN over_budget_gaps * 100.0 < present_gap_count THEN 'excellent'
+      WHEN over_budget_gaps * 100.0 < present_gap_count * 5 THEN 'good'
+      WHEN over_budget_gaps * 100.0 < present_gap_count * 15 THEN 'fair'
+      ELSE 'poor'
+    END AS smoothness_rating
+  FROM layer_samples JOIN layer_budgets USING (upid, layer_name)
 )
 SELECT r.upid, r.process_name, r.session_id, r.layer_name,
   printf('%d', r.start_ts) AS start_ts, printf('%d', r.end_ts) AS end_ts, r.frames,
+  l.primary_layer, COALESCE(l.smoothness_rating, 'unrated') AS smoothness_rating,
+  l.frames AS layer_frames, l.tagged_frames AS layer_tagged_frames,
+  ROUND(100.0 * l.tagged_frames / NULLIF(l.frames, 0), 2) AS layer_tagged_pct,
+  l.hybrid_frames AS layer_hybrid_frames,
+  ROUND(100.0 * l.hybrid_frames / NULLIF(l.frames, 0), 2) AS layer_hybrid_pct,
+  l.present_gap_count AS layer_present_gap_count, l.over_budget_gaps AS layer_over_budget_gaps,
+  ROUND(100.0 * l.over_budget_gaps / NULLIF(l.present_gap_count, 0), 2) AS layer_over_budget_pct,
   r.budget_ns, r.budget_source, r.cadence_metric,
   r.gap_count AS cadence_gap_count, r.gap_p50_ns AS cadence_gap_p50_ns,
   r.gap_p95_ns AS cadence_gap_p95_ns, r.gap_max_ns AS cadence_gap_max_ns,
@@ -543,5 +564,7 @@ SELECT r.upid, r.process_name, r.session_id, r.layer_name,
       THEN 'present_gaps_partial_frame_timeline'
     ELSE 'present_gaps_vs_budget'
   END AS verdict_basis
-FROM budgeted_rows r CROSS JOIN frame_timeline_coverage c
-ORDER BY r.upid, r.start_ts, r.layer_name
+FROM budgeted_rows r
+LEFT JOIN rated_layers l USING (upid, layer_name)
+CROSS JOIN frame_timeline_coverage c
+ORDER BY l.primary_layer DESC, r.upid, r.start_ts, r.layer_name

@@ -1,6 +1,6 @@
 -- GENERATED FILE - DO NOT EDIT.
 -- Source: backend/skills/fragments/process_state_scoped_intervals.sql
--- Source SHA-256: e1259d4744754109389cc50fe96e8c95d09a09c9b25f32d258fafaa2462fb498
+-- Source SHA-256: c363e37e2e35fe33c3dc3868533fa8b74020762b2e565fd80e5b33daca220ed8
 
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Copyright (C) 2024-2026 Gracker (Chris)
@@ -8,7 +8,8 @@
 
 -- Framework process-state intervals (android.process_state, trace processors
 -- after v58.2) for the requested process. Reads the private stdlib table
--- _android_process_state_intervals from the pinned v59.1 runtime. NONEXISTENT
+-- _android_process_state_intervals after the Skill probes its columns. The
+-- public view omits rank, package and lifecycle details used here. NONEXISTENT
 -- and EXITED stay visible as lifecycle markers, but callers must exclude both
 -- from alive time. An open interval (dur = -1) runs to trace end. The renamed
 -- state_change_reason keeps the product's reason column; exit_reason is a

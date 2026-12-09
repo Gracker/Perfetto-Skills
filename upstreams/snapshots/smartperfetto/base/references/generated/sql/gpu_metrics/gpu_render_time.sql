@@ -1,6 +1,6 @@
 -- GENERATED FILE - DO NOT EDIT.
 -- Source: backend/skills/atomic/gpu_metrics.skill.yaml
--- Source SHA-256: 80fe51882560c325dcd072ed62a0c07db6b43a2fdf215b072b366077ec1fbf51
+-- Source SHA-256: 71bd759c1a90cfe6fde88b3906c27dc1ebc64dea33be751e5e07ae346935ccf1
 
 WITH
 time_bounds AS (

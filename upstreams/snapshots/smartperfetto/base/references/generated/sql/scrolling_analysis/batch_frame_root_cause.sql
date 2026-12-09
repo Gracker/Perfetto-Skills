@@ -1,6 +1,6 @@
 -- GENERATED FILE - DO NOT EDIT.
 -- Source: backend/skills/composite/scrolling_analysis.skill.yaml
--- Source SHA-256: 7b6db2bdf39a9b8588e3dbec921991ced81edd6d9a6d7426184f2b1a7d9a3c5a
+-- Source SHA-256: c8fa8d9388bb239f0a86f35669ebe6c6c70f8b1cc8e13bdd22531b1fa4a1668f
 
 -- 批量帧根因分类：对采样上限内的消费端真实掉帧执行简化版根因决策树
 -- 与 jank_frame_detail 的 root_cause_summary 对齐的只有 direct-evidence（锁 / RT 同步）
@@ -80,34 +80,70 @@ android_input_events_normalized AS NOT MATERIALIZED (
 )
 ,
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- Copyright (C) 2024-2026 Gracker (Chris)
-
--- Input: system_windows(window_id, window_start_ts, window_end_ts).
--- The pinned linux.cpu.frequency relation exposes the native ucpu after a
--- machine_id + cpu join. Use that identity rather than merging cpu ordinals.
--- Zero is a recorded counter value, not missing data or proof that hardware
--- actually executed instructions at zero frequency.
-system_frequency_cpu_mapping AS (
-  SELECT cpu,id AS ucpu,machine_id,1 AS mapping_count FROM cpu
+-- Batched implementation of the clipped state/frequency relations used by
+-- scrolling frame attribution. The pinned interval tree returns half-open
+-- intersections even when windows or CPU frequency tracks overlap.
+-- Inputs: system_windows(window_id, window_start_ts, window_end_ts),
+-- system_target_threads(window_id, upid, utid, role).
+batch_windows AS MATERIALIZED (
+  SELECT CAST(ROW_NUMBER() OVER () AS INTEGER) AS id, window_id,
+    window_start_ts AS ts, window_end_ts - window_start_ts AS dur
+  FROM system_windows
+  WHERE window_end_ts > window_start_ts
 ),
-system_cpu_frequency_spans AS (
-  SELECT w.window_id, w.window_start_ts, w.window_end_ts,
-    f.id AS counter_id,f.track_id,f.cpu,m.ucpu,m.machine_id,f.freq AS freq_khz,
-    f.ts AS raw_start_ts, f.dur AS raw_dur,
-    CASE WHEN f.dur >= 0 THEN f.ts + f.dur END AS raw_end_ts,
-    MAX(f.ts, w.window_start_ts) AS clipped_start_ts,
-    MIN(CASE WHEN f.dur = -1 THEN (SELECT end_ts FROM trace_bounds)
-      ELSE f.ts + f.dur END, w.window_end_ts) AS clipped_end_ts,
-    MIN(CASE WHEN f.dur = -1 THEN (SELECT end_ts FROM trace_bounds)
-      ELSE f.ts + f.dur END, w.window_end_ts) - MAX(f.ts, w.window_start_ts) AS dur_ns,
-    f.dur = -1 AS is_unfinished,
-    'linux.cpu.frequency:cpu_frequency_counters' AS frequency_source
-  FROM system_windows w JOIN cpu_frequency_counters f
-    ON f.ts < w.window_end_ts AND f.dur >= -1 AND f.dur != 0 AND f.freq >= 0
-      AND CASE WHEN f.dur = -1 THEN (SELECT end_ts FROM trace_bounds)
-        ELSE f.ts + f.dur END > w.window_start_ts
-  JOIN system_frequency_cpu_mapping m ON m.ucpu=f.ucpu AND m.cpu=f.cpu
-  WHERE w.window_end_ts > w.window_start_ts
+batch_thread_windows AS MATERIALIZED (
+  SELECT CAST(ROW_NUMBER() OVER () AS INTEGER) AS id, w.ts, w.dur, w.window_id, t.upid, t.utid, t.role
+  FROM batch_windows w JOIN system_target_threads t USING (window_id)
+),
+batch_thread_states AS MATERIALIZED (
+  SELECT s.id, s.ts, s.utid, s.ucpu, s.state,
+    CASE WHEN s.dur = -1 THEN COALESCE(
+      (SELECT MIN(n.ts) FROM thread_state n WHERE n.utid = s.utid AND n.ts > s.ts),
+      (SELECT end_ts FROM trace_bounds)) - s.ts ELSE s.dur END AS bounded_dur
+  FROM (SELECT DISTINCT utid FROM batch_thread_windows) t
+  CROSS JOIN thread_state s ON s.utid = t.utid
+  WHERE s.dur > 0 OR s.dur = -1
+),
+batch_state_intervals AS (
+  SELECT id, ts, bounded_dur AS dur, utid FROM batch_thread_states WHERE bounded_dur > 0
+),
+-- Materialize integer lookup keys before joining payloads. Otherwise the
+-- virtual table planner can scan all windows in the same partition per hit.
+batch_state_matches AS MATERIALIZED (
+  SELECT CAST(id_0 AS INTEGER) AS window_idx, CAST(id_1 AS INTEGER) AS source_id, ts, dur
+  FROM _interval_intersect!((batch_thread_windows, batch_state_intervals), (utid))
+),
+system_thread_state_spans AS MATERIALIZED (
+  SELECT w.window_id, w.ts AS window_start_ts, w.ts + w.dur AS window_end_ts,
+    w.upid, s.utid, w.role, s.ucpu, s.state,
+    i.ts AS clipped_start_ts, i.ts + i.dur AS clipped_end_ts, i.dur AS dur_ns
+  FROM batch_state_matches i
+  CROSS JOIN batch_thread_windows w ON w.id = i.window_idx
+  CROSS JOIN batch_thread_states s ON s.id = i.source_id
+),
+batch_frequency_samples AS MATERIALIZED (
+  SELECT CAST(ROW_NUMBER() OVER () AS INTEGER) AS id, f.id AS counter_id, f.ts, f.cpu, f.ucpu, f.track_id, f.freq,
+    CASE WHEN f.dur = -1 THEN COALESCE(
+      (SELECT MIN(n.ts) FROM cpu_frequency_counters n
+       WHERE n.track_id = f.track_id AND n.ucpu = f.ucpu AND n.ts > f.ts),
+      (SELECT end_ts FROM trace_bounds)) - f.ts ELSE f.dur END AS bounded_dur
+  FROM cpu_frequency_counters f JOIN cpu c ON c.id = f.ucpu AND c.cpu = f.cpu
+  WHERE f.freq >= 0 AND (f.dur > 0 OR f.dur = -1)
+),
+batch_frequency_intervals AS (
+  SELECT id, ts, bounded_dur AS dur FROM batch_frequency_samples WHERE bounded_dur > 0
+),
+batch_frequency_matches AS MATERIALIZED (
+  SELECT CAST(id_0 AS INTEGER) AS window_idx, CAST(id_1 AS INTEGER) AS source_id, ts, dur
+  FROM _interval_intersect!((batch_windows, batch_frequency_intervals), ())
+),
+system_cpu_frequency_spans AS MATERIALIZED (
+  SELECT w.window_id, w.ts AS window_start_ts, w.ts + w.dur AS window_end_ts,
+    f.track_id, f.counter_id, f.ts AS raw_start_ts, f.cpu, f.ucpu, f.freq AS freq_khz,
+    i.ts AS clipped_start_ts, i.ts + i.dur AS clipped_end_ts, i.dur AS dur_ns
+  FROM batch_frequency_matches i
+  CROSS JOIN batch_windows w ON w.id = i.window_idx
+  CROSS JOIN batch_frequency_samples f ON f.id = i.source_id
 )
 ,
 -- SPDX-License-Identifier: AGPL-3.0-or-later
@@ -146,9 +182,13 @@ system_sched_spans AS (
     s.ts AS raw_start_ts, s.dur AS raw_dur,
     CASE WHEN s.dur >= 0 THEN s.ts + s.dur END AS raw_end_ts,
     MAX(s.ts, w.window_start_ts) AS clipped_start_ts,
-    MIN(CASE WHEN s.dur = -1 THEN (SELECT end_ts FROM trace_bounds)
+    MIN(CASE WHEN s.dur = -1 THEN COALESCE(
+        (SELECT MIN(n.ts) FROM sched_slice n WHERE n.ucpu = s.ucpu AND n.ts > s.ts),
+        (SELECT end_ts FROM trace_bounds))
       ELSE s.ts + s.dur END, w.window_end_ts) AS clipped_end_ts,
-    MIN(CASE WHEN s.dur = -1 THEN (SELECT end_ts FROM trace_bounds)
+    MIN(CASE WHEN s.dur = -1 THEN COALESCE(
+        (SELECT MIN(n.ts) FROM sched_slice n WHERE n.ucpu = s.ucpu AND n.ts > s.ts),
+        (SELECT end_ts FROM trace_bounds))
       ELSE s.ts + s.dur END, w.window_end_ts) - MAX(s.ts, w.window_start_ts) AS dur_ns,
     s.dur = -1 AS is_unfinished,
     s.ts < w.window_start_ts AS left_censored,
@@ -159,7 +199,9 @@ system_sched_spans AS (
     COALESCE(ct.topology_source, 'cpu_identity_unavailable') AS topology_source
   FROM system_windows w JOIN sched_slice s
     ON s.ts < w.window_end_ts AND s.dur >= -1 AND s.dur != 0
-      AND CASE WHEN s.dur = -1 THEN (SELECT end_ts FROM trace_bounds)
+      AND CASE WHEN s.dur = -1 THEN COALESCE(
+        (SELECT MIN(n.ts) FROM sched_slice n WHERE n.ucpu = s.ucpu AND n.ts > s.ts),
+        (SELECT end_ts FROM trace_bounds))
         ELSE s.ts + s.dur END > w.window_start_ts
   LEFT JOIN thread t ON t.utid = s.utid
   LEFT JOIN system_cpu_topology ct ON ct.ucpu = s.ucpu
@@ -223,36 +265,6 @@ system_cpu_big_freq_coverage AS (
 ,
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Copyright (C) 2024-2026 Gracker (Chris)
-
--- Inputs: system_windows(window_id, window_start_ts, window_end_ts),
--- system_target_threads(window_id, upid, utid, role). Half-open intersections.
--- Unfinished states are observed only through the trace bound; clipping never
--- converts that bound into a real switch/wakeup event.
-system_thread_state_spans AS (
-  SELECT w.window_id, w.window_start_ts, w.window_end_ts,
-    tt.upid, tt.utid, tt.role, ts.id AS thread_state_id,
-    ts.ts AS raw_start_ts, ts.dur AS raw_dur,
-    CASE WHEN ts.dur >= 0 THEN ts.ts + ts.dur END AS raw_end_ts,
-    MAX(ts.ts, w.window_start_ts) AS clipped_start_ts,
-    MIN(CASE WHEN ts.dur = -1 THEN (SELECT end_ts FROM trace_bounds)
-      ELSE ts.ts + ts.dur END, w.window_end_ts) AS clipped_end_ts,
-    MIN(CASE WHEN ts.dur = -1 THEN (SELECT end_ts FROM trace_bounds)
-      ELSE ts.ts + ts.dur END, w.window_end_ts) - MAX(ts.ts, w.window_start_ts) AS dur_ns,
-    ts.dur = -1 AS is_unfinished,
-    ts.ts < w.window_start_ts AS left_censored,
-    ts.dur = -1 OR ts.ts + ts.dur > w.window_end_ts AS right_censored,
-    ts.state, ts.cpu, ts.ucpu, ts.io_wait, ts.blocked_function, ts.waker_utid, ts.irq_context
-  FROM system_windows w
-  JOIN system_target_threads tt ON tt.window_id = w.window_id
-  JOIN thread_state ts ON ts.utid = tt.utid
-  WHERE w.window_end_ts > w.window_start_ts AND ts.dur != 0 AND ts.dur >= -1
-    AND ts.ts < w.window_end_ts
-    AND CASE WHEN ts.dur = -1 THEN (SELECT end_ts FROM trace_bounds)
-      ELSE ts.ts + ts.dur END > w.window_start_ts
-)
-,
--- SPDX-License-Identifier: AGPL-3.0-or-later
--- Copyright (C) 2024-2026 Gracker (Chris)
 -- This file is part of SmartPerfetto. See LICENSE for details.
 
 -- Keep the process table available for global/peer joins. Only an explicitly
@@ -268,62 +280,47 @@ effective_target_processes AS (
 -- Snaps to nearest standard refresh rate (30/60/90/120/144/165 Hz) to avoid
 -- half-period toggle contamination and jitter-induced miscalculation.
 -- Params: ${start_ts}, ${end_ts}
-vsync_ticks AS (
-  SELECT c.ts, c.ts - LAG(c.ts) OVER (ORDER BY c.ts) as interval_ns
-  FROM counter c
-  JOIN counter_track t ON c.track_id = t.id
-  WHERE t.name = 'VSYNC-sf'
-    AND (${start_ts} IS NULL OR c.ts >= ${start_ts} - 100000000)
-    AND (${end_ts} IS NULL OR c.ts < ${end_ts} + 100000000)
+vsync_counter_intervals AS (
+  SELECT t.name AS track_name, c.ts,
+    c.ts - LAG(c.ts) OVER (PARTITION BY c.track_id ORDER BY c.ts) AS interval_ns
+  FROM counter_track t JOIN counter c ON c.track_id = t.id
+  WHERE t.name IN ('VSYNC-app', 'VSYNC-sf')
 ),
-trace_vsync_ticks AS (
-  SELECT c.ts, c.ts - LAG(c.ts) OVER (ORDER BY c.ts) as interval_ns
-  FROM counter c
-  JOIN counter_track t ON c.track_id = t.id
-  WHERE t.name = 'VSYNC-sf'
+-- SF can sleep through display ticks when the app produces frames slowly.
+-- Keep both ends of each scoped interval inside the padded window.
+vsync_counter_periods AS (
+  SELECT track_name,
+    PERCENTILE(interval_ns, 50) FILTER (WHERE
+      (${start_ts} IS NULL OR ts - interval_ns >= ${start_ts} - 100000000)
+      AND (${end_ts} IS NULL OR ts < ${end_ts} + 100000000)) AS scoped_ns,
+    PERCENTILE(interval_ns, 50) AS trace_ns
+  FROM vsync_counter_intervals
+  WHERE interval_ns > 5500000 AND interval_ns < 50000000
+  GROUP BY track_name
 ),
-expected_frame_vsync AS (
-  SELECT CAST(PERCENTILE(dur, 50) AS INTEGER) as period_ns
-  FROM expected_frame_timeline_slice
-  WHERE dur > 5000000 AND dur < 50000000
+vsync_candidates AS (
+  SELECT scoped_ns AS period_ns, 1 AS priority, track_name, 'vsync_counter' AS source
+    FROM vsync_counter_periods
+  UNION ALL
+  SELECT PERCENTILE(dur, 50), 2, NULL, 'expected_frame'
+    FROM expected_frame_timeline_slice WHERE dur > 5000000 AND dur < 50000000
     AND (${start_ts} IS NULL OR ts >= ${start_ts})
     AND (${end_ts} IS NULL OR ts < ${end_ts})
-),
-trace_expected_frame_vsync AS (
-  SELECT CAST(PERCENTILE(dur, 50) AS INTEGER) as period_ns
-  FROM expected_frame_timeline_slice
-  WHERE dur > 5000000 AND dur < 50000000
+  UNION ALL
+  SELECT trace_ns, 3, track_name, 'vsync_counter' FROM vsync_counter_periods
+  UNION ALL
+  SELECT PERCENTILE(dur, 50), 4, NULL, 'expected_frame'
+    FROM expected_frame_timeline_slice WHERE dur > 5000000 AND dur < 50000000
+  UNION ALL
+  SELECT 16666667, 5, NULL, 'default_60hz_no_trace_timing'
 ),
 raw_vsync_config AS (
-  SELECT
-    CAST(COALESCE(
-      (SELECT PERCENTILE(interval_ns, 50)
-       FROM vsync_ticks
-       WHERE interval_ns > 5500000 AND interval_ns < 50000000),
-      (SELECT period_ns FROM expected_frame_vsync WHERE period_ns > 0),
-      (SELECT PERCENTILE(interval_ns, 50)
-       FROM trace_vsync_ticks
-       WHERE interval_ns > 5500000 AND interval_ns < 50000000),
-      (SELECT period_ns FROM trace_expected_frame_vsync WHERE period_ns > 0),
-      16666667
-    ) AS INTEGER) as raw_ns,
-    CASE
-      WHEN (SELECT COUNT(*) FROM vsync_ticks WHERE interval_ns > 5500000 AND interval_ns < 50000000) > 0
-        THEN CASE
-          WHEN ${start_ts} IS NULL OR ${end_ts} IS NULL THEN 'trace_wide_vsync_counter'
-          ELSE 'scoped_vsync_counter'
-        END
-      WHEN (SELECT period_ns FROM expected_frame_vsync WHERE period_ns > 0) IS NOT NULL
-        THEN CASE
-          WHEN ${start_ts} IS NULL OR ${end_ts} IS NULL THEN 'trace_wide_expected_frame'
-          ELSE 'scoped_expected_frame'
-        END
-      WHEN (SELECT COUNT(*) FROM trace_vsync_ticks WHERE interval_ns > 5500000 AND interval_ns < 50000000) > 0
-        THEN 'trace_wide_vsync_counter'
-      WHEN (SELECT period_ns FROM trace_expected_frame_vsync WHERE period_ns > 0) IS NOT NULL
-        THEN 'trace_wide_expected_frame'
-      ELSE 'default_60hz_no_trace_timing'
-    END as vsync_source
+  SELECT CAST(period_ns AS INTEGER) AS raw_ns, track_name,
+    CASE WHEN priority = 5 THEN source
+      WHEN priority <= 2 AND ${start_ts} IS NOT NULL AND ${end_ts} IS NOT NULL THEN 'scoped_' || source
+      ELSE 'trace_wide_' || source END AS vsync_source
+  FROM vsync_candidates WHERE period_ns > 0
+  ORDER BY priority, CASE WHEN track_name = 'VSYNC-app' THEN 0 ELSE 1 END LIMIT 1
 ),
 vsync_config AS (
   SELECT
@@ -336,7 +333,7 @@ vsync_config AS (
       WHEN raw_ns BETWEEN 20000001 AND 35000000 THEN 33333333
       ELSE raw_ns
     END AS vsync_period_ns,
-    vsync_source
+    vsync_source, track_name AS counter_source
   FROM raw_vsync_config
 )
 ,
@@ -1804,7 +1801,7 @@ root_cause_population AS (
 ),
 -- BATCH_ROOT_CAUSE_SCOPE_CTES_END
 -- 截断后重新编号（与 get_app_jank_frames 的 frame_index 完全对齐）
-jank_frame_list AS (
+jank_frame_list AS MATERIALIZED (
   SELECT
     frame_key, display_frame_token, surface_frame_token, timeline_frame_id, frame_start, frame_end, frame_dur, jank_type, upid, session_id,
     pid, process_name, layer_name, dur_ms, jank_responsibility, vsync_missed, present_interval_ms,
@@ -1819,7 +1816,7 @@ jank_frame_list AS (
 -- Main thread:   t.tid = p.pid (standard Android) OR t.name GLOB '*.ui' (Flutter)
 -- RenderThread:  t.name = 'RenderThread' (standard Android) OR t.name GLOB '*.raster' (Flutter)
 -- Aligned with the jank_frame_detail.skill.yaml proven approach.
-per_frame_thread_roles AS (
+per_frame_thread_roles AS MATERIALIZED (
   SELECT
     fl.frame_key,
     fl.frame_start,
@@ -1855,11 +1852,9 @@ frame_slices AS (
     ptr.utid as slice_utid,
     ROW_NUMBER() OVER (PARTITION BY fl.frame_key ORDER BY s.dur DESC) as rn
   FROM jank_frame_list fl
-  JOIN per_frame_thread_roles ptr ON ptr.frame_key = fl.frame_key AND ptr.role = 'main'
-  JOIN thread_track tt ON tt.utid = ptr.utid
-  JOIN slice s ON s.track_id = tt.id
-    AND s.ts >= fl.frame_start - 5000000
-    AND s.ts < fl.frame_end
+  CROSS JOIN slice s ON s.ts >= fl.frame_start - 5000000 AND s.ts < fl.frame_end
+  CROSS JOIN thread_track tt ON tt.id = s.track_id
+  JOIN per_frame_thread_roles ptr ON ptr.frame_key = fl.frame_key AND ptr.role = 'main' AND ptr.utid = tt.utid
     AND s.dur >= 1000000
     AND s.name NOT GLOB '*resynced*'
 ),
@@ -1886,7 +1881,7 @@ system_work_intervals AS (
   UNION ALL
   SELECT frame_key,'render',NULL,frame_start,frame_end FROM jank_frame_list
 ),
-frame_system_states AS (
+frame_system_states AS MATERIALIZED (
   SELECT s.*,COALESCE(ct.core_type,'unknown') AS core_type
   FROM system_thread_state_spans s LEFT JOIN system_cpu_topology ct ON ct.ucpu=s.ucpu
 ),
@@ -2006,6 +2001,7 @@ per_frame_binder AS (
   GROUP BY ts_top.frame_key, ts_top.frame_start
 ),
 -- ========== 9.5. Per-frame: GPU fence 等待检测 ==========
+-- Drive the slice scan from the indexed frame timestamp range before joining thread identity.
 gpu_fence_per_frame AS (
   SELECT
     fl.frame_key,
@@ -2015,9 +2011,9 @@ gpu_fence_per_frame AS (
     SUM(CASE WHEN s.name GLOB '*Fence*' OR s.name GLOB '*fence*' OR s.name GLOB '*eglSwapBuffers*' OR s.name GLOB '*dequeueBuffer*'
          THEN s.dur ELSE 0 END) as total_fence_dur_ns
   FROM jank_frame_list fl
-  JOIN slice s ON s.ts >= fl.frame_start AND s.ts < fl.frame_end
-  JOIN thread_track tk ON s.track_id = tk.id
-  JOIN thread t ON tk.utid = t.utid
+  CROSS JOIN slice s ON s.ts >= fl.frame_start AND s.ts < fl.frame_end
+  CROSS JOIN thread_track tk ON s.track_id = tk.id
+  CROSS JOIN thread t ON tk.utid = t.utid
   WHERE t.upid = fl.upid  -- same process only (no thread name filter needed)
   GROUP BY fl.frame_key, fl.frame_start
 ),
@@ -2029,9 +2025,9 @@ shader_per_frame AS (
     COUNT(*) as shader_count,
     SUM(s.dur) as total_shader_dur_ns
   FROM jank_frame_list fl
-  JOIN slice s ON s.ts >= fl.frame_start AND s.ts < fl.frame_end
-  JOIN thread_track tk ON s.track_id = tk.id
-  JOIN thread t ON tk.utid = t.utid
+  CROSS JOIN slice s ON s.ts >= fl.frame_start AND s.ts < fl.frame_end
+  CROSS JOIN thread_track tk ON s.track_id = tk.id
+  CROSS JOIN thread t ON tk.utid = t.utid
   WHERE t.upid = fl.upid  -- same process only (no thread name filter needed)
     AND (s.name GLOB '*shader*' OR s.name GLOB '*Shader*' OR s.name GLOB '*compile*' OR s.name GLOB '*Compile*')
   GROUP BY fl.frame_key, fl.frame_start
@@ -2125,11 +2121,9 @@ per_frame_main_top_slices AS (
       printf('%d', MIN(s.ts)) as ts_str,
       ROW_NUMBER() OVER (PARTITION BY fl.frame_key ORDER BY SUM(s.dur) DESC) as rn
     FROM jank_frame_list fl
-    JOIN per_frame_thread_roles ptr ON ptr.frame_key = fl.frame_key AND ptr.role = 'main'
-    JOIN thread_track tt ON tt.utid = ptr.utid
-    JOIN slice s ON s.track_id = tt.id
-      AND s.ts >= fl.frame_start - 5000000
-      AND s.ts < fl.frame_end
+    CROSS JOIN slice s ON s.ts >= fl.frame_start - 5000000 AND s.ts < fl.frame_end
+    CROSS JOIN thread_track tt ON tt.id = s.track_id
+    JOIN per_frame_thread_roles ptr ON ptr.frame_key = fl.frame_key AND ptr.role = 'main' AND ptr.utid = tt.utid
       AND s.dur >= 500000
       AND s.name NOT GLOB '*resynced*'
     GROUP BY fl.frame_key, fl.frame_start, s.name
@@ -2159,11 +2153,9 @@ per_frame_render_top_slices AS (
       printf('%d', MIN(s.ts)) as ts_str,
       ROW_NUMBER() OVER (PARTITION BY fl.frame_key ORDER BY SUM(s.dur) DESC) as rn
     FROM jank_frame_list fl
-    JOIN per_frame_thread_roles ptr ON ptr.frame_key = fl.frame_key AND ptr.role = 'render'
-    JOIN thread_track tt ON tt.utid = ptr.utid
-    JOIN slice s ON s.track_id = tt.id
-      AND s.ts >= fl.frame_start - 5000000
-      AND s.ts < fl.frame_end
+    CROSS JOIN slice s ON s.ts >= fl.frame_start - 5000000 AND s.ts < fl.frame_end
+    CROSS JOIN thread_track tt ON tt.id = s.track_id
+    JOIN per_frame_thread_roles ptr ON ptr.frame_key = fl.frame_key AND ptr.role = 'render' AND ptr.utid = tt.utid
       AND s.dur >= 500000
     GROUP BY fl.frame_key, fl.frame_start, s.name
     HAVING dur_ms > 0.5
@@ -2291,22 +2283,28 @@ per_frame_lock_detail AS (
 -- Q4b(S/I) 只是可中断睡眠观察值；同步 slice 先裁剪到帧窗口并做区间并集，
 -- 避免 syncAndDrawFrame/postAndWait 等父子 slice 被重复计时。
 -- BATCH_RENDER_SYNC_CTES_BEGIN
+batch_sync_slices AS MATERIALIZED (
+  SELECT s.name,s.ts,s.dur,t.utid
+  FROM slice s JOIN thread_track t ON t.id=s.track_id
+  WHERE s.dur>0 AND (s.name GLOB '*postAndWait*' OR s.name GLOB '*syncAndDrawFrame*'
+    OR s.name GLOB '*syncFrameState*' OR s.name GLOB '*DrawFrame*')
+    AND t.utid IN (SELECT utid FROM per_frame_thread_roles)
+),
 per_frame_render_sync_intervals AS (
   SELECT
     fl.frame_key,
     fl.frame_start,
-    MAX(s.ts, fl.frame_start) as sync_start,
-    MIN(s.ts + s.dur, fl.frame_end) as sync_end
+    MAX(sync_slice.ts, fl.frame_start) as sync_start,
+    MIN(sync_slice.ts + sync_slice.dur, fl.frame_end) as sync_end
   FROM jank_frame_list fl
   JOIN per_frame_thread_roles ptr ON ptr.frame_key = fl.frame_key AND ptr.role = 'main'
-  JOIN thread_track tt ON tt.utid = ptr.utid
-  JOIN slice s ON s.track_id = tt.id
-    AND s.ts < fl.frame_end
-    AND s.ts + s.dur > fl.frame_start
+  JOIN batch_sync_slices sync_slice ON sync_slice.utid = ptr.utid
+    AND sync_slice.ts < fl.frame_end
+    AND sync_slice.ts + sync_slice.dur > fl.frame_start
     AND (
-      s.name GLOB '*postAndWait*'
-      OR s.name GLOB '*syncAndDrawFrame*'
-      OR s.name GLOB '*syncFrameState*'
+      sync_slice.name GLOB '*postAndWait*'
+      OR sync_slice.name GLOB '*syncAndDrawFrame*'
+      OR sync_slice.name GLOB '*syncFrameState*'
     )
 ),
 per_frame_render_sync_ordered AS (
@@ -2359,17 +2357,16 @@ per_frame_render_sync_work AS (
     fl.frame_key,
     fl.frame_start,
     ROUND(COALESCE(MAX(
-      MAX(MIN(s.ts + s.dur, fl.frame_end) - MAX(s.ts, fl.frame_start), 0)
+      MAX(MIN(sync_slice.ts + sync_slice.dur, fl.frame_end) - MAX(sync_slice.ts, fl.frame_start), 0)
     ), 0) / 1e6, 2) as render_sync_rt_work_ms
   FROM jank_frame_list fl
   JOIN per_frame_thread_roles ptr ON ptr.frame_key = fl.frame_key AND ptr.role = 'render'
-  JOIN thread_track tt ON tt.utid = ptr.utid
-  JOIN slice s ON s.track_id = tt.id
-    AND s.ts < fl.frame_end
-    AND s.ts + s.dur > fl.frame_start
+  JOIN batch_sync_slices sync_slice ON sync_slice.utid = ptr.utid
+    AND sync_slice.ts < fl.frame_end
+    AND sync_slice.ts + sync_slice.dur > fl.frame_start
     AND (
-      s.name GLOB '*syncFrameState*'
-      OR s.name GLOB '*DrawFrame*'
+      sync_slice.name GLOB '*syncFrameState*'
+      OR sync_slice.name GLOB '*DrawFrame*'
     )
   GROUP BY fl.frame_key, fl.frame_start
 ),

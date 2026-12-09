@@ -296,7 +296,10 @@
       "capture": {"config": "embedded_in_trace", "setup_errors": "unknown"},
       "platform": {"api": 35, "oem": "Nubia", "kernel": "6.6.56-android15-8-g1b3a8e682e47-ab101-4k", "build_type": "user", "qpr": "unknown", "abi": "unknown"},
       "capabilities": ["android_frame_timeline", "scrolling"],
-      "assertions": [{"id": "scroll-frame-timeline-present", "query_id": "scrolling_analysis/frame_timeline_check", "kind": "field_equals", "field": "has_frame_timeline", "value": 1}]
+      "assertions": [
+        {"id": "scroll-frame-timeline-present", "query_id": "scrolling_analysis/frame_timeline_check", "kind": "field_equals", "field": "has_frame_timeline", "value": 1},
+        {"id": "scroll-aosp-hwui-blast-layer", "query_id": "rendering_pipeline_detection/layer_signals", "kind": "field_equals", "field": "observed_path", "value": "hwui_blast", "params": {"package": "com.example.wechatfriendforcustomscroller"}}
+      ]
     },
     {
       "id": "flutter-texture-api35",
@@ -311,6 +314,7 @@
       "capabilities": ["flutter", "texture_view", "scrolling"],
       "assertions": [
         {"id": "flutter-texture-rendering-process", "query_id": "rendering_pipeline_detection/active_rendering_processes", "kind": "field_positive", "field": "frame_count", "params": {"package": "com.example.friendscircle.v27.textureview"}},
+        {"id": "flutter-texture-layer-submissions", "query_id": "rendering_pipeline_detection/layer_signals", "kind": "field_positive", "field": "texture_submissions", "params": {"package": "com.example.friendscircle.v27.textureview"}},
         {"id": "flutter-texture-bufferqueue", "query_id": "rendering_pipeline_detection/bufferqueue_path_signals", "kind": "field_positive", "field": "queue_buffer_count", "params": {"package": "com.example.friendscircle.v27.textureview"}}
       ]
     },
@@ -325,7 +329,9 @@
       "capture": {"config": "embedded_in_trace", "setup_errors": "unknown"},
       "platform": {"api": 35, "oem": "Nubia", "kernel": "6.6.56-android15-8-g1b3a8e682e47-ab101-4k", "build_type": "user", "qpr": "unknown", "abi": "unknown"},
       "capabilities": ["flutter", "surface_view", "scrolling"],
-      "assertions": []
+      "assertions": [
+        {"id": "flutter-surface-layer-path", "query_id": "rendering_pipeline_detection/layer_signals", "kind": "field_equals", "field": "observed_path", "value": "flutter_surface", "params": {"package": "com.tencent.mm"}}
+      ]
     },
     {
       "id": "scroll-oppo-api36",
@@ -364,7 +370,12 @@
       "capture": {"config": "upstream_diff_test", "setup_errors": "unknown"},
       "platform": {"api": 31, "oem": "AOSP", "kernel": "unknown", "build_type": "unknown", "qpr": "unknown", "abi": "unknown"},
       "capabilities": ["android_startup"],
-      "assertions": [{"id": "startup-api31-cold-type", "query_id": "startup_slow_reasons/startup_overview", "kind": "field_equals", "field": "startup_type", "value": "cold"}]
+      "assertions": [
+        {"id": "startup-api31-cold-type", "query_id": "startup_slow_reasons/startup_overview", "kind": "field_equals", "field": "startup_type", "value": "cold"},
+        {"id": "startup-api31-bind-application-ms", "query_id": "startup_events_in_range/root", "kind": "field_equals", "field": "bind_application_dur_ms", "value": 17.565939, "params": {"package": "", "startup_type": "", "startup_id": 0, "start_ts": null, "end_ts": null}},
+        {"id": "startup-api31-activity-start-ms", "query_id": "startup_events_in_range/root", "kind": "field_equals", "field": "activity_start_dur_ms", "value": 29.580628, "params": {"package": "", "startup_type": "", "startup_id": 0, "start_ts": null, "end_ts": null}},
+        {"id": "startup-api31-activity-resume-ms", "query_id": "startup_events_in_range/root", "kind": "field_equals", "field": "activity_resume_dur_ms", "value": 6.570418, "params": {"package": "", "startup_type": "", "startup_id": 0, "start_ts": null, "end_ts": null}}
+      ]
     },
     {
       "id": "startup-api32-warm-smoke",
@@ -377,7 +388,12 @@
       "capture": {"config": "upstream_diff_test", "setup_errors": "unknown"},
       "platform": {"api": 32, "oem": "AOSP", "kernel": "unknown", "build_type": "unknown", "qpr": "unknown", "abi": "unknown"},
       "capabilities": ["android_startup", "offline_smoke"],
-      "assertions": [{"id": "startup-api32-warm-type", "query_id": "startup_slow_reasons/startup_overview", "kind": "field_equals", "field": "startup_type", "value": "warm"}]
+      "assertions": [
+        {"id": "startup-api32-warm-type", "query_id": "startup_slow_reasons/startup_overview", "kind": "field_equals", "field": "startup_type", "value": "warm"},
+        {"id": "startup-api32-bind-application-ms", "query_id": "startup_events_in_range/root", "kind": "field_equals", "field": "bind_application_dur_ms", "value": null, "params": {"package": "", "startup_type": "", "startup_id": 28, "start_ts": null, "end_ts": null}},
+        {"id": "startup-api32-activity-start-ms", "query_id": "startup_events_in_range/root", "kind": "field_equals", "field": "activity_start_dur_ms", "value": 10.195231, "params": {"package": "", "startup_type": "", "startup_id": 28, "start_ts": null, "end_ts": null}},
+        {"id": "startup-api32-activity-resume-ms", "query_id": "startup_events_in_range/root", "kind": "field_equals", "field": "activity_resume_dur_ms", "value": 106.506104, "params": {"package": "", "startup_type": "", "startup_id": 28, "start_ts": null, "end_ts": null}}
+      ]
     },
     {
       "id": "startup-api34-cold",

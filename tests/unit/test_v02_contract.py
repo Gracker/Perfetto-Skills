@@ -155,19 +155,11 @@ class V02ContractTest(unittest.TestCase):
             (runtime / "perfetto-source-lock.json").read_text(encoding="utf-8")
         )
         self.assertEqual(source_lock["schema_version"], 2)
-        self.assertEqual(source_lock["official_reference"]["tag"], "v59.1")
-        self.assertEqual(
-            source_lock["official_reference"]["commit"],
-            "1e9c61e9844affd7dccd3d42d9ea9f3a3d10cf6d",
-        )
-        self.assertEqual(
-            source_lock["runtime"]["revision"],
-            "1e9c61e9844affd7dccd3d42d9ea9f3a3d10cf6d",
-        )
-        self.assertEqual(
-            source_lock["runtime"]["stdlib_tree"],
-            "5a9a1eb9ef4de45444fa2445820405456215c01e",
-        )
+        google = json.loads((ROOT / "upstreams/google-perfetto.lock.json").read_text())
+        for key in ("tag", "commit"):
+            self.assertEqual(source_lock["official_reference"][key], google["official_reference"][key])
+        for key in ("revision", "reported_version", "stdlib_tree", "rpc_api_version"):
+            self.assertEqual(source_lock["runtime"][key], google["runtime"][key])
         self.assertEqual(
             source_lock["official_reference"]["skill"]["role"], "gap_check_only"
         )

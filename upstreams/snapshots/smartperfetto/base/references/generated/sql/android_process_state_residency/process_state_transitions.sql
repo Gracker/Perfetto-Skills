@@ -1,6 +1,6 @@
 -- GENERATED FILE - DO NOT EDIT.
 -- Source: backend/skills/atomic/android_process_state_residency.skill.yaml
--- Source SHA-256: 226abdc8bd617a35c5005014a5020538455aa88290a2d96fa911645bbb2387b1
+-- Source SHA-256: fc2ade57e258c7a73f1bf2b9db64bfde546a14c1da8e18acddbfac65603bb8a3
 
 WITH
 -- SPDX-License-Identifier: AGPL-3.0-or-later
@@ -9,7 +9,8 @@ WITH
 
 -- Framework process-state intervals (android.process_state, trace processors
 -- after v58.2) for the requested process. Reads the private stdlib table
--- _android_process_state_intervals from the pinned v59.1 runtime. NONEXISTENT
+-- _android_process_state_intervals after the Skill probes its columns. The
+-- public view omits rank, package and lifecycle details used here. NONEXISTENT
 -- and EXITED stay visible as lifecycle markers, but callers must exclude both
 -- from alive time. An open interval (dur = -1) runs to trace end. The renamed
 -- state_change_reason keeps the product's reason column; exit_reason is a

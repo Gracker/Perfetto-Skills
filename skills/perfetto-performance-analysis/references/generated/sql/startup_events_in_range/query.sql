@@ -1,6 +1,6 @@
 -- GENERATED FILE - DO NOT EDIT.
 -- Source: backend/skills/atomic/startup_events_in_range.skill.yaml
--- Source SHA-256: 84b7f55d58f5678da0404e8beb352a6d2fef99d23643891c09f5cc09abbf735d
+-- Source SHA-256: d18b40a771126f6f1c763132777176b3b2ed839052dba01b332888d3383756b3
 
 -- Multi-signal startup type validation:
 --   bindApplication exists           → cold  (process created from zygote)
@@ -29,6 +29,13 @@ WITH startup_type_signals AS (
              OR sl.name GLOB 'relaunchActivity*' THEN 1 ELSE 0 END) as has_relaunch,
     -- Hot signals (positive)
     MAX(CASE WHEN sl.name GLOB 'performRestart*' THEN 1 ELSE 0 END) as has_perform_restart,
+    -- Google android_startup_processes phase totals include the full positive
+    -- duration of slices starting at or after launch start and before its end.
+    -- Use the same slices on older processors without these columns. Overlap-only slices
+    -- still contribute to classification above, never to these totals.
+    SUM(CASE WHEN sl.name = 'bindApplication' AND sl.ts >= st.ts AND sl.dur > 0 THEN sl.dur END) AS bind_application_ns,
+    SUM(CASE WHEN sl.name = 'activityStart' AND sl.ts >= st.ts AND sl.dur > 0 THEN sl.dur END) AS activity_start_ns,
+    SUM(CASE WHEN sl.name = 'activityResume' AND sl.ts >= st.ts AND sl.dur > 0 THEN sl.dur END) AS activity_resume_ns,
     -- Signal count (trace completeness)
     COUNT(DISTINCT sl.name) as signal_count
   FROM android_startup_threads st
@@ -163,6 +170,11 @@ validated AS (
       WHEN COALESCE(pa.process_created_during_startup, 0) = 1 THEN 'process.start_ts near startup'
       ELSE 'stdlib type retained'
     END AS classification_basis,
+    -- An event can map to multiple processes. Only report phase totals when
+    -- this overview row represents exactly one process.
+    CASE WHEN spi.upid IS NOT NULL THEN sts.bind_application_ns / 1e6 END AS bind_application_dur_ms,
+    CASE WHEN spi.upid IS NOT NULL THEN sts.activity_start_ns / 1e6 END AS activity_start_dur_ms,
+    CASE WHEN spi.upid IS NOT NULL THEN sts.activity_resume_ns / 1e6 END AS activity_resume_dur_ms,
     ba.bind_app_start_ts,
     ba.bind_app_end_ts,
     po.process_start_ts,
@@ -212,6 +224,9 @@ SELECT
   original_type,
   stdlib_platform_marker,
   classification_basis,
+  bind_application_dur_ms,
+  activity_start_dur_ms,
+  activity_resume_dur_ms,
   CASE WHEN bind_app_start_ts IS NOT NULL THEN printf('%d', bind_app_start_ts) END AS bind_app_start_ts,
   CASE WHEN bind_app_end_ts IS NOT NULL THEN printf('%d', bind_app_end_ts) END AS bind_app_end_ts,
   CASE WHEN process_start_ts IS NOT NULL THEN printf('%d', process_start_ts) END AS process_start_ts,

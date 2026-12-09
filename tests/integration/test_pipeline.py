@@ -44,23 +44,31 @@ class PipelineTest(unittest.TestCase):
             if row["pipeline_id"] == "FLUTTER_TEXTUREVIEW"
         )
         self.assertGreater(flutter_texture["score"], 0.5, flutter_texture)
-        self.assertEqual(
-            max(scores["rows"], key=lambda row: row["score"])["pipeline_id"],
-            "FLUTTER_TEXTUREVIEW",
+        # A framework score remains a candidate. On this fixture texture
+        # submissions are visible, but a Flutter layer is not attributable.
+        layers = run_public_query(
+            trace,
+            sql_file=generated_sql("rendering_pipeline_detection", "layer_signals.sql"),
+            params={"package": "com.example.friendscircle.v27.textureview"},
         )
+        self.assertEqual(layers["status"], "ok", layers)
+        self.assertEqual(layers["rows"][0]["observed_path"], "texture")
+        self.assertEqual(layers["rows"][0]["has_flutter_layer"], 0)
+        self.assertGreater(layers["rows"][0]["texture_submissions"], 0)
 
-        # Use the production result renderer and the actual trace scores. The
-        # selected teaching location must resolve inside the standalone Skill.
+        # Render the final selection with both of its production inputs.
         common = load_skill_script("_common")
         determine = common.render_sql_template(
             generated_sql("rendering_pipeline_detection", "determine_pipeline.sql").read_text(encoding="utf-8"),
-            {}, {"pipeline_scores": scores["rows"]},
+            {}, {"pipeline_scores": scores["rows"], "layer_signals": layers["rows"]},
         )
         selected = run_public_query(trace, sql=determine)
         self.assertEqual(selected["status"], "ok", selected)
         self.assertEqual(len(selected["rows"]), 1)
         row = selected["rows"][0]
-        self.assertEqual(row["primary_pipeline_id"], "FLUTTER_TEXTUREVIEW")
+        self.assertEqual(row["primary_pipeline_id"], "TEXTUREVIEW_STANDARD")
+        self.assertEqual(row["primary_basis"], "texture")
+        self.assertEqual(row["primary_rendering_type_id"], "S04_TEXTUREVIEW")
         location, separator, anchor = row["doc_path"].partition("#")
         self.assertEqual(location, "references/generated/knowledge/rendering-teaching.md")
         self.assertEqual(separator, "#")

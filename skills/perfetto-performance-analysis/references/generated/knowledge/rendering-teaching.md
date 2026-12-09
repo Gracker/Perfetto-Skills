@@ -1,6 +1,6 @@
 GENERATED FILE - DO NOT EDIT.
 Source: backend/skills/pipelines/index.yaml
-Source SHA-256: 95daa11fd5f562109953d1d312994489abee14d53c526e5f840b85544ae84c23
+Source SHA-256: 67eed1bcf4cb28e725c94300d9c3a11fcf2493ec9a1bec06a7b2a626722c5624
 
 # Rendering teaching cards
 
@@ -17,9 +17,11 @@ These concise product cards describe reference topology and evidence boundaries.
 | ` ANDROID_VIEW_STANDARD_BLAST ` | [S02_AOSP_STANDARD](#s02_aosp_standard) |
 | ` ANDROID_VIEW_STANDARD_LEGACY ` | [S02_AOSP_STANDARD](#s02_aosp_standard) |
 | ` ANGLE_GLES_VULKAN ` | [S08_NATIVE_GRAPHICS](#s08_native_graphics) |
+| ` AOSP_STANDARD ` | [S02_AOSP_STANDARD](#s02_aosp_standard) |
 | ` CAMERA_PIPELINE ` | [S11_CAMERA](#s11_camera) |
 | ` CHROME_BROWSER_VIZ ` | [S16_CHROMIUM_BROWSER](#s16_chromium_browser) |
 | ` COMPOSE_STANDARD ` | [S02_AOSP_STANDARD](#s02_aosp_standard) |
+| ` FLUTTER_SURFACEVIEW ` | [S10_FLUTTER](#s10_flutter) |
 | ` FLUTTER_SURFACEVIEW_IMPELLER ` | [S10_FLUTTER](#s10_flutter) |
 | ` FLUTTER_SURFACEVIEW_SKIA ` | [S10_FLUTTER](#s10_flutter) |
 | ` FLUTTER_TEXTUREVIEW ` | [S10_FLUTTER](#s10_flutter) |
@@ -31,11 +33,13 @@ These concise product cards describe reference topology and evidence boundaries.
 | ` RN_OLD_ARCH_HWUI ` | [S14_REACT_NATIVE](#s14_react_native) |
 | ` RN_SKIA_RENDERER ` | [S14_REACT_NATIVE](#s14_react_native) |
 | ` SOFTWARE_COMPOSITING ` | [S01_OVERVIEW](#s01_overview) |
+| ` SURFACEVIEW ` | [S03_SURFACEVIEW](#s03_surfaceview) |
 | ` SURFACEVIEW_BLAST ` | [S03_SURFACEVIEW](#s03_surfaceview) |
 | ` SURFACE_CONTROL_API ` | [S07_SOFTWARE_OFFSCREEN](#s07_software_offscreen) |
 | ` TEXTUREVIEW_STANDARD ` | [S04_TEXTUREVIEW](#s04_textureview) |
 | ` VARIABLE_REFRESH_RATE ` | [S01_OVERVIEW](#s01_overview) |
 | ` VIDEO_OVERLAY_HWC ` | [S12_VIDEO_OVERLAY_HWC](#s12_video_overlay_hwc) |
+| ` VIDEO_PLAYBACK ` | [S12_VIDEO_OVERLAY_HWC](#s12_video_overlay_hwc) |
 | ` VULKAN_NATIVE ` | [S08_NATIVE_GRAPHICS](#s08_native_graphics) |
 | ` WEBVIEW_GL_FUNCTOR ` | [S09_WEBVIEW](#s09_webview) |
 | ` WEBVIEW_SURFACEVIEW_WRAPPER ` | [S09_WEBVIEW](#s09_webview) |

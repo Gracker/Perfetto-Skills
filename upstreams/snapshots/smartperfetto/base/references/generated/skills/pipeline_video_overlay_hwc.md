@@ -1,6 +1,6 @@
 GENERATED FILE - DO NOT EDIT.
 Source: backend/skills/pipelines/video_overlay_hwc.skill.yaml
-Source SHA-256: a2e1f81a3b08c5ad9a10a8bf8975129754d0ad9832c3c58d345da55a5fc21092
+Source SHA-256: cdf52ce5a6ae64a4a70b56402994d7b4a5893f578840ce7049860b54d1f3d951
 # 视频 Overlay (HWC)
 
 This reference is the portable Agent Skill projection of the source definition. Execute SQL with `perfetto_query.py`; bind declared scalar or JSON-array inputs through `--param`, load prerequisites through `--module`, and pass non-empty saved rows from prior steps through `--result`; dotted fields and numeric indexes select saved scalar values. Evaluate conditions and dependent Skill calls in the listed order.
@@ -41,9 +41,7 @@ four_features:
   - video_codec_pacing
   - av_sync_clock
 deviation_anchors: tunneled_skips_anchor_10_or_overlay_anchor_8_to_9
-non_primary_note: '此 pipeline_id 已在 NON_PRIMARY_PIPELINE_IDS（renderingPipelineDetectionSkillGenerator.ts:23），
-
-  detection 改动只影响 features list。它属于"实现细节/正交特征"。
+non_primary_note: '全局 HWC 和解码器标记可作为进一步检查的线索。确认 overlay 需要将目标视频层与逐帧 HWC DEVICE 合成记录绑定。
 
   '
 subvariants_note: '文章 S12 把 Video Overlay 拆为 3 个子变种：

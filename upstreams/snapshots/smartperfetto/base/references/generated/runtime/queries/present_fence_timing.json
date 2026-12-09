@@ -61,20 +61,20 @@
         "spdx": "AGPL-3.0-or-later"
       },
       "path": "sql/present_fence_timing/present_fence_stats.sql",
-      "sha256": "dfd9df8b6f02e61133587f42d260cd4b9edb6f93727d1c0fb5ce0af1ac935cc2",
+      "sha256": "872926777b0422ce4fd2aa212c76029a127e576be0f64087c63f1f5e1a19b6a6",
       "signal_patterns": [
         "*GPU completion*",
         "*PresentFence*",
         "*Waiting for GPU*",
         "*present*fence*",
         "*waiting for GPU*",
-        "VSYNC-sf"
+        "VSYNC-app"
       ],
       "skill_id": "present_fence_timing",
       "source": {
         "path": "backend/skills/atomic/present_fence_timing.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "9e5adfaae742b5ab37687acc966a57565c867df82c5a3c63c794d89bf486b258"
+        "sha256": "10b97eb7befeb22eb6bbecffde0247df0ad4d74d2b781bfcc26441f3367aa93e"
       },
       "sql_dependencies": {
         "creates": [],
@@ -90,7 +90,13 @@
       },
       "step_id": "present_fence_stats",
       "template": {
-        "fragments": [],
+        "fragments": [
+          {
+            "order": 0,
+            "source_path": "backend/skills/fragments/vsync_config.sql",
+            "source_sha256": "2625b9541721cd11b99ba959a0dadbfac2845ce65ee9c3c09170544269f2cef0"
+          }
+        ],
         "name_parameters": [],
         "parameters": [
           "end_ts",

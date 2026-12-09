@@ -68,17 +68,18 @@
       "process_scope": {
         "role": "identity_metadata"
       },
-      "sha256": "511aea616476f73d58432ac02ce62b1bd9caf1a8068e9e81ec4275789af6a7aa",
+      "sha256": "87684d71228c3e0bd060ee70d9526f9c69b9d8e68b2cdd69d39a1a06f01e9f26",
       "signal_patterns": [],
       "skill_id": "scrolling_analysis",
       "source": {
         "path": "backend/skills/composite/scrolling_analysis.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "7b6db2bdf39a9b8588e3dbec921991ced81edd6d9a6d7426184f2b1a7d9a3c5a"
+        "sha256": "c8fa8d9388bb239f0a86f35669ebe6c6c70f8b1cc8e13bdd22531b1fa4a1668f"
       },
       "sql_dependencies": {
         "creates": [],
         "declared_modules": [
+          "intervals.intersect",
           "android.input",
           "android.frames.timeline",
           "android.frames.jank_type",
@@ -181,7 +182,7 @@
         "binding": "effective_target_processes",
         "role": "target"
       },
-      "sha256": "3ac5d254d3dd710e21339776991e8a751d9abee6302e3e2ab34931c004b5e957",
+      "sha256": "336223d0d0eca6be4ed2d9b4233f0d78451539159ed6a2fcf0efc5c49858f3e0",
       "signal_patterns": [
         "${package}",
         "${package}:*",
@@ -192,11 +193,12 @@
       "source": {
         "path": "backend/skills/composite/scrolling_analysis.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "7b6db2bdf39a9b8588e3dbec921991ced81edd6d9a6d7426184f2b1a7d9a3c5a"
+        "sha256": "c8fa8d9388bb239f0a86f35669ebe6c6c70f8b1cc8e13bdd22531b1fa4a1668f"
       },
       "sql_dependencies": {
         "creates": [],
         "declared_modules": [
+          "intervals.intersect",
           "android.input",
           "android.frames.timeline",
           "android.frames.jank_type",
@@ -220,7 +222,7 @@
           {
             "order": 1,
             "source_path": "backend/skills/fragments/main_thread_work.sql",
-            "source_sha256": "27ed3844aa7a4a28c4580b7d329535d83b3917be428e06d7a0e57cfd7df2e8f7"
+            "source_sha256": "d8952a305e99905127d78cb048e6aae6a24076595680d1a463df33fea85f83b4"
           }
         ],
         "name_parameters": [
@@ -316,7 +318,7 @@
         "binding": "effective_target_processes",
         "role": "target"
       },
-      "sha256": "2aee5b4a4f503fd08c553d935b407242eefa7e536361f46b6ac442d2eed6e4ad",
+      "sha256": "2dd0d3d3b4407988dd9f9e835b2edc62723d0ce04d35ad55eb40758bab0d814d",
       "signal_patterns": [
         "${package}",
         "${package}:*",
@@ -327,11 +329,12 @@
       "source": {
         "path": "backend/skills/composite/scrolling_analysis.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "7b6db2bdf39a9b8588e3dbec921991ced81edd6d9a6d7426184f2b1a7d9a3c5a"
+        "sha256": "c8fa8d9388bb239f0a86f35669ebe6c6c70f8b1cc8e13bdd22531b1fa4a1668f"
       },
       "sql_dependencies": {
         "creates": [],
         "declared_modules": [
+          "intervals.intersect",
           "android.input",
           "android.frames.timeline",
           "android.frames.jank_type",
@@ -355,7 +358,7 @@
           {
             "order": 1,
             "source_path": "backend/skills/fragments/main_thread_work.sql",
-            "source_sha256": "27ed3844aa7a4a28c4580b7d329535d83b3917be428e06d7a0e57cfd7df2e8f7"
+            "source_sha256": "d8952a305e99905127d78cb048e6aae6a24076595680d1a463df33fea85f83b4"
           },
           {
             "order": 2,
@@ -456,7 +459,7 @@
         "binding": "effective_target_processes",
         "role": "target"
       },
-      "sha256": "2425142b98a526de8e6f2eee48ad19ac3fe5c2860aa0375b58e939c932d7b367",
+      "sha256": "55bb64239457fd834258c39a2e51d4b9c3b84acaddc64f52b50127234a1d3a0a",
       "signal_patterns": [
         "${package}",
         "${package}:*",
@@ -467,11 +470,12 @@
       "source": {
         "path": "backend/skills/composite/scrolling_analysis.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "7b6db2bdf39a9b8588e3dbec921991ced81edd6d9a6d7426184f2b1a7d9a3c5a"
+        "sha256": "c8fa8d9388bb239f0a86f35669ebe6c6c70f8b1cc8e13bdd22531b1fa4a1668f"
       },
       "sql_dependencies": {
         "creates": [],
         "declared_modules": [
+          "intervals.intersect",
           "android.input",
           "android.frames.timeline",
           "android.frames.jank_type",
@@ -495,7 +499,7 @@
           {
             "order": 1,
             "source_path": "backend/skills/fragments/main_thread_work.sql",
-            "source_sha256": "27ed3844aa7a4a28c4580b7d329535d83b3917be428e06d7a0e57cfd7df2e8f7"
+            "source_sha256": "d8952a305e99905127d78cb048e6aae6a24076595680d1a463df33fea85f83b4"
           },
           {
             "order": 2,
@@ -596,7 +600,7 @@
         "binding": "effective_target_processes",
         "role": "target"
       },
-      "sha256": "94fd725f872b8cb19b382723ebd06d887907bed7286e6ab1df6195aa1523c033",
+      "sha256": "a73d7e67e1281441bdb1c6621235bd57a583d823e302c624c0adfe5537b90948",
       "signal_patterns": [
         "${package}",
         "${package}:*",
@@ -607,11 +611,12 @@
       "source": {
         "path": "backend/skills/composite/scrolling_analysis.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "7b6db2bdf39a9b8588e3dbec921991ced81edd6d9a6d7426184f2b1a7d9a3c5a"
+        "sha256": "c8fa8d9388bb239f0a86f35669ebe6c6c70f8b1cc8e13bdd22531b1fa4a1668f"
       },
       "sql_dependencies": {
         "creates": [],
         "declared_modules": [
+          "intervals.intersect",
           "android.input",
           "android.frames.timeline",
           "android.frames.jank_type",
@@ -635,7 +640,7 @@
           {
             "order": 1,
             "source_path": "backend/skills/fragments/main_thread_work.sql",
-            "source_sha256": "27ed3844aa7a4a28c4580b7d329535d83b3917be428e06d7a0e57cfd7df2e8f7"
+            "source_sha256": "d8952a305e99905127d78cb048e6aae6a24076595680d1a463df33fea85f83b4"
           },
           {
             "order": 2,
@@ -737,7 +742,7 @@
       "process_scope": {
         "role": "identity_metadata"
       },
-      "sha256": "c86f2757b8895d33c8ad640c9515e00ae01d1b603baa4ad3dc80c1a9c275d361",
+      "sha256": "15bab1ef2b3045ef6703d4a96f00089364d8243ac288cd16526f385a9564232d",
       "signal_patterns": [
         "actual_frame_timeline_slice"
       ],
@@ -745,11 +750,12 @@
       "source": {
         "path": "backend/skills/composite/scrolling_analysis.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "7b6db2bdf39a9b8588e3dbec921991ced81edd6d9a6d7426184f2b1a7d9a3c5a"
+        "sha256": "c8fa8d9388bb239f0a86f35669ebe6c6c70f8b1cc8e13bdd22531b1fa4a1668f"
       },
       "sql_dependencies": {
         "creates": [],
         "declared_modules": [
+          "intervals.intersect",
           "android.input",
           "android.frames.timeline",
           "android.frames.jank_type",
@@ -859,21 +865,22 @@
         },
         "role": "target"
       },
-      "sha256": "23f050b750dc8bc17dd191a62537cc3d3f0ff90a2dbd4247443a689500ace350",
+      "sha256": "41869ec9c98e30bb2c5b89f40054347375669effb71b1e98b99bb3347c4a681b",
       "signal_patterns": [
         "${package}",
         "${package}:*",
-        "VSYNC-sf"
+        "VSYNC-app"
       ],
       "skill_id": "scrolling_analysis",
       "source": {
         "path": "backend/skills/composite/scrolling_analysis.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "7b6db2bdf39a9b8588e3dbec921991ced81edd6d9a6d7426184f2b1a7d9a3c5a"
+        "sha256": "c8fa8d9388bb239f0a86f35669ebe6c6c70f8b1cc8e13bdd22531b1fa4a1668f"
       },
       "sql_dependencies": {
         "creates": [],
         "declared_modules": [
+          "intervals.intersect",
           "android.input",
           "android.frames.timeline",
           "android.frames.jank_type",
@@ -897,7 +904,7 @@
           {
             "order": 1,
             "source_path": "backend/skills/fragments/vsync_config.sql",
-            "source_sha256": "057f3baa4c2dfc96d73b716503fa29e73e38d2a3075ae5fee7c4f71de2ac945a"
+            "source_sha256": "c04696c2d1bf83a87d388213dd6ceceb5810d40437ca7370d2ae9bdcb3b58638"
           }
         ],
         "name_parameters": [
@@ -991,17 +998,18 @@
       "process_scope": {
         "role": "global_context"
       },
-      "sha256": "383e296d006f2685b580b24217b9e010cfedde9e03329101b5db1707a86d25ed",
+      "sha256": "defa25832367336efcd96a5e4b95f060139c8d7db26337cf4b153878023e09c6",
       "signal_patterns": [],
       "skill_id": "scrolling_analysis",
       "source": {
         "path": "backend/skills/composite/scrolling_analysis.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "7b6db2bdf39a9b8588e3dbec921991ced81edd6d9a6d7426184f2b1a7d9a3c5a"
+        "sha256": "c8fa8d9388bb239f0a86f35669ebe6c6c70f8b1cc8e13bdd22531b1fa4a1668f"
       },
       "sql_dependencies": {
         "creates": [],
         "declared_modules": [
+          "intervals.intersect",
           "android.input",
           "android.frames.timeline",
           "android.frames.jank_type",
@@ -1102,22 +1110,23 @@
         "exact_unavailable": "BufferTX track names do not identify a unique UPID; exact process evidence uses FrameTimeline only.",
         "role": "target"
       },
-      "sha256": "a0aa560b4f405359fe7e245f0bdd4d04afe92cf15759841e2a58ee50e8267af3",
+      "sha256": "4a3a6bc5922d5aa235c1e897edaad8095cea248957046f40d6202a12333aea69",
       "signal_patterns": [
         "${package}",
         "${package}:*",
         "BufferTX - *",
-        "VSYNC-sf"
+        "VSYNC-app"
       ],
       "skill_id": "scrolling_analysis",
       "source": {
         "path": "backend/skills/composite/scrolling_analysis.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "7b6db2bdf39a9b8588e3dbec921991ced81edd6d9a6d7426184f2b1a7d9a3c5a"
+        "sha256": "c8fa8d9388bb239f0a86f35669ebe6c6c70f8b1cc8e13bdd22531b1fa4a1668f"
       },
       "sql_dependencies": {
         "creates": [],
         "declared_modules": [
+          "intervals.intersect",
           "android.input",
           "android.frames.timeline",
           "android.frames.jank_type",
@@ -1136,7 +1145,7 @@
           {
             "order": 0,
             "source_path": "backend/skills/fragments/vsync_config.sql",
-            "source_sha256": "057f3baa4c2dfc96d73b716503fa29e73e38d2a3075ae5fee7c4f71de2ac945a"
+            "source_sha256": "c04696c2d1bf83a87d388213dd6ceceb5810d40437ca7370d2ae9bdcb3b58638"
           },
           {
             "order": 1,
@@ -1238,17 +1247,18 @@
         ],
         "role": "target"
       },
-      "sha256": "596d83f148b9014df3d1b0b9efe91df3942015a1ce5ecec0ac0480b0557a411e",
+      "sha256": "6a00239015ab856891f226051d69757d6d39402a1130d8b3d33abcc1e2e0c8fe",
       "signal_patterns": [],
       "skill_id": "scrolling_analysis",
       "source": {
         "path": "backend/skills/composite/scrolling_analysis.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "7b6db2bdf39a9b8588e3dbec921991ced81edd6d9a6d7426184f2b1a7d9a3c5a"
+        "sha256": "c8fa8d9388bb239f0a86f35669ebe6c6c70f8b1cc8e13bdd22531b1fa4a1668f"
       },
       "sql_dependencies": {
         "creates": [],
         "declared_modules": [
+          "intervals.intersect",
           "android.input",
           "android.frames.timeline",
           "android.frames.jank_type",
@@ -1366,21 +1376,22 @@
         },
         "role": "target"
       },
-      "sha256": "5515f65a5c94484358d0bc3b1176cc0aaad66be981403ddc5f4d7a7f4cd44843",
+      "sha256": "e3d2f7f086c87265cc4770e5b93cf04f7e2a623b95c6607ff31e664eea656266",
       "signal_patterns": [
         "${package}",
         "${package}:*",
-        "VSYNC-sf"
+        "VSYNC-app"
       ],
       "skill_id": "scrolling_analysis",
       "source": {
         "path": "backend/skills/composite/scrolling_analysis.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "7b6db2bdf39a9b8588e3dbec921991ced81edd6d9a6d7426184f2b1a7d9a3c5a"
+        "sha256": "c8fa8d9388bb239f0a86f35669ebe6c6c70f8b1cc8e13bdd22531b1fa4a1668f"
       },
       "sql_dependencies": {
         "creates": [],
         "declared_modules": [
+          "intervals.intersect",
           "android.input",
           "android.frames.timeline",
           "android.frames.jank_type",
@@ -1398,6 +1409,11 @@
         "fragments": [
           {
             "order": 0,
+            "source_path": "backend/skills/fragments/vsync_config.sql",
+            "source_sha256": "c04696c2d1bf83a87d388213dd6ceceb5810d40437ca7370d2ae9bdcb3b58638"
+          },
+          {
+            "order": 1,
             "source_path": "backend/skills/fragments/effective_target_processes.sql",
             "source_sha256": "3176b87558e516c66bdca036137bb4b0782c6a6972a6924d7f22b10b9829a5fa"
           }
@@ -1494,22 +1510,23 @@
         "exact_unavailable": "BufferTX track names do not identify a unique UPID; exact process evidence uses FrameTimeline only.",
         "role": "target"
       },
-      "sha256": "85583d01b0c5321473eda9244a090a4f98a8cd7e8d74f2576956d05ce6b0915e",
+      "sha256": "e4ac10ab6aadef49b0c039045e080aae1c7e96c8f10b5dd580391ab4e48973a1",
       "signal_patterns": [
         "${package}",
         "${package}:*",
         "BufferTX - *",
-        "VSYNC-sf"
+        "VSYNC-app"
       ],
       "skill_id": "scrolling_analysis",
       "source": {
         "path": "backend/skills/composite/scrolling_analysis.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "7b6db2bdf39a9b8588e3dbec921991ced81edd6d9a6d7426184f2b1a7d9a3c5a"
+        "sha256": "c8fa8d9388bb239f0a86f35669ebe6c6c70f8b1cc8e13bdd22531b1fa4a1668f"
       },
       "sql_dependencies": {
         "creates": [],
         "declared_modules": [
+          "intervals.intersect",
           "android.input",
           "android.frames.timeline",
           "android.frames.jank_type",
@@ -1528,7 +1545,7 @@
           {
             "order": 0,
             "source_path": "backend/skills/fragments/vsync_config.sql",
-            "source_sha256": "057f3baa4c2dfc96d73b716503fa29e73e38d2a3075ae5fee7c4f71de2ac945a"
+            "source_sha256": "c04696c2d1bf83a87d388213dd6ceceb5810d40437ca7370d2ae9bdcb3b58638"
           },
           {
             "order": 1,
@@ -1626,23 +1643,24 @@
         "binding": "effective_target_processes",
         "role": "target"
       },
-      "sha256": "a9a66a1ff85f2ff4da925b582734218b4476813149691acf2510b42c89afeae8",
+      "sha256": "c193b167d4c5838dba03577d6ef36f7bb8ecf7417b2d7c50f7e24662ed421726",
       "signal_patterns": [
         "${package}",
         "${package}:*",
         "Choreographer#doFrame*",
-        "VSYNC-sf",
+        "VSYNC-app",
         "doFrame"
       ],
       "skill_id": "scrolling_analysis",
       "source": {
         "path": "backend/skills/composite/scrolling_analysis.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "7b6db2bdf39a9b8588e3dbec921991ced81edd6d9a6d7426184f2b1a7d9a3c5a"
+        "sha256": "c8fa8d9388bb239f0a86f35669ebe6c6c70f8b1cc8e13bdd22531b1fa4a1668f"
       },
       "sql_dependencies": {
         "creates": [],
         "declared_modules": [
+          "intervals.intersect",
           "android.input",
           "android.frames.timeline",
           "android.frames.jank_type",
@@ -1666,12 +1684,12 @@
           {
             "order": 1,
             "source_path": "backend/skills/fragments/vsync_config.sql",
-            "source_sha256": "057f3baa4c2dfc96d73b716503fa29e73e38d2a3075ae5fee7c4f71de2ac945a"
+            "source_sha256": "c04696c2d1bf83a87d388213dd6ceceb5810d40437ca7370d2ae9bdcb3b58638"
           },
           {
             "order": 2,
             "source_path": "backend/skills/fragments/main_thread_work.sql",
-            "source_sha256": "27ed3844aa7a4a28c4580b7d329535d83b3917be428e06d7a0e57cfd7df2e8f7"
+            "source_sha256": "d8952a305e99905127d78cb048e6aae6a24076595680d1a463df33fea85f83b4"
           },
           {
             "order": 3,
@@ -1754,6 +1772,144 @@
         },
         "probe_capabilities": []
       },
+      "id": "scrolling_analysis/flutter_swap_touch_gaps",
+      "identity": {
+        "aliases": [
+          "package",
+          "process_name"
+        ],
+        "minConfidence": 50,
+        "policy": "verify_if_present",
+        "rewriteTo": "recommended_process_name_param",
+        "scope": "process"
+      },
+      "license": {
+        "origin": "smartperfetto",
+        "spdx": "AGPL-3.0-or-later"
+      },
+      "path": "sql/scrolling_analysis/flutter_swap_touch_gaps.sql",
+      "process_scope": {
+        "binding": "effective_target_processes",
+        "role": "target"
+      },
+      "sha256": "c51210a033b975049cf57ab50b8fc6c51120cee4010a8243ffb84c20e20f5647",
+      "signal_patterns": [
+        "${package}",
+        "${package}:*",
+        "*.raster",
+        "1.raster",
+        "VSYNC-app",
+        "dispatchInputEvent MotionEvent ACTION_*",
+        "eglSwapBuffers"
+      ],
+      "skill_id": "scrolling_analysis",
+      "source": {
+        "path": "backend/skills/composite/scrolling_analysis.skill.yaml",
+        "repository": "https://github.com/Gracker/SmartPerfetto",
+        "sha256": "c8fa8d9388bb239f0a86f35669ebe6c6c70f8b1cc8e13bdd22531b1fa4a1668f"
+      },
+      "sql_dependencies": {
+        "creates": [],
+        "declared_modules": [
+          "intervals.intersect",
+          "android.input",
+          "android.frames.timeline",
+          "android.frames.jank_type",
+          "android.binder",
+          "android.garbage_collection",
+          "android.monitor_contention"
+        ],
+        "drops": [],
+        "required_tables": [],
+        "requires": [],
+        "setup_queries": []
+      },
+      "step_id": "flutter_swap_touch_gaps",
+      "template": {
+        "fragments": [
+          {
+            "order": 0,
+            "source_path": "backend/skills/fragments/effective_target_processes.sql",
+            "source_sha256": "3176b87558e516c66bdca036137bb4b0782c6a6972a6924d7f22b10b9829a5fa"
+          },
+          {
+            "order": 1,
+            "source_path": "backend/skills/fragments/vsync_config.sql",
+            "source_sha256": "c04696c2d1bf83a87d388213dd6ceceb5810d40437ca7370d2ae9bdcb3b58638"
+          }
+        ],
+        "name_parameters": [
+          "package"
+        ],
+        "parameters": [
+          "end_ts",
+          "package",
+          "start_ts"
+        ],
+        "result_dependencies": [],
+        "result_references": [],
+        "runtime_bindings": [
+          "__process_scope.upid"
+        ]
+      },
+      "validation": {
+        "default_execution": "capability_gate_required",
+        "execution_verified": false,
+        "fixtures": [],
+        "runtime_compatible": null,
+        "semantic_verified": false,
+        "static_valid": true
+      }
+    },
+    {
+      "compatibility": {
+        "android": {
+          "28": {
+            "reason": "No exact API semantic fixture; runtime capability proof required",
+            "status": "capability_gated"
+          },
+          "29": {
+            "reason": "No exact API semantic fixture; runtime capability proof required",
+            "status": "capability_gated"
+          },
+          "30": {
+            "reason": "No exact API semantic fixture; runtime capability proof required",
+            "status": "capability_gated"
+          },
+          "31": {
+            "reason": "No exact API semantic fixture; runtime capability proof required",
+            "status": "capability_gated"
+          },
+          "32": {
+            "reason": "No exact API semantic fixture; runtime capability proof required",
+            "status": "capability_gated"
+          },
+          "33": {
+            "reason": "No exact API semantic fixture; runtime capability proof required",
+            "status": "capability_gated"
+          },
+          "34": {
+            "reason": "No exact API semantic fixture; runtime capability proof required",
+            "status": "capability_gated"
+          },
+          "35": {
+            "reason": "No exact API semantic fixture; runtime capability proof required",
+            "status": "capability_gated"
+          },
+          "36": {
+            "reason": "No exact API semantic fixture; runtime capability proof required",
+            "status": "capability_gated"
+          },
+          "37": {
+            "reason": "No exact API semantic fixture; runtime capability proof required",
+            "status": "capability_gated"
+          }
+        },
+        "exact_scope": {
+          "status": "supported"
+        },
+        "probe_capabilities": []
+      },
       "id": "scrolling_analysis/input_data_fallback_view",
       "identity": {
         "aliases": [
@@ -1773,13 +1929,13 @@
       "process_scope": {
         "role": "identity_metadata"
       },
-      "sha256": "0ffa81e786efda5203b25329385f51316457d3832d184d8b9392db58c3dc2c71",
+      "sha256": "46c7eeb33201131f53df5028451b6192f81665357bb55b5ba7458bd8ee60f1ea",
       "signal_patterns": [],
       "skill_id": "scrolling_analysis",
       "source": {
         "path": "backend/skills/composite/scrolling_analysis.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "7b6db2bdf39a9b8588e3dbec921991ced81edd6d9a6d7426184f2b1a7d9a3c5a"
+        "sha256": "c8fa8d9388bb239f0a86f35669ebe6c6c70f8b1cc8e13bdd22531b1fa4a1668f"
       },
       "sql_dependencies": {
         "creates": [
@@ -1789,6 +1945,7 @@
           }
         ],
         "declared_modules": [
+          "intervals.intersect",
           "android.input",
           "android.frames.timeline",
           "android.frames.jank_type",
@@ -1888,20 +2045,23 @@
         "binding": "native_upid",
         "role": "target"
       },
-      "sha256": "0ca1314f0ef31718644113034c270fe4962eb8e6ce689b6e239acf4ed5bae805",
+      "sha256": "d969f27e1d4d917e98b9e8aec455cab4f61be2bc76ddd710a609e5a42fc99e57",
       "signal_patterns": [
         "${package}",
-        "${package}:*"
+        "${package}:*",
+        "dispatchInputEvent MotionEvent ACTION_MOVE",
+        "dispatchInputEvent MotionEvent ACTION_MOVE *"
       ],
       "skill_id": "scrolling_analysis",
       "source": {
         "path": "backend/skills/composite/scrolling_analysis.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "7b6db2bdf39a9b8588e3dbec921991ced81edd6d9a6d7426184f2b1a7d9a3c5a"
+        "sha256": "c8fa8d9388bb239f0a86f35669ebe6c6c70f8b1cc8e13bdd22531b1fa4a1668f"
       },
       "sql_dependencies": {
         "creates": [],
         "declared_modules": [
+          "intervals.intersect",
           "android.input",
           "android.frames.timeline",
           "android.frames.jank_type",
@@ -2034,21 +2194,22 @@
         },
         "role": "target"
       },
-      "sha256": "1ba84faa0fd410e912901435b4a8f5b8437ad117bad4dc589c51ea20a61b0904",
+      "sha256": "790b3efbcb0752f5c5aa6cb3055d6e746835676f0cc25757a13e22b0a6aada39",
       "signal_patterns": [
         "${package}",
         "${package}:*",
-        "VSYNC-sf"
+        "VSYNC-app"
       ],
       "skill_id": "scrolling_analysis",
       "source": {
         "path": "backend/skills/composite/scrolling_analysis.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "7b6db2bdf39a9b8588e3dbec921991ced81edd6d9a6d7426184f2b1a7d9a3c5a"
+        "sha256": "c8fa8d9388bb239f0a86f35669ebe6c6c70f8b1cc8e13bdd22531b1fa4a1668f"
       },
       "sql_dependencies": {
         "creates": [],
         "declared_modules": [
+          "intervals.intersect",
           "android.input",
           "android.frames.timeline",
           "android.frames.jank_type",
@@ -2070,16 +2231,21 @@
         "fragments": [
           {
             "order": 0,
+            "source_path": "backend/skills/fragments/vsync_config.sql",
+            "source_sha256": "c04696c2d1bf83a87d388213dd6ceceb5810d40437ca7370d2ae9bdcb3b58638"
+          },
+          {
+            "order": 1,
             "source_path": "backend/skills/fragments/android_input_events_normalized.sql",
             "source_sha256": "f43bd5a184bdb678fda9a90f950048cfd659b52f11fe57dab107a7d13abd60a5"
           },
           {
-            "order": 1,
+            "order": 2,
             "source_path": "backend/skills/fragments/android_input_delivery_roles.sql",
             "source_sha256": "9e43fdd5a50a207f0da9be059a3163b5b691d3efd8077e524066a1379e3013e3"
           },
           {
-            "order": 2,
+            "order": 3,
             "source_path": "backend/skills/fragments/android_input_scoped_deliveries.sql",
             "source_sha256": "d714ec458a5ed924aa621caa3404b7580e066e6180e755a34236488b01944d72"
           }
@@ -2178,7 +2344,7 @@
         "binding": "effective_target_processes",
         "role": "target"
       },
-      "sha256": "387683a6c5d92d57ba6949cdfe7061f85a0c76455c7ad991a9f2a1f989a4afdc",
+      "sha256": "bad68b13754dddea9300d67a6867a4c64ce3ec904a7a3ba34df007026b403d96",
       "signal_patterns": [
         "${package}",
         "${package}:*"
@@ -2187,11 +2353,12 @@
       "source": {
         "path": "backend/skills/composite/scrolling_analysis.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "7b6db2bdf39a9b8588e3dbec921991ced81edd6d9a6d7426184f2b1a7d9a3c5a"
+        "sha256": "c8fa8d9388bb239f0a86f35669ebe6c6c70f8b1cc8e13bdd22531b1fa4a1668f"
       },
       "sql_dependencies": {
         "creates": [],
         "declared_modules": [
+          "intervals.intersect",
           "android.input",
           "android.frames.timeline",
           "android.frames.jank_type",
@@ -2307,21 +2474,22 @@
         "binding": "effective_target_processes",
         "role": "target"
       },
-      "sha256": "6831078eea722b7c158bbf6c50f199b8ba8db25af4482f704a06be3871469078",
+      "sha256": "a797e7cee5b00a8f942179e7596cb8eedee9d155d28ec5a7bb04c0444deea5db",
       "signal_patterns": [
         "${package}",
         "${package}:*",
-        "VSYNC-sf"
+        "VSYNC-app"
       ],
       "skill_id": "scrolling_analysis",
       "source": {
         "path": "backend/skills/composite/scrolling_analysis.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "7b6db2bdf39a9b8588e3dbec921991ced81edd6d9a6d7426184f2b1a7d9a3c5a"
+        "sha256": "c8fa8d9388bb239f0a86f35669ebe6c6c70f8b1cc8e13bdd22531b1fa4a1668f"
       },
       "sql_dependencies": {
         "creates": [],
         "declared_modules": [
+          "intervals.intersect",
           "android.input",
           "android.frames.timeline",
           "android.frames.jank_type",
@@ -2341,6 +2509,11 @@
         "fragments": [
           {
             "order": 0,
+            "source_path": "backend/skills/fragments/vsync_config.sql",
+            "source_sha256": "c04696c2d1bf83a87d388213dd6ceceb5810d40437ca7370d2ae9bdcb3b58638"
+          },
+          {
+            "order": 1,
             "source_path": "backend/skills/fragments/effective_target_processes.sql",
             "source_sha256": "3176b87558e516c66bdca036137bb4b0782c6a6972a6924d7f22b10b9829a5fa"
           }
@@ -2439,21 +2612,22 @@
         "binding": "effective_target_processes",
         "role": "target"
       },
-      "sha256": "e917e7f15816107477fdfdca4ed06f3c943b1c4443c5fc5100ffbfda6fc03098",
+      "sha256": "10c1ea82baed14371628f73868af8bd2f0315fd2c820e671cae781277c8e825e",
       "signal_patterns": [
         "${package}",
         "${package}:*",
-        "VSYNC-sf"
+        "VSYNC-app"
       ],
       "skill_id": "scrolling_analysis",
       "source": {
         "path": "backend/skills/composite/scrolling_analysis.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "7b6db2bdf39a9b8588e3dbec921991ced81edd6d9a6d7426184f2b1a7d9a3c5a"
+        "sha256": "c8fa8d9388bb239f0a86f35669ebe6c6c70f8b1cc8e13bdd22531b1fa4a1668f"
       },
       "sql_dependencies": {
         "creates": [],
         "declared_modules": [
+          "intervals.intersect",
           "android.input",
           "android.frames.timeline",
           "android.frames.jank_type",
@@ -2473,6 +2647,11 @@
         "fragments": [
           {
             "order": 0,
+            "source_path": "backend/skills/fragments/vsync_config.sql",
+            "source_sha256": "c04696c2d1bf83a87d388213dd6ceceb5810d40437ca7370d2ae9bdcb3b58638"
+          },
+          {
+            "order": 1,
             "source_path": "backend/skills/fragments/effective_target_processes.sql",
             "source_sha256": "3176b87558e516c66bdca036137bb4b0782c6a6972a6924d7f22b10b9829a5fa"
           }
@@ -2574,21 +2753,22 @@
         },
         "role": "target"
       },
-      "sha256": "ffbc22be158a6061112104e324517021d6f279666b9cd1154fa89cfb23592e0e",
+      "sha256": "5c058b0a6f8243424bec411d0e6a63a0b9f9949e40f954b4e29d5ff37f052ac8",
       "signal_patterns": [
         "${package}",
         "${package}:*",
-        "VSYNC-sf"
+        "VSYNC-app"
       ],
       "skill_id": "scrolling_analysis",
       "source": {
         "path": "backend/skills/composite/scrolling_analysis.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "7b6db2bdf39a9b8588e3dbec921991ced81edd6d9a6d7426184f2b1a7d9a3c5a"
+        "sha256": "c8fa8d9388bb239f0a86f35669ebe6c6c70f8b1cc8e13bdd22531b1fa4a1668f"
       },
       "sql_dependencies": {
         "creates": [],
         "declared_modules": [
+          "intervals.intersect",
           "android.input",
           "android.frames.timeline",
           "android.frames.jank_type",
@@ -2608,21 +2788,26 @@
         "fragments": [
           {
             "order": 0,
-            "source_path": "backend/skills/fragments/system_cpu_frequency_spans.sql",
-            "source_sha256": "b874887b2a598182d29b088ea7b350d89687142dc07e8fb1c9dbc771c54b48b1"
+            "source_path": "backend/skills/fragments/vsync_config.sql",
+            "source_sha256": "c04696c2d1bf83a87d388213dd6ceceb5810d40437ca7370d2ae9bdcb3b58638"
           },
           {
             "order": 1,
-            "source_path": "backend/skills/fragments/system_sched_spans.sql",
-            "source_sha256": "ebcdcc6f476c4109051e817bcd107b1e45351faea14ff238ba76fb3f53b0b032"
+            "source_path": "backend/skills/fragments/system_cpu_frequency_spans.sql",
+            "source_sha256": "21c6c99812f0d3c6571293128c78f02761c3bd109fcf232be02b92e87b17a79c"
           },
           {
             "order": 2,
-            "source_path": "backend/skills/fragments/system_thread_state_spans.sql",
-            "source_sha256": "40a17843f23e9cd7a249735450ff58accb11c2ecb13ac8c22f3f9ff31bcadaa1"
+            "source_path": "backend/skills/fragments/system_sched_spans.sql",
+            "source_sha256": "0c9a49fa7b5b26dcd99074d8d59209c2ad40f88b5f3b7f3a9e830d3ac6ff01d2"
           },
           {
             "order": 3,
+            "source_path": "backend/skills/fragments/system_thread_state_spans.sql",
+            "source_sha256": "90b8ea084030a60159ae8940cd2f677f648c38d5e4730d4d4b0b8cd0c4b22a61"
+          },
+          {
+            "order": 4,
             "source_path": "backend/skills/fragments/effective_target_processes.sql",
             "source_sha256": "3176b87558e516c66bdca036137bb4b0782c6a6972a6924d7f22b10b9829a5fa"
           }
@@ -2719,21 +2904,22 @@
         "binding": "effective_target_processes",
         "role": "target"
       },
-      "sha256": "443716ae1b36f23acdce21740212e7cbab9b53ba521ba51d7f955b47505ee87f",
+      "sha256": "723c09e8ea9c5c7ec54d064240ab0e5218cfb52e675061816c758798f194ff67",
       "signal_patterns": [
         "${package}",
         "${package}:*",
-        "VSYNC-sf"
+        "VSYNC-app"
       ],
       "skill_id": "scrolling_analysis",
       "source": {
         "path": "backend/skills/composite/scrolling_analysis.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "7b6db2bdf39a9b8588e3dbec921991ced81edd6d9a6d7426184f2b1a7d9a3c5a"
+        "sha256": "c8fa8d9388bb239f0a86f35669ebe6c6c70f8b1cc8e13bdd22531b1fa4a1668f"
       },
       "sql_dependencies": {
         "creates": [],
         "declared_modules": [
+          "intervals.intersect",
           "android.input",
           "android.frames.timeline",
           "android.frames.jank_type",
@@ -2753,6 +2939,11 @@
         "fragments": [
           {
             "order": 0,
+            "source_path": "backend/skills/fragments/vsync_config.sql",
+            "source_sha256": "c04696c2d1bf83a87d388213dd6ceceb5810d40437ca7370d2ae9bdcb3b58638"
+          },
+          {
+            "order": 1,
             "source_path": "backend/skills/fragments/effective_target_processes.sql",
             "source_sha256": "3176b87558e516c66bdca036137bb4b0782c6a6972a6924d7f22b10b9829a5fa"
           }
@@ -2849,7 +3040,7 @@
         "binding": "effective_target_processes",
         "role": "target"
       },
-      "sha256": "1fd39776d79e78f7a60b1a1eea30517fc5b3bbd5a6d0391b6077da185b534013",
+      "sha256": "763a3d7a8a0b172a5c3c86fedabd23005780b91af20d5a215a66eaea2015e53d",
       "signal_patterns": [
         "${package}",
         "${package}:*",
@@ -2857,17 +3048,18 @@
         "DrawFrame%",
         "Framework::BeginFrame%",
         "PlayerLoop%",
-        "VSYNC-sf"
+        "VSYNC-app"
       ],
       "skill_id": "scrolling_analysis",
       "source": {
         "path": "backend/skills/composite/scrolling_analysis.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "7b6db2bdf39a9b8588e3dbec921991ced81edd6d9a6d7426184f2b1a7d9a3c5a"
+        "sha256": "c8fa8d9388bb239f0a86f35669ebe6c6c70f8b1cc8e13bdd22531b1fa4a1668f"
       },
       "sql_dependencies": {
         "creates": [],
         "declared_modules": [
+          "intervals.intersect",
           "android.input",
           "android.frames.timeline",
           "android.frames.jank_type",
@@ -2887,11 +3079,16 @@
         "fragments": [
           {
             "order": 0,
+            "source_path": "backend/skills/fragments/vsync_config.sql",
+            "source_sha256": "c04696c2d1bf83a87d388213dd6ceceb5810d40437ca7370d2ae9bdcb3b58638"
+          },
+          {
+            "order": 1,
             "source_path": "backend/skills/fragments/effective_target_processes.sql",
             "source_sha256": "3176b87558e516c66bdca036137bb4b0782c6a6972a6924d7f22b10b9829a5fa"
           },
           {
-            "order": 1,
+            "order": 2,
             "source_path": "backend/skills/fragments/root_cause_sample_cap.sql",
             "source_sha256": "0aa496a203d991b490c1cb58f66a3b6a62aa80ef299733e117008280badf80e9"
           }
@@ -3005,7 +3202,7 @@
         },
         "role": "target"
       },
-      "sha256": "009227493d875e518276380753e6176c9b8809654214fa0d9dba319f2ee2f426",
+      "sha256": "edde3901249d6a7d95c7c7f925965629d2d84b4edd3973b34f368dc49d0d0900",
       "signal_patterns": [
         "${package}",
         "${package}:*",
@@ -3041,7 +3238,7 @@
         "*syncFrameState*",
         "*waitToFinish*",
         "RenderThread",
-        "VSYNC-sf",
+        "VSYNC-app",
         "[0-9]*",
         "[0-9]*.raster",
         "[0-9]*.ui",
@@ -3051,11 +3248,12 @@
       "source": {
         "path": "backend/skills/composite/scrolling_analysis.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "7b6db2bdf39a9b8588e3dbec921991ced81edd6d9a6d7426184f2b1a7d9a3c5a"
+        "sha256": "c8fa8d9388bb239f0a86f35669ebe6c6c70f8b1cc8e13bdd22531b1fa4a1668f"
       },
       "sql_dependencies": {
         "creates": [],
         "declared_modules": [
+          "intervals.intersect",
           "android.input",
           "android.frames.timeline",
           "android.frames.jank_type",
@@ -3084,13 +3282,13 @@
           },
           {
             "order": 1,
-            "source_path": "backend/skills/fragments/system_cpu_frequency_spans.sql",
-            "source_sha256": "b874887b2a598182d29b088ea7b350d89687142dc07e8fb1c9dbc771c54b48b1"
+            "source_path": "backend/skills/fragments/scrolling_frame_system_spans.sql",
+            "source_sha256": "befbe4026d10d1d625658f4d7c4ff626c01c7407b72398b365bbaaac8fa55f4d"
           },
           {
             "order": 2,
             "source_path": "backend/skills/fragments/system_sched_spans.sql",
-            "source_sha256": "ebcdcc6f476c4109051e817bcd107b1e45351faea14ff238ba76fb3f53b0b032"
+            "source_sha256": "0c9a49fa7b5b26dcd99074d8d59209c2ad40f88b5f3b7f3a9e830d3ac6ff01d2"
           },
           {
             "order": 3,
@@ -3099,56 +3297,51 @@
           },
           {
             "order": 4,
-            "source_path": "backend/skills/fragments/system_thread_state_spans.sql",
-            "source_sha256": "40a17843f23e9cd7a249735450ff58accb11c2ecb13ac8c22f3f9ff31bcadaa1"
-          },
-          {
-            "order": 5,
             "source_path": "backend/skills/fragments/effective_target_processes.sql",
             "source_sha256": "3176b87558e516c66bdca036137bb4b0782c6a6972a6924d7f22b10b9829a5fa"
           },
           {
-            "order": 6,
+            "order": 5,
             "source_path": "backend/skills/fragments/vsync_config.sql",
-            "source_sha256": "057f3baa4c2dfc96d73b716503fa29e73e38d2a3075ae5fee7c4f71de2ac945a"
+            "source_sha256": "c04696c2d1bf83a87d388213dd6ceceb5810d40437ca7370d2ae9bdcb3b58638"
           },
           {
-            "order": 7,
+            "order": 6,
             "source_path": "backend/skills/fragments/root_cause_sample_cap.sql",
             "source_sha256": "0aa496a203d991b490c1cb58f66a3b6a62aa80ef299733e117008280badf80e9"
           },
           {
-            "order": 8,
+            "order": 7,
             "source_path": "backend/skills/fragments/system_cpu_freq_limit_spans.sql",
             "source_sha256": "3689906e3930685041f01a527cb96dbc2f01af2f2791cf8bd3cafe7246b124c5"
           },
           {
-            "order": 9,
+            "order": 8,
             "source_path": "backend/skills/fragments/system_cpu_freq_limit_episodes.sql",
             "source_sha256": "22fe16eba8f34aa4be55db1b7d3ed1b3c3802147d3817cc667575dc7dcdce83c"
           },
           {
-            "order": 10,
+            "order": 9,
             "source_path": "backend/skills/fragments/thermal_cooling_spans.sql",
             "source_sha256": "69300310fc849f085be328db556111a8f5062ed79194b21bfe7884f56ea1d273"
           },
           {
-            "order": 11,
+            "order": 10,
             "source_path": "backend/skills/fragments/thermal_cdev_policy_association.sql",
             "source_sha256": "a7f0ae1eeb10af4c06192c284698f2c040677ccb834f82241cfb8959ab643ea2"
           },
           {
-            "order": 12,
+            "order": 11,
             "source_path": "backend/skills/fragments/thermal_signal_signatures.sql",
             "source_sha256": "4fcdab426ef0663f5d51035fed7e1aef7147289fcb8f24d87313d4eddcd571ae"
           },
           {
-            "order": 13,
+            "order": 12,
             "source_path": "backend/skills/fragments/system_cpu_freq_limit_episode_verdicts.sql",
             "source_sha256": "5953d349d849c13b220d38a3e101f0001030bcaa844c2066cff7061e1dda6d59"
           },
           {
-            "order": 14,
+            "order": 13,
             "source_path": "backend/skills/fragments/system_cpu_freq_limit_frame_binding.sql",
             "source_sha256": "121a788b8627b560ddd565a94f40f2f94a873803cb9391ae0311bfa2f5bc1cf5"
           }
@@ -3281,7 +3474,7 @@
         },
         "role": "target"
       },
-      "sha256": "f9722ca4ef56392e705a4353d6caea06dc9951ddd1cec19c67f7eee4e45dd1f2",
+      "sha256": "c9413e69b63e63f804ddbbe9d0659aed4188da5a5138d399c5d203ed928134a2",
       "signal_patterns": [
         "${package}",
         "${package}:*",
@@ -3296,11 +3489,12 @@
       "source": {
         "path": "backend/skills/composite/scrolling_analysis.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "7b6db2bdf39a9b8588e3dbec921991ced81edd6d9a6d7426184f2b1a7d9a3c5a"
+        "sha256": "c8fa8d9388bb239f0a86f35669ebe6c6c70f8b1cc8e13bdd22531b1fa4a1668f"
       },
       "sql_dependencies": {
         "creates": [],
         "declared_modules": [
+          "intervals.intersect",
           "android.input",
           "android.frames.timeline",
           "android.frames.jank_type",
@@ -3321,12 +3515,12 @@
           {
             "order": 0,
             "source_path": "backend/skills/fragments/system_cpu_frequency_spans.sql",
-            "source_sha256": "b874887b2a598182d29b088ea7b350d89687142dc07e8fb1c9dbc771c54b48b1"
+            "source_sha256": "21c6c99812f0d3c6571293128c78f02761c3bd109fcf232be02b92e87b17a79c"
           },
           {
             "order": 1,
             "source_path": "backend/skills/fragments/system_sched_spans.sql",
-            "source_sha256": "ebcdcc6f476c4109051e817bcd107b1e45351faea14ff238ba76fb3f53b0b032"
+            "source_sha256": "0c9a49fa7b5b26dcd99074d8d59209c2ad40f88b5f3b7f3a9e830d3ac6ff01d2"
           },
           {
             "order": 2,
@@ -3463,7 +3657,7 @@
         "binding": "effective_target_processes",
         "role": "target"
       },
-      "sha256": "2e250cbbd08e2aa7de321b1be1ead4795c05d1d029d05a3e59907d61b068d5ea",
+      "sha256": "82da26b6f550a998504b8737abc7ced54080a589e63311ccf9eac29460c7d9dc",
       "signal_patterns": [
         "${package}",
         "${package}:*"
@@ -3472,11 +3666,12 @@
       "source": {
         "path": "backend/skills/composite/scrolling_analysis.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "7b6db2bdf39a9b8588e3dbec921991ced81edd6d9a6d7426184f2b1a7d9a3c5a"
+        "sha256": "c8fa8d9388bb239f0a86f35669ebe6c6c70f8b1cc8e13bdd22531b1fa4a1668f"
       },
       "sql_dependencies": {
         "creates": [],
         "declared_modules": [
+          "intervals.intersect",
           "android.input",
           "android.frames.timeline",
           "android.frames.jank_type",
@@ -3497,12 +3692,12 @@
           {
             "order": 0,
             "source_path": "backend/skills/fragments/system_sched_spans.sql",
-            "source_sha256": "ebcdcc6f476c4109051e817bcd107b1e45351faea14ff238ba76fb3f53b0b032"
+            "source_sha256": "0c9a49fa7b5b26dcd99074d8d59209c2ad40f88b5f3b7f3a9e830d3ac6ff01d2"
           },
           {
             "order": 1,
             "source_path": "backend/skills/fragments/system_thread_state_spans.sql",
-            "source_sha256": "40a17843f23e9cd7a249735450ff58accb11c2ecb13ac8c22f3f9ff31bcadaa1"
+            "source_sha256": "90b8ea084030a60159ae8940cd2f677f648c38d5e4730d4d4b0b8cd0c4b22a61"
           },
           {
             "order": 2,
@@ -3601,17 +3796,18 @@
       "process_scope": {
         "role": "global_context"
       },
-      "sha256": "a32107b4fa6858c6f428f38c63e34b38ba631af75cff126574a6d02af17a45fe",
+      "sha256": "5c7f7059e3b5b585297d3b35e1a6a4c312e47c0759e81e995280eb2747199b01",
       "signal_patterns": [],
       "skill_id": "scrolling_analysis",
       "source": {
         "path": "backend/skills/composite/scrolling_analysis.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "7b6db2bdf39a9b8588e3dbec921991ced81edd6d9a6d7426184f2b1a7d9a3c5a"
+        "sha256": "c8fa8d9388bb239f0a86f35669ebe6c6c70f8b1cc8e13bdd22531b1fa4a1668f"
       },
       "sql_dependencies": {
         "creates": [],
         "declared_modules": [
+          "intervals.intersect",
           "android.input",
           "android.frames.timeline",
           "android.frames.jank_type",
@@ -3632,12 +3828,12 @@
           {
             "order": 0,
             "source_path": "backend/skills/fragments/system_sched_spans.sql",
-            "source_sha256": "ebcdcc6f476c4109051e817bcd107b1e45351faea14ff238ba76fb3f53b0b032"
+            "source_sha256": "0c9a49fa7b5b26dcd99074d8d59209c2ad40f88b5f3b7f3a9e830d3ac6ff01d2"
           },
           {
             "order": 1,
             "source_path": "backend/skills/fragments/system_cpu_frequency_spans.sql",
-            "source_sha256": "b874887b2a598182d29b088ea7b350d89687142dc07e8fb1c9dbc771c54b48b1"
+            "source_sha256": "21c6c99812f0d3c6571293128c78f02761c3bd109fcf232be02b92e87b17a79c"
           }
         ],
         "name_parameters": [],
@@ -3727,7 +3923,7 @@
         "binding": "effective_target_processes",
         "role": "target"
       },
-      "sha256": "2fb8a902dc2e11039e7fce5bd27562fc6e6807ecf644000912c971608d54ed2c",
+      "sha256": "17a200790ed29e239d3c1c58eaeefbae68dd5d8faf5cb7122364a5fbd3802fed",
       "signal_patterns": [
         "${package}",
         "${package}:*"
@@ -3736,11 +3932,12 @@
       "source": {
         "path": "backend/skills/composite/scrolling_analysis.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "7b6db2bdf39a9b8588e3dbec921991ced81edd6d9a6d7426184f2b1a7d9a3c5a"
+        "sha256": "c8fa8d9388bb239f0a86f35669ebe6c6c70f8b1cc8e13bdd22531b1fa4a1668f"
       },
       "sql_dependencies": {
         "creates": [],
         "declared_modules": [
+          "intervals.intersect",
           "android.input",
           "android.frames.timeline",
           "android.frames.jank_type",
@@ -3761,12 +3958,12 @@
           {
             "order": 0,
             "source_path": "backend/skills/fragments/system_sched_spans.sql",
-            "source_sha256": "ebcdcc6f476c4109051e817bcd107b1e45351faea14ff238ba76fb3f53b0b032"
+            "source_sha256": "0c9a49fa7b5b26dcd99074d8d59209c2ad40f88b5f3b7f3a9e830d3ac6ff01d2"
           },
           {
             "order": 1,
             "source_path": "backend/skills/fragments/system_thread_state_spans.sql",
-            "source_sha256": "40a17843f23e9cd7a249735450ff58accb11c2ecb13ac8c22f3f9ff31bcadaa1"
+            "source_sha256": "90b8ea084030a60159ae8940cd2f677f648c38d5e4730d4d4b0b8cd0c4b22a61"
           },
           {
             "order": 2,
@@ -3866,7 +4063,7 @@
         "binding": "effective_target_processes",
         "role": "target"
       },
-      "sha256": "3bfba1eaf6031299905e8464a7cff02503fd6feea64cb84343f45b77b8b06bb7",
+      "sha256": "593a1be26f804acb5855d2d0a9c33aa83509e835a7e30390f33cb52bd1f72261",
       "signal_patterns": [
         "${package}",
         "${package}:*",
@@ -3878,18 +4075,19 @@
         "*onInterceptTouchEvent*",
         "*onTouchEvent*",
         "*processInputEventForCompatibility*",
-        "VSYNC-sf",
+        "VSYNC-app",
         "[0-9]*.ui"
       ],
       "skill_id": "scrolling_analysis",
       "source": {
         "path": "backend/skills/composite/scrolling_analysis.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "7b6db2bdf39a9b8588e3dbec921991ced81edd6d9a6d7426184f2b1a7d9a3c5a"
+        "sha256": "c8fa8d9388bb239f0a86f35669ebe6c6c70f8b1cc8e13bdd22531b1fa4a1668f"
       },
       "sql_dependencies": {
         "creates": [],
         "declared_modules": [
+          "intervals.intersect",
           "android.input",
           "android.frames.timeline",
           "android.frames.jank_type",
@@ -3909,13 +4107,13 @@
         "fragments": [
           {
             "order": 0,
-            "source_path": "backend/skills/fragments/system_sched_spans.sql",
-            "source_sha256": "ebcdcc6f476c4109051e817bcd107b1e45351faea14ff238ba76fb3f53b0b032"
+            "source_path": "backend/skills/fragments/vsync_config.sql",
+            "source_sha256": "c04696c2d1bf83a87d388213dd6ceceb5810d40437ca7370d2ae9bdcb3b58638"
           },
           {
             "order": 1,
             "source_path": "backend/skills/fragments/system_thread_state_spans.sql",
-            "source_sha256": "40a17843f23e9cd7a249735450ff58accb11c2ecb13ac8c22f3f9ff31bcadaa1"
+            "source_sha256": "90b8ea084030a60159ae8940cd2f677f648c38d5e4730d4d4b0b8cd0c4b22a61"
           },
           {
             "order": 2,
@@ -4016,7 +4214,7 @@
         "exact_unavailable": "No FrameTimeline evidence is available for this UPID; BufferTX names cannot establish exact frame rate or jank.",
         "role": "identity_metadata"
       },
-      "sha256": "63443ab55068e15f9c2d299be31cf2e3752a7f7faadc9c1a5a482a04a7182f4e",
+      "sha256": "6854a1ee85373d59b4a8b6a679a0f4e1e6415157f3f12aaf655a236239d0138e",
       "signal_patterns": [
         "actual_frame_timeline_slice",
         "frame_slice"
@@ -4025,11 +4223,12 @@
       "source": {
         "path": "backend/skills/composite/scrolling_analysis.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "7b6db2bdf39a9b8588e3dbec921991ced81edd6d9a6d7426184f2b1a7d9a3c5a"
+        "sha256": "c8fa8d9388bb239f0a86f35669ebe6c6c70f8b1cc8e13bdd22531b1fa4a1668f"
       },
       "sql_dependencies": {
         "creates": [],
         "declared_modules": [
+          "intervals.intersect",
           "android.input",
           "android.frames.timeline",
           "android.frames.jank_type",

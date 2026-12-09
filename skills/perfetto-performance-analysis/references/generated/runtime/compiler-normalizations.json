@@ -756,6 +756,56 @@
       "reason": "hash identifies the packaged runtime fragment"
     },
     {
+      "field": "template.fragments.vsync_config.sql.source_sha256",
+      "query_id": "consumer_jank_detection/vsync_config",
+      "reason": "hash identifies the packaged runtime fragment"
+    },
+    {
+      "field": "template.fragments.scoped_panel_counter.sql.source_sha256",
+      "query_id": "consumer_jank_detection/vsync_config",
+      "reason": "hash identifies the packaged runtime fragment"
+    },
+    {
+      "field": "template.fragments.vsync_config.sql.source_sha256",
+      "query_id": "consumer_jank_detection/presentation_cadence_audit",
+      "reason": "hash identifies the packaged runtime fragment"
+    },
+    {
+      "field": "template.fragments.scoped_panel_counter.sql.source_sha256",
+      "query_id": "consumer_jank_detection/presentation_cadence_audit",
+      "reason": "hash identifies the packaged runtime fragment"
+    },
+    {
+      "field": "template.fragments.vsync_config.sql.source_sha256",
+      "query_id": "consumer_jank_detection/consumer_jank_frames",
+      "reason": "hash identifies the packaged runtime fragment"
+    },
+    {
+      "field": "template.fragments.scoped_panel_counter.sql.source_sha256",
+      "query_id": "consumer_jank_detection/consumer_jank_frames",
+      "reason": "hash identifies the packaged runtime fragment"
+    },
+    {
+      "field": "template.fragments.vsync_config.sql.source_sha256",
+      "query_id": "consumer_jank_detection/consumer_jank_summary",
+      "reason": "hash identifies the packaged runtime fragment"
+    },
+    {
+      "field": "template.fragments.scoped_panel_counter.sql.source_sha256",
+      "query_id": "consumer_jank_detection/consumer_jank_summary",
+      "reason": "hash identifies the packaged runtime fragment"
+    },
+    {
+      "field": "template.fragments.vsync_config.sql.source_sha256",
+      "query_id": "consumer_jank_detection/jank_severity_distribution",
+      "reason": "hash identifies the packaged runtime fragment"
+    },
+    {
+      "field": "template.fragments.scoped_panel_counter.sql.source_sha256",
+      "query_id": "consumer_jank_detection/jank_severity_distribution",
+      "reason": "hash identifies the packaged runtime fragment"
+    },
+    {
       "field": "template.fragments.effective_target_processes.sql.source_sha256",
       "query_id": "cpu_analysis/get_process",
       "reason": "hash identifies the packaged runtime fragment"
@@ -1211,6 +1261,16 @@
       "reason": "hash identifies the packaged runtime fragment"
     },
     {
+      "field": "template.fragments.vsync_config.sql.source_sha256",
+      "query_id": "flutter_scrolling_analysis/flutter_frame_overview",
+      "reason": "hash identifies the packaged runtime fragment"
+    },
+    {
+      "field": "template.fragments.scoped_panel_counter.sql.source_sha256",
+      "query_id": "flutter_scrolling_analysis/flutter_frame_overview",
+      "reason": "hash identifies the packaged runtime fragment"
+    },
+    {
       "field": "template.fragments.flutter_process_identity.sql.source_sha256",
       "query_id": "flutter_scrolling_analysis/flutter_frame_overview",
       "reason": "hash identifies the packaged runtime fragment"
@@ -1218,6 +1278,16 @@
     {
       "field": "template.fragments.flutter_process_identity.sql.source_sha256",
       "query_id": "flutter_scrolling_analysis/flutter_thread_analysis",
+      "reason": "hash identifies the packaged runtime fragment"
+    },
+    {
+      "field": "template.fragments.vsync_config.sql.source_sha256",
+      "query_id": "flutter_scrolling_analysis/flutter_consumer_jank",
+      "reason": "hash identifies the packaged runtime fragment"
+    },
+    {
+      "field": "template.fragments.scoped_panel_counter.sql.source_sha256",
+      "query_id": "flutter_scrolling_analysis/flutter_consumer_jank",
       "reason": "hash identifies the packaged runtime fragment"
     },
     {
@@ -1243,6 +1313,16 @@
     {
       "field": "template.fragments.effective_target_processes.sql.source_sha256",
       "query_id": "frame_pipeline_variance/root",
+      "reason": "hash identifies the packaged runtime fragment"
+    },
+    {
+      "field": "template.fragments.vsync_config.sql.source_sha256",
+      "query_id": "frame_production_gap/gap_summary",
+      "reason": "hash identifies the packaged runtime fragment"
+    },
+    {
+      "field": "template.fragments.vsync_config.sql.source_sha256",
+      "query_id": "frame_production_gap/gap_list",
       "reason": "hash identifies the packaged runtime fragment"
     },
     {
@@ -1353,6 +1433,11 @@
     {
       "field": "template.fragments.gpu_descriptor_frequency_tracks.sql.source_sha256",
       "query_id": "gpu_metrics/gpu_frequency",
+      "reason": "hash identifies the packaged runtime fragment"
+    },
+    {
+      "field": "template.fragments.vsync_config.sql.source_sha256",
+      "query_id": "gpu_metrics/gpu_fence_waits",
       "reason": "hash identifies the packaged runtime fragment"
     },
     {
@@ -1856,6 +1941,11 @@
       "reason": "hash identifies the packaged runtime fragment"
     },
     {
+      "field": "template.fragments.vsync_config.sql.source_sha256",
+      "query_id": "present_fence_timing/present_fence_stats",
+      "reason": "hash identifies the packaged runtime fragment"
+    },
+    {
       "field": "template.fragments.thread_role.sql.source_sha256",
       "query_id": "process_thread_wait_sources_in_range/role_state_summary",
       "reason": "hash identifies the packaged runtime fragment"
@@ -2156,6 +2246,11 @@
       "reason": "hash identifies the packaged runtime fragment"
     },
     {
+      "field": "template.fragments.vsync_config.sql.source_sha256",
+      "query_id": "scrolling_analysis/performance_summary",
+      "reason": "hash identifies the packaged runtime fragment"
+    },
+    {
       "field": "template.fragments.effective_target_processes.sql.source_sha256",
       "query_id": "scrolling_analysis/performance_summary",
       "reason": "hash identifies the packaged runtime fragment"
@@ -2191,6 +2286,16 @@
       "reason": "hash identifies the packaged runtime fragment"
     },
     {
+      "field": "template.fragments.effective_target_processes.sql.source_sha256",
+      "query_id": "scrolling_analysis/flutter_swap_touch_gaps",
+      "reason": "hash identifies the packaged runtime fragment"
+    },
+    {
+      "field": "template.fragments.vsync_config.sql.source_sha256",
+      "query_id": "scrolling_analysis/flutter_swap_touch_gaps",
+      "reason": "hash identifies the packaged runtime fragment"
+    },
+    {
       "field": "template.fragments.android_input_events_normalized.sql.source_sha256",
       "query_id": "scrolling_analysis/input_data_check",
       "reason": "hash identifies the packaged runtime fragment"
@@ -2203,6 +2308,11 @@
     {
       "field": "template.fragments.android_input_scoped_deliveries.sql.source_sha256",
       "query_id": "scrolling_analysis/input_data_check",
+      "reason": "hash identifies the packaged runtime fragment"
+    },
+    {
+      "field": "template.fragments.vsync_config.sql.source_sha256",
+      "query_id": "scrolling_analysis/input_latency_summary",
       "reason": "hash identifies the packaged runtime fragment"
     },
     {
@@ -2226,13 +2336,28 @@
       "reason": "hash identifies the packaged runtime fragment"
     },
     {
-      "field": "template.fragments.effective_target_processes.sql.source_sha256",
+      "field": "template.fragments.vsync_config.sql.source_sha256",
       "query_id": "scrolling_analysis/jank_type_stats",
       "reason": "hash identifies the packaged runtime fragment"
     },
     {
       "field": "template.fragments.effective_target_processes.sql.source_sha256",
+      "query_id": "scrolling_analysis/jank_type_stats",
+      "reason": "hash identifies the packaged runtime fragment"
+    },
+    {
+      "field": "template.fragments.vsync_config.sql.source_sha256",
       "query_id": "scrolling_analysis/scroll_sessions",
+      "reason": "hash identifies the packaged runtime fragment"
+    },
+    {
+      "field": "template.fragments.effective_target_processes.sql.source_sha256",
+      "query_id": "scrolling_analysis/scroll_sessions",
+      "reason": "hash identifies the packaged runtime fragment"
+    },
+    {
+      "field": "template.fragments.vsync_config.sql.source_sha256",
+      "query_id": "scrolling_analysis/session_stats_batch",
       "reason": "hash identifies the packaged runtime fragment"
     },
     {
@@ -2256,8 +2381,18 @@
       "reason": "hash identifies the packaged runtime fragment"
     },
     {
+      "field": "template.fragments.vsync_config.sql.source_sha256",
+      "query_id": "scrolling_analysis/session_jank",
+      "reason": "hash identifies the packaged runtime fragment"
+    },
+    {
       "field": "template.fragments.effective_target_processes.sql.source_sha256",
       "query_id": "scrolling_analysis/session_jank",
+      "reason": "hash identifies the packaged runtime fragment"
+    },
+    {
+      "field": "template.fragments.vsync_config.sql.source_sha256",
+      "query_id": "scrolling_analysis/get_app_jank_frames",
       "reason": "hash identifies the packaged runtime fragment"
     },
     {
@@ -2276,7 +2411,7 @@
       "reason": "hash identifies the packaged runtime fragment"
     },
     {
-      "field": "template.fragments.system_cpu_frequency_spans.sql.source_sha256",
+      "field": "template.fragments.scrolling_frame_system_spans.sql.source_sha256",
       "query_id": "scrolling_analysis/batch_frame_root_cause",
       "reason": "hash identifies the packaged runtime fragment"
     },
@@ -2287,11 +2422,6 @@
     },
     {
       "field": "template.fragments.system_cpu_big_freq_coverage.sql.source_sha256",
-      "query_id": "scrolling_analysis/batch_frame_root_cause",
-      "reason": "hash identifies the packaged runtime fragment"
-    },
-    {
-      "field": "template.fragments.system_thread_state_spans.sql.source_sha256",
       "query_id": "scrolling_analysis/batch_frame_root_cause",
       "reason": "hash identifies the packaged runtime fragment"
     },
@@ -2431,7 +2561,7 @@
       "reason": "hash identifies the packaged runtime fragment"
     },
     {
-      "field": "template.fragments.system_sched_spans.sql.source_sha256",
+      "field": "template.fragments.vsync_config.sql.source_sha256",
       "query_id": "scrolling_analysis/root_cause_classification",
       "reason": "hash identifies the packaged runtime fragment"
     },
@@ -2686,6 +2816,16 @@
       "reason": "hash identifies the packaged runtime fragment"
     },
     {
+      "field": "template.fragments.vsync_config.sql.source_sha256",
+      "query_id": "surfaceflinger_analysis/vsync_config",
+      "reason": "hash identifies the packaged runtime fragment"
+    },
+    {
+      "field": "template.fragments.scoped_panel_counter.sql.source_sha256",
+      "query_id": "surfaceflinger_analysis/vsync_config",
+      "reason": "hash identifies the packaged runtime fragment"
+    },
+    {
       "field": "template.fragments.effective_target_processes.sql.source_sha256",
       "query_id": "task_migration_in_range/migration_analysis",
       "reason": "hash identifies the packaged runtime fragment"
@@ -2843,6 +2983,26 @@
     {
       "field": "template.fragments.android_input_scoped_deliveries.sql.source_sha256",
       "query_id": "touch_to_display_latency/root",
+      "reason": "hash identifies the packaged runtime fragment"
+    },
+    {
+      "field": "template.fragments.vsync_config.sql.source_sha256",
+      "query_id": "vsync_config/detect_vsync_config",
+      "reason": "hash identifies the packaged runtime fragment"
+    },
+    {
+      "field": "template.fragments.scoped_panel_counter.sql.source_sha256",
+      "query_id": "vsync_config/detect_vsync_config",
+      "reason": "hash identifies the packaged runtime fragment"
+    },
+    {
+      "field": "template.fragments.vsync_config.sql.source_sha256",
+      "query_id": "vsync_period_detection/detect_vsync_period",
+      "reason": "hash identifies the packaged runtime fragment"
+    },
+    {
+      "field": "template.fragments.scoped_panel_counter.sql.source_sha256",
+      "query_id": "vsync_period_detection/detect_vsync_period",
       "reason": "hash identifies the packaged runtime fragment"
     },
     {

@@ -1,64 +1,27 @@
 -- GENERATED FILE - DO NOT EDIT.
 -- Source: backend/skills/atomic/rendering_pipeline_detection.skill.yaml
--- Source SHA-256: bdb32cee14ce0f8f258001d34bdb35cc39cc71fb98757a956e28b913c1064b73
+-- Source SHA-256: 182b5f8be57c3813733568e74008cb4d47a7ae7763bcb5dfbfe81c2bfbb79aa2
 
 WITH
-      dominant_process AS (
-        SELECT
-          p.upid,
-          p.name as process_name,
-          COUNT(*) as render_cnt
-        FROM slice s
-        JOIN thread_track tt ON s.track_id = tt.id
-        JOIN thread t ON tt.utid = t.utid
-        JOIN process p ON t.upid = p.upid
-        WHERE p.name IS NOT NULL
-          AND p.name NOT LIKE 'com.android.systemui%'
-          AND p.name NOT LIKE 'system_server%'
-          AND p.name NOT LIKE '/system/%'
-          AND s.name IS NOT NULL
-          AND (
-            (t.name = 'RenderThread' AND s.name GLOB 'DrawFrame*')
-            OR (t.name = 'main' AND s.name GLOB '*Choreographer#doFrame*')
-            OR (s.name GLOB '*lockCanvas*')
-            OR (s.name GLOB '*unlockCanvasAndPost*')
-            OR (s.name GLOB '*eglSwapBuffers*')
-            OR (s.name GLOB '*vkQueuePresentKHR*')
-            OR (s.name GLOB '*Swappy*')
-            OR (s.name GLOB '*FramePacing*')
-            OR (s.name GLOB '*FrameTimeline*')
-            OR (s.name GLOB '*updateTexImage*')
-            OR (s.name GLOB '*Rasterizer::DrawToSurfaces*')
-            OR (s.name GLOB '*Engine::BeginFrame*')
-            OR (s.name GLOB '*EntityPass*')
-          )
-        GROUP BY p.upid
-        HAVING COUNT(*) > 5
-        ORDER BY render_cnt DESC
-        LIMIT 1
+
+      producing_packages AS (
+        SELECT CASE WHEN instr(p.name, ':') > 0 THEN substr(p.name, 1, instr(p.name, ':') - 1)
+          ELSE p.name END AS pkg
+        FROM slice s JOIN thread_track tt ON tt.id = s.track_id
+        JOIN thread t USING (utid) JOIN process p USING (upid)
+        WHERE '${package}' = '' AND p.name GLOB '*.*' AND p.name NOT GLOB '/*'
+          AND p.name NOT IN ('com.android.systemui', 'system_server')
+          AND (s.name IN ('queueBuffer', 'eglSwapBuffers', 'vkQueuePresentKHR', 'unlockCanvasAndPost')
+            OR (t.name = 'RenderThread' AND s.name GLOB 'DrawFrame*'))
+        GROUP BY pkg HAVING COUNT(DISTINCT s.ts) >= 2
       ),
-      dominant_pkg AS (
-        SELECT
-          CASE
-            WHEN instr(process_name, ':') > 0 THEN substr(process_name, 1, instr(process_name, ':') - 1)
-            ELSE process_name
-          END as pkg
-        FROM dominant_process
+      target AS (
+        SELECT CASE WHEN '${package}' != '' THEN '${package}'
+          WHEN COUNT(*) = 1 THEN MIN(pkg) END AS pkg FROM producing_packages
       ),
       app_filter_upids AS (
-        SELECT p.upid
-        FROM process p
-        WHERE '${package}' <> '' AND (p.name = '${package}' OR p.name GLOB '${package}:*')
-        UNION
-        SELECT p.upid
-        FROM process p
-        JOIN dominant_pkg dp
-        WHERE '${package}' = ''
-          AND dp.pkg IS NOT NULL
-          AND (p.name = dp.pkg OR p.name GLOB dp.pkg || ':*')
-          AND p.name NOT LIKE 'com.android.systemui%'
-          AND p.name NOT LIKE 'system_server%'
-          AND p.name NOT LIKE '/system/%'
+        SELECT p.upid FROM process p, target
+        WHERE p.name = target.pkg OR instr(p.name, target.pkg || ':') = 1
       ),
       marker_slices AS (
         SELECT

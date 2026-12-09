@@ -59,15 +59,15 @@
         "spdx": "AGPL-3.0-or-later"
       },
       "path": "sql/vsync_period_detection/detect_vsync_period.sql",
-      "sha256": "d2582b8ce1fd319c80ed336a4e1f3f57cdea318c2b9236f2e726bc6d8a5e0d46",
+      "sha256": "2c6709aa3e8a18177c21698cb6c39694f8a82b8f7575e417ae48a07a0cf982e6",
       "signal_patterns": [
-        "VSYNC-sf"
+        "VSYNC-app"
       ],
       "skill_id": "vsync_period_detection",
       "source": {
         "path": "backend/skills/atomic/vsync_period_detection.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "3e6fef81b5490d36eb957296b47334e49b8c55adb5509d01ad7dae8765c6bec1"
+        "sha256": "bc6d252098fae01ef88bf0a09c4a47cebfd6b4d8793de3aeaabc983a7deae16e"
       },
       "sql_dependencies": {
         "creates": [],
@@ -81,7 +81,18 @@
       },
       "step_id": "detect_vsync_period",
       "template": {
-        "fragments": [],
+        "fragments": [
+          {
+            "order": 0,
+            "source_path": "backend/skills/fragments/vsync_config.sql",
+            "source_sha256": "2625b9541721cd11b99ba959a0dadbfac2845ce65ee9c3c09170544269f2cef0"
+          },
+          {
+            "order": 1,
+            "source_path": "backend/skills/fragments/scoped_panel_counter.sql",
+            "source_sha256": "96eb4083927badb56d0d1e9f665fd2b90b8744ad42b95efb5799357a33b61795"
+          }
+        ],
         "name_parameters": [],
         "parameters": [
           "end_ts",

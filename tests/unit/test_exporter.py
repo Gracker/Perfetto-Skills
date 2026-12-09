@@ -13,6 +13,16 @@ CATALOG = ROOT / "catalog" / "smartperfetto-export.json"
 MIGRATION_DOC = ROOT / "docs" / "migration-coverage.md"
 
 
+class AndroidQueryMatrixTest(unittest.TestCase):
+    def test_multiple_assertions_share_one_fixture(self) -> None:
+        query = "startup_events_in_range/root"
+        matrix = exporter.android_query_matrix(query, {
+            query: [{"api": 31, "fixture_id": "cold"}] * 3,
+        })
+        self.assertEqual(matrix["31"], {"status": "verified", "fixtures": ["cold"]})
+        self.assertEqual(matrix["32"]["status"], "capability_gated")
+
+
 class ExpandSqlFragmentsTest(unittest.TestCase):
     """A fragment may end with a `-- MARKER_END` comment.
 

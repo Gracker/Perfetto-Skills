@@ -20,6 +20,15 @@ classification and TTID/TTFD landmarks; attribute phases with self time; measure
 main-thread states; then test Binder, IO, class loading/JIT, GC, locks,
 scheduling, frequency ramp, memory pressure, and first-frame production.
 
+Use [startup events](../generated/skills/startup_events_in_range.md) for the
+main-thread `bindApplication`, `activityStart` and `activityResume` totals in
+milliseconds. Read them on the row for the intended startup and UPID. Each
+total sums complete positive-duration slices that **start** within the launch
+window. A slice that crosses its end contributes its full duration. A missing
+phase or ambiguous process leaves the value null. The three totals are slice
+wall times and can overlap. Keep them separate from CPU time, self time and
+the TTID/TTFD landmarks.
+
 ## Interpretation boundaries
 
 Do not attribute parent and child slice wall time twice. Distinguish frequency ramp delay, placement delay, thermal caps, and blocked time.

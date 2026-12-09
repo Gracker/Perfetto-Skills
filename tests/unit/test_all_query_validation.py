@@ -108,6 +108,13 @@ class AllQueryValidationTest(unittest.TestCase):
             )
         )
 
+    def test_interval_intersection_allows_an_empty_partition_list(self) -> None:
+        sql = "SELECT * FROM _interval_intersect!((windows, counters), ());"
+        self.assertEqual(validate_sql_syntax(sql), [])
+        self.assertTrue(validate_sql_syntax(sql.replace("windows, counters", "windows,")))
+        self.assertTrue(validate_sql_syntax(sql.replace("interval_intersect", "other_macro")))
+        self.assertTrue(validate_sql_syntax("SELECT ();"))
+
     def test_syntax_probe_treats_graph_macro_table_as_missing_schema(self) -> None:
         sql = """
         SELECT *

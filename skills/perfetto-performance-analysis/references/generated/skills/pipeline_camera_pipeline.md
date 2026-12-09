@@ -1,6 +1,6 @@
 GENERATED FILE - DO NOT EDIT.
 Source: backend/skills/pipelines/camera_pipeline.skill.yaml
-Source SHA-256: bbc49adbaa0fe539e83eb44f5212389a3865881856cf221571a82003264c777e
+Source SHA-256: dfd03d55255b61023ee1c0b4d7c285b6d532ca774e6c5dd05674bbece33510d4
 # 相机管线
 
 This reference is the portable Agent Skill projection of the source definition. Execute SQL with `perfetto_query.py`; bind declared scalar or JSON-array inputs through `--param`, load prerequisites through `--module`, and pass non-empty saved rows from prior steps through `--result`; dotted fields and numeric indexes select saved scalar values. Evaluate conditions and dependent Skill calls in the listed order.
@@ -69,19 +69,32 @@ multi_output_back_pressure: 'Camera 多路输出（preview/analysis/record）可
 ## Detection
 
 ```yaml
+required_signals:
+- slice_patterns:
+  - '*processCaptureRequest*'
+  - '*processCaptureResult*'
+  - '*setRepeatingRequest*'
+  - '*::onCaptureStarted*'
+  - '*::onCaptureCompleted*'
+  - '*ICameraDeviceCallbacks::onResultReceived*'
+  - acquireNextBufferLocked*SurfaceView*[Cc]amera*
 scoring_signals:
+- signal: has_capture_activity
+  slice_patterns:
+  - '*processCaptureRequest*'
+  - '*processCaptureResult*'
+  - '*setRepeatingRequest*'
+  - '*::onCaptureStarted*'
+  - '*::onCaptureCompleted*'
+  - '*ICameraDeviceCallbacks::onResultReceived*'
+  - acquireNextBufferLocked*SurfaceView*[Cc]amera*
+  weight: 60
 - signal: has_camera_thread
-  thread_pattern: '*Camera*'
-  weight: 30
-- signal: has_cam_abbrev_thread
   thread_pattern: '*Cam*'
-  weight: 10
+  weight: 20
 - signal: has_camera_slice
   slice_pattern: '*Camera*'
-  weight: 30
-- signal: has_capture_session
-  slice_pattern: '*CaptureSession*'
-  weight: 30
+  weight: 20
 ```
 
 ## Teaching model

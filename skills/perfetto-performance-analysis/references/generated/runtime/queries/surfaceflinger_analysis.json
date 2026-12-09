@@ -71,7 +71,7 @@
         "spdx": "AGPL-3.0-or-later"
       },
       "path": "sql/surfaceflinger_analysis/data_check.sql",
-      "sha256": "c4d4aa46ec5f47c4b86aac5e02028a037fae91a71bc0f1018213de328c3f5e07",
+      "sha256": "7c93309d142d35f0b06b922d455df978221972ea3ab24a7f54d00fdc0dad72a5",
       "signal_patterns": [
         "*Composite*",
         "*composite*",
@@ -84,7 +84,7 @@
       "source": {
         "path": "backend/skills/composite/surfaceflinger_analysis.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "4d6e1ad9bf86293bfb2b3488cd30b3ff6d382e7560b18a6923e32b2150de4e27"
+        "sha256": "a794835994fbefb7b094d38dec6a447e5c5c3229d7e61937ddc1ce792b3653dd"
       },
       "sql_dependencies": {
         "creates": [],
@@ -185,15 +185,15 @@
         "spdx": "AGPL-3.0-or-later"
       },
       "path": "sql/surfaceflinger_analysis/vsync_config.sql",
-      "sha256": "4d22b88ce3139d462476f8970ac2dd33cb8ccb6b80824094f8874effb04f2738",
+      "sha256": "e773d2484a646624c77ad08dae2cd9f6e2a3959c9eb0cca8a9d2cab62a0c4c9a",
       "signal_patterns": [
-        "VSYNC-sf"
+        "VSYNC-app"
       ],
       "skill_id": "surfaceflinger_analysis",
       "source": {
         "path": "backend/skills/composite/surfaceflinger_analysis.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "4d6e1ad9bf86293bfb2b3488cd30b3ff6d382e7560b18a6923e32b2150de4e27"
+        "sha256": "a794835994fbefb7b094d38dec6a447e5c5c3229d7e61937ddc1ce792b3653dd"
       },
       "sql_dependencies": {
         "creates": [],
@@ -207,7 +207,18 @@
       },
       "step_id": "vsync_config",
       "template": {
-        "fragments": [],
+        "fragments": [
+          {
+            "order": 0,
+            "source_path": "backend/skills/fragments/vsync_config.sql",
+            "source_sha256": "c04696c2d1bf83a87d388213dd6ceceb5810d40437ca7370d2ae9bdcb3b58638"
+          },
+          {
+            "order": 1,
+            "source_path": "backend/skills/fragments/scoped_panel_counter.sql",
+            "source_sha256": "f5e9dff82b15c9fb42921cadda8fd3f9ae289a50328ec69638e55de5d46547da"
+          }
+        ],
         "name_parameters": [],
         "parameters": [
           "end_ts",
@@ -297,7 +308,7 @@
         "spdx": "AGPL-3.0-or-later"
       },
       "path": "sql/surfaceflinger_analysis/composition_overview.sql",
-      "sha256": "9b1ddc8f515f273a0cc3e30801ecd2f5fe5895a52c87807c0bb91df43de99a50",
+      "sha256": "8a7d23d1de8708814417cee7d123d7d503fdbedabc9836a3ed5e2d042fc6871f",
       "signal_patterns": [
         "*Composite*",
         "*composite*",
@@ -310,7 +321,7 @@
       "source": {
         "path": "backend/skills/composite/surfaceflinger_analysis.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "4d6e1ad9bf86293bfb2b3488cd30b3ff6d382e7560b18a6923e32b2150de4e27"
+        "sha256": "a794835994fbefb7b094d38dec6a447e5c5c3229d7e61937ddc1ce792b3653dd"
       },
       "sql_dependencies": {
         "creates": [],
@@ -420,7 +431,7 @@
         "spdx": "AGPL-3.0-or-later"
       },
       "path": "sql/surfaceflinger_analysis/gpu_hwc_stats.sql",
-      "sha256": "bea73a15f18557b3d573cb6a03b665f4d989ed16acc247a368a4cb7b23cf1c27",
+      "sha256": "bb13f15c5a40d487b5c74aa4301a13aef6f2415e280787ba285ae10bf9bec955",
       "signal_patterns": [
         "*Client*",
         "*Composite*",
@@ -437,7 +448,7 @@
       "source": {
         "path": "backend/skills/composite/surfaceflinger_analysis.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "4d6e1ad9bf86293bfb2b3488cd30b3ff6d382e7560b18a6923e32b2150de4e27"
+        "sha256": "a794835994fbefb7b094d38dec6a447e5c5c3229d7e61937ddc1ce792b3653dd"
       },
       "sql_dependencies": {
         "creates": [],
@@ -541,7 +552,7 @@
         "spdx": "AGPL-3.0-or-later"
       },
       "path": "sql/surfaceflinger_analysis/slow_compositions.sql",
-      "sha256": "c19f683980a74cec64343906c15da4d66a76c4e95dc5809cf61d67c035e5fb54",
+      "sha256": "d8b83485919b6cf8fc79bef32bd68839505c52ef9d1b3d645c5ce30220127eff",
       "signal_patterns": [
         "*Composite*",
         "*composite*",
@@ -554,7 +565,7 @@
       "source": {
         "path": "backend/skills/composite/surfaceflinger_analysis.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "4d6e1ad9bf86293bfb2b3488cd30b3ff6d382e7560b18a6923e32b2150de4e27"
+        "sha256": "a794835994fbefb7b094d38dec6a447e5c5c3229d7e61937ddc1ce792b3653dd"
       },
       "sql_dependencies": {
         "creates": [],
@@ -661,7 +672,7 @@
         "spdx": "AGPL-3.0-or-later"
       },
       "path": "sql/surfaceflinger_analysis/fence_analysis.sql",
-      "sha256": "62770f704123b13d460043aaf06b3539050c4d3e5c34dcbf6a1f28e967750d3e",
+      "sha256": "0d5219914ce9ab59b7ae8a35a8293f01784504b654059a307e964b3dd30a1ab1",
       "signal_patterns": [
         "*Fence*",
         "*GPU completion*",
@@ -674,7 +685,7 @@
       "source": {
         "path": "backend/skills/composite/surfaceflinger_analysis.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "4d6e1ad9bf86293bfb2b3488cd30b3ff6d382e7560b18a6923e32b2150de4e27"
+        "sha256": "a794835994fbefb7b094d38dec6a447e5c5c3229d7e61937ddc1ce792b3653dd"
       },
       "sql_dependencies": {
         "creates": [],
@@ -780,7 +791,7 @@
         "spdx": "AGPL-3.0-or-later"
       },
       "path": "sql/surfaceflinger_analysis/composition_phases.sql",
-      "sha256": "0240874a7b0c0995bc7ca73cbff965a85e50a6fc754c6ee3bbdbd7a9628b7306",
+      "sha256": "a45773ad4ad4cebc53dd7209a278fab9de49219a6aed2577f7650ead7fb715ba",
       "signal_patterns": [
         "*Commit*",
         "*Composite*",
@@ -801,7 +812,7 @@
       "source": {
         "path": "backend/skills/composite/surfaceflinger_analysis.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "4d6e1ad9bf86293bfb2b3488cd30b3ff6d382e7560b18a6923e32b2150de4e27"
+        "sha256": "a794835994fbefb7b094d38dec6a447e5c5c3229d7e61937ddc1ce792b3653dd"
       },
       "sql_dependencies": {
         "creates": [],
@@ -905,7 +916,7 @@
         "spdx": "AGPL-3.0-or-later"
       },
       "path": "sql/surfaceflinger_analysis/layer_stats.sql",
-      "sha256": "20d67f14f0bc8c9a8f9a0b990eac40ca6a447ee2df1bbe73abf9dbb295496ab0",
+      "sha256": "df69e59ec79ec3f9512c4b7ac270877386aa0deb94c9a47badee1e5055cce1e0",
       "signal_patterns": [
         "*Layer*",
         "/system/bin/surfaceflinger",
@@ -915,7 +926,7 @@
       "source": {
         "path": "backend/skills/composite/surfaceflinger_analysis.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "4d6e1ad9bf86293bfb2b3488cd30b3ff6d382e7560b18a6923e32b2150de4e27"
+        "sha256": "a794835994fbefb7b094d38dec6a447e5c5c3229d7e61937ddc1ce792b3653dd"
       },
       "sql_dependencies": {
         "creates": [],
@@ -1019,7 +1030,7 @@
         "spdx": "AGPL-3.0-or-later"
       },
       "path": "sql/surfaceflinger_analysis/root_cause_classification.sql",
-      "sha256": "606f5e0ac01dd1b330a40c36d9f64680e45d5e845d5030b5eecf0b5b0abc8ee4",
+      "sha256": "a5ac69ab424521cfb7d92f92467d62e92e58914685ad3d10c94a855f647edd1a",
       "signal_patterns": [
         "*Composite*",
         "*Fence*",
@@ -1037,7 +1048,7 @@
       "source": {
         "path": "backend/skills/composite/surfaceflinger_analysis.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "4d6e1ad9bf86293bfb2b3488cd30b3ff6d382e7560b18a6923e32b2150de4e27"
+        "sha256": "a794835994fbefb7b094d38dec6a447e5c5c3229d7e61937ddc1ce792b3653dd"
       },
       "sql_dependencies": {
         "creates": [],
@@ -1150,13 +1161,13 @@
         "spdx": "AGPL-3.0-or-later"
       },
       "path": "sql/surfaceflinger_analysis/fallback_no_sf_data.sql",
-      "sha256": "5a81d56600bae4e9552225e9b3acf00f85b6cfd71e5c506190a393d27963cfd9",
+      "sha256": "2e6f8de21694f07cf4122858fd5043f9ce31294389f140bffff20abac501b8a0",
       "signal_patterns": [],
       "skill_id": "surfaceflinger_analysis",
       "source": {
         "path": "backend/skills/composite/surfaceflinger_analysis.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "4d6e1ad9bf86293bfb2b3488cd30b3ff6d382e7560b18a6923e32b2150de4e27"
+        "sha256": "a794835994fbefb7b094d38dec6a447e5c5c3229d7e61937ddc1ce792b3653dd"
       },
       "sql_dependencies": {
         "creates": [],

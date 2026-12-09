@@ -10,7 +10,19 @@ Require a trace, target process, time range, and the requested memory symptom.
 
 ## Availability gate
 
-Confirm available counters, heap graph/heapprofd data, GC slices, LMK events, DMA-BUF data, and target identity.
+Resolve the target UPID, including which process lifetime the question covers.
+For a system trace, check the embedded recording config when available and look
+for matching counters, GC slices, LMK events or DMA-BUF records. An enabled
+source can still fail to produce usable samples. On older traces without a
+config, record which tracks have samples on the target and leave unobserved
+sources unknown.
+
+RSS and swap counters can locate a change in time. To explain which objects
+remain live, look for a managed heap graph at a known snapshot time. To
+attribute native allocations to call stacks, check for heapprofd samples.
+Compare before/after snapshots by selecting a process and time on each side.
+A growing class is a retention candidate until a retaining path and the
+expected object lifetime support the claim.
 
 ## Evidence sequence
 

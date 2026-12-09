@@ -22,16 +22,20 @@
       "api_hint"
     ],
     "signal_patterns": [
-      "${package}",
-      "${package}:*",
+      "*.*",
       "*BLASTBufferQueue*",
       "*Choreographer#doFrame*",
-      "*Chrome*",
+      "*DrawFn_DrawGL*",
+      "*DrawFn_DrawVk*",
+      "*DrawFunctor*",
       "*Engine::BeginFrame*",
       "*EntityPass*",
       "*FramePacing*",
-      "*FrameTimeline*",
+      "*Impeller*",
+      "*Rasterizer::Draw*",
       "*Rasterizer::DrawToSurfaces*",
+      "*SkGpu*",
+      "*SkiaGpu*",
       "*Swappy*",
       "*applyTransaction*",
       "*dequeueBuffer*",
@@ -41,19 +45,27 @@
       "*unlockCanvasAndPost*",
       "*updateTexImage*",
       "*vkQueuePresentKHR*",
-      "CrRendererMain*",
+      "AwDrawFnImpl::Draw[GV][Llk]*",
       "DrawFrame*",
-      "GameThread*",
-      "GodotMain*",
-      "RHIThread*",
+      "DrawGL*",
+      "GLThread*",
+      "NPDecoder-CL",
       "RenderThread",
-      "UnityMain*",
-      "VizCompositor",
-      "VizCompositor*",
-      "VizCompositorThread",
-      "VizCompositorThread*",
-      "main",
-      "surfaceflinger"
+      "SurfaceTexture-*: *",
+      "UnityGfx*",
+      "WebViewFunctor::draw[GgVv][LlKk]*",
+      "[0-9]*.raster",
+      "acquireNextBufferLocked - *",
+      "binder reply",
+      "binder transaction",
+      "dequeueBuffer - *SurfaceView[[]*(BLAST Consumer)*",
+      "dequeueBuffer - VRI*(BLAST Consumer)*",
+      "latchBuffer *SurfaceView* - *",
+      "onFrameAvailable - *SurfaceView*",
+      "onFrameAvailable - *SurfaceView[[]*",
+      "onFrameAvailable - BLASTBufferQueue*",
+      "onFrameAvailable - VRI*",
+      "queueBuffer"
     ]
   },
   "id": "rendering_pipeline_detection",
@@ -97,7 +109,7 @@
   "schema_version": 1,
   "source": {
     "path": "backend/skills/atomic/rendering_pipeline_detection.skill.yaml",
-    "sha256": "bdb32cee14ce0f8f258001d34bdb35cc39cc71fb98757a956e28b913c1064b73"
+    "sha256": "182b5f8be57c3813733568e74008cb4d47a7ae7763bcb5dfbfe81c2bfbb79aa2"
   },
   "steps": [
     {
@@ -111,10 +123,20 @@
     },
     {
       "displayed": true,
+      "id": "layer_signals",
+      "name": "核对目标应用出图与 SurfaceFlinger 消费",
+      "query_id": "rendering_pipeline_detection/layer_signals",
+      "result_dependencies": [],
+      "save_as": "layer_signals",
+      "type": "atomic"
+    },
+    {
+      "displayed": true,
       "id": "determine_pipeline",
       "name": "确定主管线 (YAML 驱动)",
       "query_id": "rendering_pipeline_detection/determine_pipeline",
       "result_dependencies": [
+        "layer_signals",
         "pipeline_scores"
       ],
       "save_as": "pipeline_result",
@@ -125,7 +147,9 @@
       "id": "subvariants",
       "name": "确定子变体",
       "query_id": "rendering_pipeline_detection/subvariants",
-      "result_dependencies": [],
+      "result_dependencies": [
+        "pipeline_result"
+      ],
       "save_as": "subvariants",
       "type": "atomic"
     },
@@ -149,15 +173,6 @@
     },
     {
       "displayed": true,
-      "id": "layer_signals",
-      "name": "SF Layer 数与名字模式 (辅助证据)",
-      "query_id": "rendering_pipeline_detection/layer_signals",
-      "result_dependencies": [],
-      "save_as": "layer_signals",
-      "type": "atomic"
-    },
-    {
-      "displayed": true,
       "id": "extra_rhythm_signals",
       "name": "额外节奏源 (辅助证据)",
       "query_id": "rendering_pipeline_detection/extra_rhythm_signals",
@@ -176,6 +191,6 @@
     }
   ],
   "type": "composite",
-  "version": "4.0",
+  "version": "5.0",
   "workflow": "rendering-pipeline"
 }

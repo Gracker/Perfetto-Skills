@@ -76,7 +76,7 @@
         "binding": "effective_target_processes",
         "role": "target"
       },
-      "sha256": "91cfa94797c8da1d2754e7cbb68e385c837affac9680f54a9e52db0757f73c8a",
+      "sha256": "35ac8e90a9e42fb2882d6251252985430eaae20f37adc1b6b17e9bd0d18648cf",
       "signal_patterns": [
         "${package|}:*"
       ],
@@ -111,12 +111,12 @@
           {
             "order": 1,
             "source_path": "backend/skills/fragments/system_thread_state_spans.sql",
-            "source_sha256": "40a17843f23e9cd7a249735450ff58accb11c2ecb13ac8c22f3f9ff31bcadaa1"
+            "source_sha256": "90b8ea084030a60159ae8940cd2f677f648c38d5e4730d4d4b0b8cd0c4b22a61"
           },
           {
             "order": 2,
             "source_path": "backend/skills/fragments/system_sched_spans.sql",
-            "source_sha256": "ebcdcc6f476c4109051e817bcd107b1e45351faea14ff238ba76fb3f53b0b032"
+            "source_sha256": "0c9a49fa7b5b26dcd99074d8d59209c2ad40f88b5f3b7f3a9e830d3ac6ff01d2"
           }
         ],
         "name_parameters": [
@@ -220,7 +220,7 @@
         "binding": "effective_target_processes",
         "role": "target"
       },
-      "sha256": "3ca1c9f723bb988e3ed31abe83ed1d2a578efc27f6b0476b7ada434afeeecfbe",
+      "sha256": "c4bd17cebc44ade0eec14b0c1430a93743652ab8ff6481966fcee1e470af0820",
       "signal_patterns": [
         "${package|}:*"
       ],
@@ -255,7 +255,7 @@
           {
             "order": 1,
             "source_path": "backend/skills/fragments/system_thread_state_spans.sql",
-            "source_sha256": "40a17843f23e9cd7a249735450ff58accb11c2ecb13ac8c22f3f9ff31bcadaa1"
+            "source_sha256": "90b8ea084030a60159ae8940cd2f677f648c38d5e4730d4d4b0b8cd0c4b22a61"
           }
         ],
         "name_parameters": [
@@ -358,7 +358,7 @@
       "process_scope": {
         "role": "global_context"
       },
-      "sha256": "d562d7a4f0ed50bb637ae5b95348d9be1c95d7ddd89654adb7a4c86d8546b144",
+      "sha256": "e6e837798736bd8233185f6698038b99930652185597f0d5bfce2e3aa4a0d71c",
       "signal_patterns": [],
       "skill_id": "selection_range_cpu_sched_summary",
       "source": {
@@ -386,12 +386,12 @@
           {
             "order": 0,
             "source_path": "backend/skills/fragments/system_sched_spans.sql",
-            "source_sha256": "ebcdcc6f476c4109051e817bcd107b1e45351faea14ff238ba76fb3f53b0b032"
+            "source_sha256": "0c9a49fa7b5b26dcd99074d8d59209c2ad40f88b5f3b7f3a9e830d3ac6ff01d2"
           },
           {
             "order": 1,
             "source_path": "backend/skills/fragments/system_cpu_frequency_spans.sql",
-            "source_sha256": "b874887b2a598182d29b088ea7b350d89687142dc07e8fb1c9dbc771c54b48b1"
+            "source_sha256": "21c6c99812f0d3c6571293128c78f02761c3bd109fcf232be02b92e87b17a79c"
           }
         ],
         "name_parameters": [],
@@ -487,7 +487,7 @@
       "process_scope": {
         "role": "global_context"
       },
-      "sha256": "22edd7cea2bdfc41152d2427dbb5a6f129cfa8da0c28fc9576e0a47c0e562dbf",
+      "sha256": "7defe0450e6ee2a7fbb67853389d2eb491c9cfed80fbc9eb38ae4f9a3be9622d",
       "signal_patterns": [],
       "skill_id": "selection_range_cpu_sched_summary",
       "source": {
@@ -515,12 +515,12 @@
           {
             "order": 0,
             "source_path": "backend/skills/fragments/system_sched_spans.sql",
-            "source_sha256": "ebcdcc6f476c4109051e817bcd107b1e45351faea14ff238ba76fb3f53b0b032"
+            "source_sha256": "0c9a49fa7b5b26dcd99074d8d59209c2ad40f88b5f3b7f3a9e830d3ac6ff01d2"
           },
           {
             "order": 1,
             "source_path": "backend/skills/fragments/system_cpu_frequency_spans.sql",
-            "source_sha256": "b874887b2a598182d29b088ea7b350d89687142dc07e8fb1c9dbc771c54b48b1"
+            "source_sha256": "21c6c99812f0d3c6571293128c78f02761c3bd109fcf232be02b92e87b17a79c"
           }
         ],
         "name_parameters": [],

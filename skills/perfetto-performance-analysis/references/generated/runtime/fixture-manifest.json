@@ -355,6 +355,16 @@
           "kind": "field_equals",
           "query_id": "scrolling_analysis/frame_timeline_check",
           "value": 1
+        },
+        {
+          "field": "observed_path",
+          "id": "scroll-aosp-hwui-blast-layer",
+          "kind": "field_equals",
+          "params": {
+            "package": "com.example.wechatfriendforcustomscroller"
+          },
+          "query_id": "rendering_pipeline_detection/layer_signals",
+          "value": "hwui_blast"
         }
       ],
       "capabilities": [
@@ -404,6 +414,15 @@
           "query_id": "rendering_pipeline_detection/active_rendering_processes"
         },
         {
+          "field": "texture_submissions",
+          "id": "flutter-texture-layer-submissions",
+          "kind": "field_positive",
+          "params": {
+            "package": "com.example.friendscircle.v27.textureview"
+          },
+          "query_id": "rendering_pipeline_detection/layer_signals"
+        },
+        {
           "field": "queue_buffer_count",
           "id": "flutter-texture-bufferqueue",
           "kind": "field_positive",
@@ -450,7 +469,18 @@
       "sha256": "645deaa9fc564e0ea33072c83f5ecf1d0a6f53a97055cc98c640e8294deb315e"
     },
     {
-      "assertions": [],
+      "assertions": [
+        {
+          "field": "observed_path",
+          "id": "flutter-surface-layer-path",
+          "kind": "field_equals",
+          "params": {
+            "package": "com.tencent.mm"
+          },
+          "query_id": "rendering_pipeline_detection/layer_signals",
+          "value": "flutter_surface"
+        }
+      ],
       "capabilities": [
         "flutter",
         "surface_view",
@@ -575,6 +605,48 @@
           "kind": "field_equals",
           "query_id": "startup_slow_reasons/startup_overview",
           "value": "cold"
+        },
+        {
+          "field": "bind_application_dur_ms",
+          "id": "startup-api31-bind-application-ms",
+          "kind": "field_equals",
+          "params": {
+            "end_ts": null,
+            "package": "",
+            "start_ts": null,
+            "startup_id": 0,
+            "startup_type": ""
+          },
+          "query_id": "startup_events_in_range/root",
+          "value": 17.565939
+        },
+        {
+          "field": "activity_start_dur_ms",
+          "id": "startup-api31-activity-start-ms",
+          "kind": "field_equals",
+          "params": {
+            "end_ts": null,
+            "package": "",
+            "start_ts": null,
+            "startup_id": 0,
+            "startup_type": ""
+          },
+          "query_id": "startup_events_in_range/root",
+          "value": 29.580628
+        },
+        {
+          "field": "activity_resume_dur_ms",
+          "id": "startup-api31-activity-resume-ms",
+          "kind": "field_equals",
+          "params": {
+            "end_ts": null,
+            "package": "",
+            "start_ts": null,
+            "startup_id": 0,
+            "startup_type": ""
+          },
+          "query_id": "startup_events_in_range/root",
+          "value": 6.570418
         }
       ],
       "capabilities": [
@@ -619,6 +691,48 @@
           "kind": "field_equals",
           "query_id": "startup_slow_reasons/startup_overview",
           "value": "warm"
+        },
+        {
+          "field": "bind_application_dur_ms",
+          "id": "startup-api32-bind-application-ms",
+          "kind": "field_equals",
+          "params": {
+            "end_ts": null,
+            "package": "",
+            "start_ts": null,
+            "startup_id": 28,
+            "startup_type": ""
+          },
+          "query_id": "startup_events_in_range/root",
+          "value": null
+        },
+        {
+          "field": "activity_start_dur_ms",
+          "id": "startup-api32-activity-start-ms",
+          "kind": "field_equals",
+          "params": {
+            "end_ts": null,
+            "package": "",
+            "start_ts": null,
+            "startup_id": 28,
+            "startup_type": ""
+          },
+          "query_id": "startup_events_in_range/root",
+          "value": 10.195231
+        },
+        {
+          "field": "activity_resume_dur_ms",
+          "id": "startup-api32-activity-resume-ms",
+          "kind": "field_equals",
+          "params": {
+            "end_ts": null,
+            "package": "",
+            "start_ts": null,
+            "startup_id": 28,
+            "startup_type": ""
+          },
+          "query_id": "startup_events_in_range/root",
+          "value": 106.506104
         }
       ],
       "capabilities": [

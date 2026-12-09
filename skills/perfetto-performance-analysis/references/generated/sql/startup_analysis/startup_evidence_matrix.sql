@@ -1,6 +1,6 @@
 -- GENERATED FILE - DO NOT EDIT.
 -- Source: backend/skills/composite/startup_analysis.skill.yaml
--- Source SHA-256: fbb6a5c9ba8f80708711920c0134c884175668348635915fa66f38d462d44d93
+-- Source SHA-256: f1db20fbe92a630f049e094ce31ac82e2bd6959658a1fd2350cdff6eff9f37c8
 
 SELECT
   'MainThread Hot Slice' as item,

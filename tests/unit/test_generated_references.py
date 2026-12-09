@@ -2,6 +2,8 @@ import json
 from pathlib import Path
 import unittest
 
+import yaml
+
 
 ROOT = Path(__file__).resolve().parents[2]
 SKILL = ROOT / "skills" / "perfetto-performance-analysis"
@@ -51,7 +53,6 @@ class GeneratedReferenceTest(unittest.TestCase):
             for item in catalog["skills"]
             if item["runtime_type"] == "pipeline_definition"
         ]
-        self.assertEqual(len(definitions), 31)
         self.assertEqual(catalog["pipeline_docs"], [])
         self.assertFalse((GENERATED / "pipelines/docs").exists())
         self.assertTrue(all((SKILL / item["destination"]).is_file() for item in definitions))
@@ -59,12 +60,19 @@ class GeneratedReferenceTest(unittest.TestCase):
         text = (SKILL / teaching["destination"]).read_text(encoding="utf-8")
         self.assertIn(teaching["source_path"], text[:800])
         self.assertIn(teaching["source_sha256"], text[:800])
-        self.assertEqual(len(teaching["pipelines"]), len(definitions))
         self.assertEqual(teaching["pipelines"]["CHROME_BROWSER_VIZ"], "S16_CHROMIUM_BROWSER")
+        # The source registry maps each pipeline ID to its teaching card. A
+        # count alone cannot detect a duplicated ID replacing a missing one.
+        definition_cards = {}
         for entry in definitions:
             content = (SKILL / entry["destination"]).read_text(encoding="utf-8")
+            metadata = yaml.safe_load(content.split("## Metadata\n\n```yaml\n", 1)[1].split("\n```", 1)[0])
+            pipeline_id = metadata["pipeline_id"]
+            self.assertNotIn(pipeline_id, definition_cards)
+            definition_cards[pipeline_id] = metadata["doc_path"].split("#", 1)[1].upper()
             self.assertIn("../knowledge/rendering-teaching.md#", content)
             self.assertNotIn("skills/pipelines/index.yaml#", content)
+        self.assertEqual(definition_cards, teaching["pipelines"])
         for path in GENERATED.rglob("*.sql"):
             self.assertNotIn("skills/pipelines/index.yaml#", path.read_text(encoding="utf-8"), path)
 

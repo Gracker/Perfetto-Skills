@@ -1,6 +1,6 @@
 GENERATED FILE - DO NOT EDIT.
 Source: backend/skills/composite/scrolling_analysis.skill.yaml
-Source SHA-256: 7b6db2bdf39a9b8588e3dbec921991ced81edd6d9a6d7426184f2b1a7d9a3c5a
+Source SHA-256: c8fa8d9388bb239f0a86f35669ebe6c6c70f8b1cc8e13bdd22531b1fa4a1668f
 # 滑动性能分析
 
 This reference is the portable Agent Skill projection of the source definition. Execute SQL with `perfetto_query.py`; bind declared scalar or JSON-array inputs through `--param`, load prerequisites through `--module`, and pass non-empty saved rows from prior steps through `--result`; dotted fields and numeric indexes select saved scalar values. Evaluate conditions and dependent Skill calls in the listed order.
@@ -69,6 +69,7 @@ patterns:
 
 ```yaml
 modules:
+- intervals.intersect
 - android.input
 - android.frames.timeline
 - android.frames.jank_type
@@ -1013,7 +1014,9 @@ synthesize:
   - key: total_frames
     label: 总帧数
   - key: perceived_jank_frames
-    label: 感知掉帧
+    label: Skill 感知掉帧（混合信号）
+    label_i18n:
+      en: Skill perceived jank (hybrid signal)
     format: '{{value}} ({{jank_rate}}%)'
   - key: buffer_stuffing_frames
     label: Buffer Stuffing
@@ -1025,8 +1028,6 @@ synthesize:
   - key: sf_jank
     label: SF 侧掉帧
   insights:
-  - condition: jank_rate > 10
-    template: 感知掉帧率 {{jank_rate}}% 较高，需要优化
   - condition: buffer_stuffing_rate > 50
     template: 原始 Buffer Stuffing 标签占比 {{buffer_stuffing_rate}}%，需要复核；用 consumer_jank_detection 的 presentation_cadence_audit
       区分匀速晚拍与呈现间隔跳变，保留混合 Missed/Dropped 证据。标签占比不证明队列延迟；反压归因另需 dequeue/release-fence 证据
@@ -1044,12 +1045,20 @@ display:
     format: compact
   - name: perceived_jank_frames
     unit: frames
-    label: 感知掉帧
+    label: Skill 感知掉帧（混合信号）
+    label_i18n:
+      en: Skill perceived jank (hybrid signal)
+    semantics: 'Hybrid frame count: includes non-Buffer-Stuffing Late Present and dropped frames. A Late Present frame can
+      have an on-budget present gap.'
     type: number
     format: compact
   - name: jank_rate
     unit: '%'
-    label: 感知掉帧率
+    label: Skill 感知掉帧率（混合信号）
+    label_i18n:
+      en: Skill perceived jank rate (hybrid signal)
+    semantics: Share of hybrid frame-status events, using frame count as denominator. Presentation cadence has a separate
+      gap denominator in smoothness_basis.
     type: percentage
     format: percentage
   - name: buffer_stuffing_frames
@@ -1098,10 +1107,8 @@ display:
   - name: present_interval_source
     label: 呈现间隔来源
     type: string
-  - name: rating
-    label: 评级
-    type: string
 sql_fragments:
+- fragments/vsync_config.sql
 - fragments/effective_target_processes.sql
 process_scope:
   role: target
@@ -1231,9 +1238,9 @@ type: atomic
 display:
   level: summary
   layer: overview
-  title: 流畅度口径：呈现间隔 vs 帧时长 vs Buffer Stuffing
+  title: 流畅度评级与口径对照
   title_i18n:
-    en: 'Smoothness basis: present gaps vs frame duration vs Buffer Stuffing'
+    en: Smoothness rating and measurement bases
   columns:
   - name: process_name
     label: 进程
@@ -1249,6 +1256,74 @@ display:
     label_i18n:
       en: Smoothness verdict basis
     type: string
+  - name: primary_layer
+    label: 主图层
+    label_i18n:
+      en: Primary layer
+    type: boolean
+  - name: smoothness_rating
+    label: 呈现节奏评级（图层全区间）
+    label_i18n:
+      en: Presentation cadence rating across layer sessions
+    type: string
+    semantics: Fixed cadence rating for this process and layer across the included scrolling sessions. Use the primary-layer
+      row. Unrated means presentation smoothness cannot be rated.
+  - name: layer_frames
+    label: 图层全区间帧数
+    label_i18n:
+      en: Layer frames across sessions
+    type: number
+    unit: frames
+  - name: layer_tagged_frames
+    label: FrameTimeline 掉帧标签帧
+    label_i18n:
+      en: FrameTimeline jank-tagged frames
+    type: number
+    unit: frames
+  - name: layer_tagged_pct
+    label: FrameTimeline 掉帧标签率
+    label_i18n:
+      en: FrameTimeline jank-tag rate
+    type: percentage
+    unit: '%'
+    format: percentage
+    semantics: All non-None FrameTimeline jank tags, including Prediction Error and Buffer Stuffing, divided by layer_frames.
+  - name: layer_hybrid_frames
+    label: Skill 感知掉帧（混合信号）
+    label_i18n:
+      en: Skill perceived jank (hybrid signal)
+    type: number
+    unit: frames
+  - name: layer_hybrid_pct
+    label: Skill 感知掉帧率（混合信号）
+    label_i18n:
+      en: Skill perceived jank rate (hybrid signal)
+    type: percentage
+    unit: '%'
+    format: percentage
+    semantics: Hybrid frame-status share, layer_hybrid_frames / layer_frames. Includes non-Buffer-Stuffing Late Present even
+      with an on-budget gap. Zero is a measured rate.
+  - name: layer_present_gap_count
+    label: 图层呈现间隔数
+    label_i18n:
+      en: Layer present intervals
+    type: number
+    unit: events
+  - name: layer_over_budget_gaps
+    label: 图层超 1.5 倍预算间隔数
+    label_i18n:
+      en: Layer gaps over 1.5x budget
+    type: number
+    unit: events
+  - name: layer_over_budget_pct
+    label: 图层超 1.5 倍预算间隔率
+    label_i18n:
+      en: Layer gap rate over 1.5x budget
+    type: percentage
+    unit: '%'
+    format: percentage
+    semantics: Measured presentation gaps above 1.5x VSync, layer_over_budget_gaps / layer_present_gap_count. This is the
+      sole rating input when there is a supported budget and sufficient sample.
   - name: cadence_metric
     label: 节奏口径
     label_i18n:
@@ -1398,6 +1473,106 @@ process_scope:
 save_as: smoothness_basis
 condition: frame_timeline.data[0]?.has_frame_timeline === 1
 ```
+### Flutter 换帧间隔与触摸边界
+
+- ID: `flutter_swap_touch_gaps`
+- Type: `atomic`
+- SQL: [`../sql/scrolling_analysis/flutter_swap_touch_gaps.sql`](../sql/scrolling_analysis/flutter_swap_touch_gaps.sql)
+
+```yaml
+id: flutter_swap_touch_gaps
+type: atomic
+display:
+  level: summary
+  layer: overview
+  title: Flutter 换帧间隔与触摸边界
+  title_i18n:
+    en: Flutter swap gaps and touch boundaries
+  columns:
+  - name: process_name
+    label: 进程
+    type: string
+  - name: swap_count
+    label: 换帧次数
+    label_i18n:
+      en: Swap count
+    type: number
+  - name: complete_contacts
+    label: 已配对触摸
+    label_i18n:
+      en: Paired touch contacts
+    type: number
+  - name: gap_budget_ns
+    label: 间隔阈值（1.5 倍 VSync）
+    label_i18n:
+      en: Gap threshold (1.5x VSync)
+    type: duration
+    unit: ns
+    format: duration_ms
+  - name: gap_class
+    label: 触摸时间归类
+    label_i18n:
+      en: Touch timing classification
+    type: string
+    semantics: Only over_budget_during_touch supports touch-time jank. between_contacts_or_next_touch_onset is bounded by
+      paired touches. touch_timing_unresolved has no proven touch state, including before the first paired touch.
+  - name: gaps
+    label: 间隔数
+    type: number
+  - name: max_gap_ns
+    label: 最长完整换帧间隔
+    label_i18n:
+      en: Longest full swap gap
+    type: duration
+    unit: ns
+    format: duration_ms
+  - name: max_touch_overlap_ns
+    label: 最长连续触摸内间隔
+    label_i18n:
+      en: Longest gap within a single touch
+    type: duration
+    unit: ns
+    format: duration_ms
+  - name: touch_over_budget_gaps
+    label: 触摸内超预算间隔数
+    label_i18n:
+      en: Over-budget gaps during touch
+    type: number
+    unit: events
+  - name: between_contact_gaps
+    label: 手势间及起手间隔数
+    label_i18n:
+      en: Gaps between contacts or at touch onset
+    type: number
+    unit: events
+  - name: unresolved_touch_gaps
+    label: 触摸状态未知间隔数
+    label_i18n:
+      en: Gaps with unresolved touch state
+    type: number
+    unit: events
+  - name: longest_touch_gap_ns
+    label: 触摸内最长超预算间隔
+    label_i18n:
+      en: Longest over-budget interval within touch
+    type: duration
+    unit: ns
+    format: duration_ms
+  - name: longest_unresolved_gap_ns
+    label: 触摸状态未知的最长间隔
+    label_i18n:
+      en: Longest gap with unresolved touch state
+    type: duration
+    unit: ns
+    format: duration_ms
+sql_fragments:
+- fragments/effective_target_processes.sql
+- fragments/vsync_config.sql
+process_scope:
+  role: target
+  binding: effective_target_processes
+save_as: flutter_swap_touch_gaps
+```
 ### Input 数据源回退视图
 
 - ID: `input_data_fallback_view`
@@ -1440,6 +1615,11 @@ display:
     label: MOVE事件
     type: number
     format: compact
+  - name: move_event_source
+    label: MOVE事件来源
+    label_i18n:
+      en: MOVE event source
+    type: string
   - name: frame_matched_events
     unit: events
     label: 关联帧事件
@@ -1554,6 +1734,7 @@ process_scope:
     global_context:
     - frame_budget_ms
 sql_fragments:
+- fragments/vsync_config.sql
 - fragments/android_input_events_normalized.sql
 - fragments/android_input_delivery_roles.sql
 - fragments/android_input_scoped_deliveries.sql
@@ -1652,11 +1833,18 @@ display:
     format: compact
   - name: real_jank_count
     unit: frames
-    label: 实际掉帧
+    label: Skill 混合掉帧帧数
+    label_i18n:
+      en: Skill hybrid jank frame count
+    semantics: Frame-status hybrid count for this tag, not the count of measured over-budget presentation gaps.
     type: number
     format: compact
   - name: false_positive
-    label: 假阳性
+    label: 混合口径未计入的标签帧
+    label_i18n:
+      en: Tagged frames excluded by the hybrid rule
+    semantics: Frames with a non-None tag that the hybrid rule does not count. The exclusion alone does not establish on-time
+      presentation.
     type: number
   - name: total_dur
     label: FrameTimeline 时长合计（起点→呈现）
@@ -1689,6 +1877,7 @@ display:
     type: string
     hidden: true
 sql_fragments:
+- fragments/vsync_config.sql
 - fragments/effective_target_processes.sql
 process_scope:
   role: target
@@ -1760,6 +1949,7 @@ display:
     label: FPS
     type: number
 sql_fragments:
+- fragments/vsync_config.sql
 - fragments/effective_target_processes.sql
 process_scope:
   role: target
@@ -1781,6 +1971,7 @@ display: false
 save_as: session_stats
 condition: scroll_sessions.data?.length > 0
 sql_fragments:
+- fragments/vsync_config.sql
 - fragments/system_cpu_frequency_spans.sql
 - fragments/system_sched_spans.sql
 - fragments/system_thread_state_spans.sql
@@ -1816,12 +2007,12 @@ display:
     format: compact
   - name: janky_count
     unit: frames
-    label: 感知掉帧
+    label: Skill 感知掉帧（混合信号）
     type: number
     format: compact
   - name: jank_rate
     unit: '%'
-    label: 感知掉帧率
+    label: Skill 感知掉帧率（混合信号）
     type: percentage
     format: percentage
   - name: app_janky_count
@@ -1843,6 +2034,7 @@ display:
     type: string
     format: truncate
 sql_fragments:
+- fragments/vsync_config.sql
 - fragments/effective_target_processes.sql
 process_scope:
   role: target
@@ -1861,6 +2053,7 @@ condition: frame_timeline.data[0]?.has_frame_timeline === 1 && environment.data[
 id: get_app_jank_frames
 type: atomic
 sql_fragments:
+- fragments/vsync_config.sql
 - fragments/effective_target_processes.sql
 - fragments/root_cause_sample_cap.sql
 synthesize:
@@ -1890,10 +2083,9 @@ type: atomic
 optional: true
 sql_fragments:
 - fragments/android_input_events_normalized.sql
-- fragments/system_cpu_frequency_spans.sql
+- fragments/scrolling_frame_system_spans.sql
 - fragments/system_sched_spans.sql
 - fragments/system_cpu_big_freq_coverage.sql
-- fragments/system_thread_state_spans.sql
 - fragments/effective_target_processes.sql
 - fragments/vsync_config.sql
 - fragments/root_cause_sample_cap.sql
@@ -2483,11 +2675,11 @@ synthesize:
     label: 置信度
     format: '{{value}}%'
   insights:
-  - template: 根因分类：{{problem_category}} - {{problem_component}}
+  - template: '{{root_cause_summary}}'
 display:
   level: summary
   layer: overview
-  title: 🎯 分析结论
+  title: 掉帧相关观测
   columns:
   - name: problem_category
     label: 问题类别
@@ -2506,7 +2698,7 @@ display:
     label: 优化建议
     type: string
 sql_fragments:
-- fragments/system_sched_spans.sql
+- fragments/vsync_config.sql
 - fragments/system_thread_state_spans.sql
 - fragments/effective_target_processes.sql
 process_scope:

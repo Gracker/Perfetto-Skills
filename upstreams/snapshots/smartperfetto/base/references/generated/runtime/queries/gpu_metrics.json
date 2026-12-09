@@ -59,7 +59,7 @@
         "spdx": "AGPL-3.0-or-later"
       },
       "path": "sql/gpu_metrics/gpu_frequency.sql",
-      "sha256": "2f797fa708703cfa7017f6fa468cd7c7c858e195d484907c57819d5da81d7951",
+      "sha256": "88debc7eaab1fe233493ce5e5b1ac39f76c229aedacc849000cfc1d5d55c4624",
       "signal_patterns": [
         "gpufreq"
       ],
@@ -67,7 +67,7 @@
       "source": {
         "path": "backend/skills/atomic/gpu_metrics.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "80fe51882560c325dcd072ed62a0c07db6b43a2fdf215b072b366077ec1fbf51"
+        "sha256": "71bd759c1a90cfe6fde88b3906c27dc1ebc64dea33be751e5e07ae346935ccf1"
       },
       "sql_dependencies": {
         "creates": [],
@@ -170,7 +170,7 @@
         "spdx": "AGPL-3.0-or-later"
       },
       "path": "sql/gpu_metrics/gpu_utilization.sql",
-      "sha256": "02d3c0705af9bbaa6a2741e1c2a1260efda968066892b1d4c9461cafb207fca8",
+      "sha256": "1d69f43c3aad77f53b77ab86d2a4e1d0ed193990461ef0548d6514a18e7217fa",
       "signal_patterns": [
         "*Busy*",
         "*Util*",
@@ -181,7 +181,7 @@
       "source": {
         "path": "backend/skills/atomic/gpu_metrics.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "80fe51882560c325dcd072ed62a0c07db6b43a2fdf215b072b366077ec1fbf51"
+        "sha256": "71bd759c1a90cfe6fde88b3906c27dc1ebc64dea33be751e5e07ae346935ccf1"
       },
       "sql_dependencies": {
         "creates": [],
@@ -273,7 +273,7 @@
         "spdx": "AGPL-3.0-or-later"
       },
       "path": "sql/gpu_metrics/gpu_render_time.sql",
-      "sha256": "3072c745717064c4821c9692f5295a6eef7e2dcd2d55fa1f1c85863a26009a0d",
+      "sha256": "1f618788cba06c92f1a21afe9014c0575b21e9aab128f2a4ff52f15280befc6f",
       "signal_patterns": [
         "*Draw*Call*",
         "*GPU*",
@@ -288,7 +288,7 @@
       "source": {
         "path": "backend/skills/atomic/gpu_metrics.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "80fe51882560c325dcd072ed62a0c07db6b43a2fdf215b072b366077ec1fbf51"
+        "sha256": "71bd759c1a90cfe6fde88b3906c27dc1ebc64dea33be751e5e07ae346935ccf1"
       },
       "sql_dependencies": {
         "creates": [],
@@ -380,19 +380,19 @@
         "spdx": "AGPL-3.0-or-later"
       },
       "path": "sql/gpu_metrics/gpu_fence_waits.sql",
-      "sha256": "a8008e0066861046a6b244553d7a53e94102f7ab0c8aca816855546584a9f12e",
+      "sha256": "90e434e69fa3df2f6dbf7e2439d81420632d81b505309c48458aeee1f93ae681",
       "signal_patterns": [
         "*Fence*",
         "*GPU completion*",
         "*Waiting for GPU*",
         "*fence*",
-        "VSYNC-sf"
+        "VSYNC-app"
       ],
       "skill_id": "gpu_metrics",
       "source": {
         "path": "backend/skills/atomic/gpu_metrics.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "80fe51882560c325dcd072ed62a0c07db6b43a2fdf215b072b366077ec1fbf51"
+        "sha256": "71bd759c1a90cfe6fde88b3906c27dc1ebc64dea33be751e5e07ae346935ccf1"
       },
       "sql_dependencies": {
         "creates": [],
@@ -406,7 +406,13 @@
       },
       "step_id": "gpu_fence_waits",
       "template": {
-        "fragments": [],
+        "fragments": [
+          {
+            "order": 0,
+            "source_path": "backend/skills/fragments/vsync_config.sql",
+            "source_sha256": "2625b9541721cd11b99ba959a0dadbfac2845ce65ee9c3c09170544269f2cef0"
+          }
+        ],
         "name_parameters": [],
         "parameters": [
           "end_ts",
@@ -484,7 +490,7 @@
         "spdx": "AGPL-3.0-or-later"
       },
       "path": "sql/gpu_metrics/gpu_summary.sql",
-      "sha256": "4c6e65c01dde347eedce1d893c628ab6a614f03cd6b88db193dc1131489cd487",
+      "sha256": "f26887012d4bbce3e5b3e92697c20df0dc5e5c2dbe02f46da4425160f631336c",
       "signal_patterns": [
         "*GPU*",
         "*fence*",
@@ -495,7 +501,7 @@
       "source": {
         "path": "backend/skills/atomic/gpu_metrics.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "80fe51882560c325dcd072ed62a0c07db6b43a2fdf215b072b366077ec1fbf51"
+        "sha256": "71bd759c1a90cfe6fde88b3906c27dc1ebc64dea33be751e5e07ae346935ccf1"
       },
       "sql_dependencies": {
         "creates": [],

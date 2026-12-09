@@ -1,6 +1,6 @@
 GENERATED FILE - DO NOT EDIT.
 Source: backend/skills/composite/startup_analysis.skill.yaml
-Source SHA-256: fbb6a5c9ba8f80708711920c0134c884175668348635915fa66f38d462d44d93
+Source SHA-256: f1db20fbe92a630f049e094ce31ac82e2bd6959658a1fd2350cdff6eff9f37c8
 # 应用启动分析
 
 This reference is the portable Agent Skill projection of the source definition. Execute SQL with `perfetto_query.py`; bind declared scalar or JSON-array inputs through `--param`, load prerequisites through `--module`, and pass non-empty saved rows from prior steps through `--result`; dotted fields and numeric indexes select saved scalar values. Evaluate conditions and dependent Skill calls in the listed order.
@@ -177,6 +177,27 @@ display:
     label_i18n:
       en: Skill classification basis
     type: string
+  - name: bind_application_dur_ms
+    label: bindApplication 累计耗时
+    label_i18n:
+      en: bindApplication total duration
+    type: duration
+    format: duration_ms
+    unit: ms
+  - name: activity_start_dur_ms
+    label: activityStart 累计耗时
+    label_i18n:
+      en: activityStart total duration
+    type: duration
+    format: duration_ms
+    unit: ms
+  - name: activity_resume_dur_ms
+    label: activityResume 累计耗时
+    label_i18n:
+      en: activityResume total duration
+    type: duration
+    format: duration_ms
+    unit: ms
   - name: bind_app_start_ts
     label: bindApplication 开始
     label_i18n:

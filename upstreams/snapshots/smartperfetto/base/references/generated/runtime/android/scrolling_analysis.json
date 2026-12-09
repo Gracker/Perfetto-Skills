@@ -63,6 +63,7 @@
     }
   },
   "required_modules": [
+    "intervals.intersect",
     "android.input",
     "android.frames.timeline",
     "android.frames.jank_type",
@@ -119,17 +120,21 @@
     "*syncAndDrawFrame*",
     "*syncFrameState*",
     "*waitToFinish*",
+    "1.raster",
     "Choreographer#doFrame%",
     "DrawFrame%",
     "Framework::BeginFrame%",
     "PlayerLoop%",
     "RenderThread",
-    "VSYNC-sf",
     "[0-9]*",
     "[0-9]*.raster",
     "[0-9]*.ui",
     "actual_frame_timeline_slice",
     "cpufreq",
+    "dispatchInputEvent MotionEvent ACTION_*",
+    "dispatchInputEvent MotionEvent ACTION_MOVE",
+    "dispatchInputEvent MotionEvent ACTION_MOVE *",
+    "eglSwapBuffers",
     "frame_slice"
   ],
   "skill_id": "scrolling_analysis",
@@ -358,6 +363,51 @@
         }
       },
       "query_id": "scrolling_analysis/fallback_no_frame_timeline"
+    },
+    "flutter_swap_touch_gaps": {
+      "api": {
+        "28": {
+          "reason": "No exact API semantic fixture; runtime capability proof required",
+          "status": "capability_gated"
+        },
+        "29": {
+          "reason": "No exact API semantic fixture; runtime capability proof required",
+          "status": "capability_gated"
+        },
+        "30": {
+          "reason": "No exact API semantic fixture; runtime capability proof required",
+          "status": "capability_gated"
+        },
+        "31": {
+          "reason": "No exact API semantic fixture; runtime capability proof required",
+          "status": "capability_gated"
+        },
+        "32": {
+          "reason": "No exact API semantic fixture; runtime capability proof required",
+          "status": "capability_gated"
+        },
+        "33": {
+          "reason": "No exact API semantic fixture; runtime capability proof required",
+          "status": "capability_gated"
+        },
+        "34": {
+          "reason": "No exact API semantic fixture; runtime capability proof required",
+          "status": "capability_gated"
+        },
+        "35": {
+          "reason": "No exact API semantic fixture; runtime capability proof required",
+          "status": "capability_gated"
+        },
+        "36": {
+          "reason": "No exact API semantic fixture; runtime capability proof required",
+          "status": "capability_gated"
+        },
+        "37": {
+          "reason": "No exact API semantic fixture; runtime capability proof required",
+          "status": "capability_gated"
+        }
+      },
+      "query_id": "scrolling_analysis/flutter_swap_touch_gaps"
     },
     "frame_timeline_check": {
       "api": {

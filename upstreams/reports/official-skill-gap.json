@@ -1,34 +1,6 @@
 {
-  "added": [
-    "ai/skills/perfetto/workflows/android_memory/heap_dump_diff.md",
-    "ai/skills/perfetto/workflows/android_memory/heap_profile_diff.md",
-    "ai/skills/perfetto/workflows/android_memory/scripts/diff_heap_dumps.py",
-    "ai/skills/perfetto/workflows/android_memory/scripts/diff_heap_profiles.py",
-    "ai/skills/perfetto/workflows/gpu/compute/compute_workload_analysis.md",
-    "ai/skills/perfetto/workflows/gpu/compute/nvidia/compute_workload_analysis.md",
-    "ai/skills/perfetto/workflows/gpu/compute/nvidia/scripts/compute_workload_analysis.sql"
-  ],
-  "changed": [
-    "ai/skills/perfetto/SKILL-template.md",
-    "ai/skills/perfetto/environment-references/setup.md",
-    "ai/skills/perfetto/infra-references/querying.md",
-    "ai/skills/perfetto/workflows/android_memory/heap_dump.md",
-    "ai/skills/perfetto/workflows/android_memory/heap_dump_cluster.md",
-    "ai/skills/perfetto/workflows/android_memory/java_allocation_profile.md",
-    "ai/skills/perfetto/workflows/android_memory/native_heap.md",
-    "ai/skills/perfetto/workflows/android_memory/scripts/triage_dominator_path.sql",
-    "ai/skills/perfetto/workflows/android_memory/scripts/triage_java_allocation.sql",
-    "ai/skills/perfetto/workflows/android_memory/scripts/triage_native_heap.sql",
-    "ai/skills/perfetto/workflows/gpu/compute/kernel_analysis.md",
-    "ai/skills/perfetto/workflows/gpu/compute/speed_of_light.md",
-    "ai/skills/perfetto/workflows/gpu/frequency_residency.md",
-    "ai/skills/perfetto/workflows/gpu/scripts/gpu_dvfs_ramp.sql",
-    "ai/skills/perfetto/workflows/gpu/scripts/gpu_frequency_residency.sql",
-    "ai/skills/perfetto/workflows/gpu/scripts/gpu_idle_gaps.sql",
-    "ai/skills/perfetto/workflows/gpu/scripts/gpu_sustained_throttle.sql",
-    "ai/skills/perfetto/workflows/gpu/scripts/gpu_timeline_decomposition.sql",
-    "ai/skills/perfetto/workflows/gpu/timeline_occupancy.md"
-  ],
+  "added": [],
+  "changed": [],
   "classifications": [
     {
       "local_path": "skills/perfetto-performance-analysis/SKILL.md",
@@ -430,33 +402,10 @@
       "test_id": "execute-gpu_v57_ai_diagnostics"
     }
   ],
-  "current_commit": "1e9c61e9844affd7dccd3d42d9ea9f3a3d10cf6d",
-  "previous_commit": "add693d8b338ba9599dbcbc3e300b1ab8c000897",
-  "removed": [
-    "ai/skills/perfetto/workflows/gpu/compute/nvidia/scripts/workload_analysis.sql",
-    "ai/skills/perfetto/workflows/gpu/compute/nvidia/workload_analysis.md",
-    "ai/skills/perfetto/workflows/gpu/compute/workload_analysis.md"
-  ],
-  "removed_classifications": [
-    {
-      "outcome": "not_applicable",
-      "path": "ai/skills/perfetto/workflows/gpu/compute/nvidia/scripts/workload_analysis.sql",
-      "reason": "No owned NVIDIA producer-counter schema or data-present fixture proves instruction-pipeline utilization.",
-      "sha256": "53da15ecafbcef31b5931c3f7fa28b6828929a82beb669e9f07cffd4400881c8"
-    },
-    {
-      "outcome": "not_applicable",
-      "path": "ai/skills/perfetto/workflows/gpu/compute/nvidia/workload_analysis.md",
-      "reason": "No owned NVIDIA instruction-pipeline counter schema or fixture proves workload attribution; persistent execution does not create missing evidence.",
-      "sha256": "7f289472f5583612af6008dd2dd2bc570dab5bd324f7c7aaf522bfd3a0e04fd9"
-    },
-    {
-      "outcome": "not_applicable",
-      "path": "ai/skills/perfetto/workflows/gpu/compute/workload_analysis.md",
-      "reason": "The workflow requires vendor instruction-pipeline counters that are absent from the owned schema and data-present fixture.",
-      "sha256": "14a598043d43838d7b32db7a949a323ae9e1953d0e35bb3807757e7101d7fe6c"
-    }
-  ],
+  "current_commit": "66737606c948d6c46aa14f72d62254b7b98e1c63",
+  "previous_commit": "1e9c61e9844affd7dccd3d42d9ea9f3a3d10cf6d",
+  "removed": [],
+  "removed_classifications": [],
   "role": "gap_check_only",
   "schema_version": 1,
   "unresolved": []

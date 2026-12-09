@@ -733,7 +733,7 @@
         "binding": "effective_target_processes",
         "role": "target"
       },
-      "sha256": "9560ec7ff00572a3ccdecc5a62b5fa44496906f74aef0c3d305c015ec3f1ad9c",
+      "sha256": "a343fe797056f84cda732df8a7a9057e9ab3dfb3ff42ce8d5f9c5047012cef2b",
       "signal_patterns": [
         "${process_name}:*"
       ],
@@ -771,7 +771,7 @@
           {
             "order": 1,
             "source_path": "backend/skills/fragments/system_sched_spans.sql",
-            "source_sha256": "ebcdcc6f476c4109051e817bcd107b1e45351faea14ff238ba76fb3f53b0b032"
+            "source_sha256": "0c9a49fa7b5b26dcd99074d8d59209c2ad40f88b5f3b7f3a9e830d3ac6ff01d2"
           }
         ],
         "name_parameters": [
@@ -873,7 +873,7 @@
         "binding": "effective_target_processes",
         "role": "target"
       },
-      "sha256": "1f7d1eb7555ca16fad0fcd451924dfb11cede27ef2bf068836eed6911041b7b2",
+      "sha256": "d0d35a549b5dcca6c34394ed938e64fca8c773158cca142397f5817261c3166b",
       "signal_patterns": [
         "${process_name}:*"
       ],
@@ -911,12 +911,12 @@
           {
             "order": 1,
             "source_path": "backend/skills/fragments/system_thread_state_spans.sql",
-            "source_sha256": "40a17843f23e9cd7a249735450ff58accb11c2ecb13ac8c22f3f9ff31bcadaa1"
+            "source_sha256": "90b8ea084030a60159ae8940cd2f677f648c38d5e4730d4d4b0b8cd0c4b22a61"
           },
           {
             "order": 2,
             "source_path": "backend/skills/fragments/system_sched_spans.sql",
-            "source_sha256": "ebcdcc6f476c4109051e817bcd107b1e45351faea14ff238ba76fb3f53b0b032"
+            "source_sha256": "0c9a49fa7b5b26dcd99074d8d59209c2ad40f88b5f3b7f3a9e830d3ac6ff01d2"
           }
         ],
         "name_parameters": [

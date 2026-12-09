@@ -1,6 +1,6 @@
 GENERATED FILE - DO NOT EDIT.
 Source: backend/strategies/scrolling.strategy.md
-Source SHA-256: 88bd0d09d0650e1a68360696c801ace6d24e93095dc5e90a14a045efec146a0a
+Source SHA-256: cdc5ba5524224e89540908b82605c288039865cba76ad8350702503d7d59e299
 
 # Scrolling Strategy
 
@@ -104,7 +104,8 @@ final_report_contract:
       - unavailable
   - id: root_cause_distribution
     label: 掉帧与根因分布
-    description: 用 jank_type_stats 报告全量掉帧类型/责任；用 batch_frame_root_cause 报告已分析帧的 reason_code，并在采样截断时明确 X/Y、coverage 和 scope，禁止外推样本百分比。
+    description: Full jank_type_stats tags/attribution; report batch_frame_root_cause reason_code with analyzed X/Y, coverage
+      and scope. Never extrapolate truncated samples.
     pattern_groups:
     - - 掉帧与根因分布
       - 根因样本分布
@@ -139,14 +140,15 @@ final_report_contract:
       - missed[-\s]?vsync
   - id: peak_and_semantic_metrics
     label: 峰值/口径指标
-    description: 说明总帧数、真实掉帧、假阳性/Buffer Stuffing、最长帧和最长连续丢帧等口径。
+    description: Open with the exact smoothness_basis primary rating. List layer_over_budget_pct, layer_tagged_pct, layer_hybrid_pct
+      including 0%. Hybrid includes on-budget Late Present. Keep unknown touch gaps separate.
     recovery_text:
       zh:
-      - 真实掉帧口径：以以下已完成阶段中确认的用户可感知卡顿为准；仅在阶段证据明确区分时排除假阳性/Buffer Stuffing，否则保留为口径限制。
+      - 先给 smoothness_basis 主图层原评级，再依次列呈现间隔超预算率、FrameTimeline 标签率、Skill 混合率。保留 0% 与缺项。停帧对照触摸时间，无法对齐的单列。
       - 最长帧/峰值口径：以下阶段证据中的最长单帧与最长连续丢帧代表当前采集窗口峰值；缺失项保持为数据缺口。
       en:
-      - 'Real jank semantics: use user-visible jank confirmed by the completed phases below; exclude false positives or Buffer
-        Stuffing only when the phase evidence distinguishes them, otherwise keep that boundary as a limitation.'
+      - Lead with the exact primary-layer smoothness_basis rating. List over-budget gaps, FrameTimeline tags and the hybrid
+        rate, including zeros and unavailable values. Keep unresolved touch gaps separate.
       - 'Longest frame / peak semantics: the longest single frame and longest consecutive missed-frame interval in the phase
         evidence below represent the current capture-window peak; keep missing fields as data gaps.'
     pattern_groups:
@@ -197,7 +199,8 @@ Apply when: Applies when a frame-critical thread spends material time Runnable (
 - 必须显式出现 `### 主线程连续执行与任务来源`：具体任务及定位引用、帧内/帧外工作、执行/等待、后续 doFrame 时序、来源线索和对应建议；任务未标注或请求/deadline/源码证据缺失时如实说明。
 - 必须显式出现 `### 掉帧与根因分布`：先给 jank_type_stats 全量类型/责任，再给 batch 已分析帧 reason_code；同时写根因分析 X/Y、coverage 和 scope。截断时禁止外推样本百分比。
 - 必须显式出现 `### 代表帧分析`：耗时、超预算、vsync_missed、四象限/频率、关键 slice/阻塞点、因果链。
-- 必须显式出现 `### 峰值/口径指标`：真实掉帧、假阳性、最长帧、最长连续丢帧；缺数据时写缺失来源和降级口径。
+- 流畅度结论首段从 `smoothness_basis` 主图层（`primary_layer`）取同一行，按顺序写**呈现节奏评级、呈现间隔超 1.5× 预算率、FrameTimeline 原始掉帧标签率、Skill 感知掉帧率（混合信号）**。三个比例分别给分子/分母，0% 也逐项写出。先写这组数字，再解释峰值与根因。标题使用同一评级或中性标题，正文不得用额外的全局形容词另作评级。无可用评级时首段写“呈现流畅度无法评级”，列出缺项及同窗口的替代观测（如 doFrame 起点间隔或 BufferTX 更新）。
+- 必须显式出现 `### 峰值/口径指标`：区分掉帧标签、混合信号、最长帧时延和最长呈现间隔；写明缺失来源。
 - 必须显式分层给出 App/系统建议。
 
 **Detail refs**
@@ -207,6 +210,15 @@ Apply when: Applies when a frame-critical thread spends material time Runnable (
 - `scrolling:main_thread_work`: 连续主线程工作、帧间任务来源及动画并发初始化。
 - `scrolling:missing_frame_gap`: frame_production_gap 触发和缺帧解释。
 - `scrolling:final_report_and_sql_fallback`: 结论结构和 SQL fallback。
+
+停帧比较输入 DOWN→UP/CANCEL；Flutter EGL 有 `flutter_swap_touch_gaps` 时先取它的 rows。跨下一次 DOWN 的长间隔拆开写，首段无前一 UP 或输入无法对齐时标未知。
+**Android 版本注意**：
+- FrameTimeline 数据需要 Android 12+ (API 31)
+- blocked_functions 需要 trace 包含 `sched/sched_blocked_reason`，并且设备 tracepoint / 符号化可用；缺失时不要只归因 CONFIG_SCHEDSTATS
+- monitor_contention 需要 Android 13+ (API 33)
+- input events 需要 Android 14+ (API 34)
+- Android 14+ token 不再严格连续递增，token_gap 检测可能需调整
+- Chrome/Chromium trace 与普通 Android app trace 不共用同一套 jank 语义；Chrome scroll jank 需要 `chrome_scroll_jank_frame_timeline` 中的 `chrome_scrolls`、`chrome_scroll_jank_v4_results` 或 preferred frame timeline 证据。
 
 #### 滑动/卡顿分析（用户提到 滑动、卡顿、掉帧、jank、scroll、fps）
 
@@ -252,7 +264,7 @@ Apply when: Applies when a frame-critical thread spends material time Runnable (
 <!-- strategy-detail id="architecture_branches" title="滑动混合架构和 producer 分支" keywords="Flutter,TextureView,WebView,React Native,GLSurfaceView,Compose,mixed,architecture" -->
 **Phase 1.5 — 架构感知分支（基于 detect_architecture 结果）：**
 
-`detect_architecture` 的 `primary_pipeline_id` 是当前选中的主 pipeline，也是初始 plan hard gate 的架构事实。`candidates_list` 是排序候选和检测审计证据：runner-up 单独出现不等于该链路已激活，不得因此自动加入对应专属 Skill。只有 selected pipeline 明确为 mixed、结构化架构字段或用户问题明确要求该链路，或执行阶段新增 direct evidence 确认第二 producer 时，才按 **multi-pipeline** 处理；后者通过 `revise_plan` 最小补充，不在初始 plan 预占所有候选。
+`detect_architecture` 给出按目标 App 出图证据确认的主 pipeline 或 UNKNOWN。普通 AOSP 走宿主分析，UNKNOWN 仅使用已有数据源，不启用专属分支。`candidates_list` 是排序候选和检测审计证据：runner-up 单独出现不等于该链路已激活，不得因此自动加入对应专属 Skill。只有 selected pipeline 明确为 mixed、结构化架构字段或用户问题明确要求该链路，或执行阶段新增 direct evidence 确认第二 producer 时，才按 **multi-pipeline** 处理；后者通过 `revise_plan` 最小补充，不在初始 plan 预占所有候选。
 
 **混合出图规则：**
 1. **先分开看 HWUI host 链路**：始终调用 `scrolling_analysis` 获取宿主 App FrameTimeline、MainThread/RenderThread、SF 责任分布。
@@ -442,22 +454,14 @@ invoke_skill("jank_frame_detail", {
 
 1. **概览**（必须包含以下数据）：
    - 先检查 `fps_source` 和 `coverage_status`。如果来源为 `buffer_tx_rising_edge_fallback`，本节只交付 BufferTX 接收更新数/速率/观测时长/证据轨道，帧数、FPS、全量掉帧、峰值、责任与评级明确“当前 trace 证据不可用”，不能从 NULL 填 0。存在 sparse root rows 时可独立分析已观测样本，必须标记部分样本，不能按来源事件数比外推全量。
-   - 总帧数、**总真实掉帧数 = SUM(所有 jank_type 行的 real_jank_count)**
-   - 分类明细：App 侧掉帧 N 帧 + 隐形掉帧 N 帧 + 假阳性 N 帧
+   - 总帧数与框架标签分类；`real_jank_count` 是 Skill 混合口径，需同实测呈现间隔并列。
    - **峰值体验指标**（仅看掉帧率会掩盖极端长帧对用户感知的影响）：
      - 最长帧耗时：XXms（超预算 N 倍）
      - 最长连续丢帧 VSync 数：N 个 VSync（= XXms 无响应）
      - 如有 >3 帧超过 3× VSync 预算，标注"存在用户强感知卡顿峰值"
-   - **综合评级标准**（不能只看掉帧率，必须同时考虑峰值）：
-     - 优秀：掉帧率 <1% 且最长帧 <2× VSync
-     - 良好：掉帧率 <3% 且最长帧 <4× VSync
-     - 一般：掉帧率 <5% 或最长帧 <8× VSync
-     - 差：掉帧率 ≥5% 或最长帧 ≥8× VSync
-     - 例：掉帧率 2% 但最长帧 62ms（7.5× VSync）→ 评级应为"一般"而非"良好"
+   - **评级**：复用 `smoothness_basis.smoothness_rating`，并列三种口径。若 `Prediction Error` 抬高 Skill 感知掉帧率，解释其中的 Late Present 框架状态和实测节奏的差异，不能单凭前者定性。
    - **指标口径说明**：FPS 基于滑动时间窗口（非分析耗时），时间范围需标注来源
-   - 如果存在隐形掉帧（`jank_type=None` 但 `real_jank_count > 0`），**必须在概览中明确标注**：
-     "其中 N 帧为隐形掉帧（框架未标记但消费端检测到真实掉帧），可能与 SurfaceFlinger 合成延迟、管线积压或跨进程 Binder 阻塞有关"
-   - ⚠️ **`App Deadline Missed` 不等于全部真实掉帧**。例如 135 帧 App Deadline Missed + 165 帧隐形掉帧 = 300 总真实掉帧
+   - `App Deadline Missed` 只覆盖 App deadline；独立呈现异常、丢弃帧与无标签的异常另行报告。原因需要对应链路证据。
 
    最终报告中必须把上述峰值体验和指标口径整理到 `### 峰值/口径指标` 小节，不能只散落在概览或建议里。
 

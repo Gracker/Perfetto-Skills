@@ -21,6 +21,8 @@
     "signal_patterns": [
       "OpenDexFilesFromOat*",
       "PostFork",
+      "activityResume",
+      "activityStart",
       "bindApplication",
       "handleRelaunchActivity*",
       "launchingActivity#",
@@ -86,7 +88,7 @@
   "schema_version": 1,
   "source": {
     "path": "backend/skills/atomic/startup_events_in_range.skill.yaml",
-    "sha256": "84b7f55d58f5678da0404e8beb352a6d2fef99d23643891c09f5cc09abbf735d"
+    "sha256": "d18b40a771126f6f1c763132777176b3b2ed839052dba01b332888d3383756b3"
   },
   "steps": [],
   "type": "atomic",

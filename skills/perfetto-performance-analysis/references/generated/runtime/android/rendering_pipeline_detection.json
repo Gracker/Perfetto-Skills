@@ -74,16 +74,20 @@
     "api_hint"
   ],
   "signal_patterns": [
-    "${package}",
-    "${package}:*",
+    "*.*",
     "*BLASTBufferQueue*",
     "*Choreographer#doFrame*",
-    "*Chrome*",
+    "*DrawFn_DrawGL*",
+    "*DrawFn_DrawVk*",
+    "*DrawFunctor*",
     "*Engine::BeginFrame*",
     "*EntityPass*",
     "*FramePacing*",
-    "*FrameTimeline*",
+    "*Impeller*",
+    "*Rasterizer::Draw*",
     "*Rasterizer::DrawToSurfaces*",
+    "*SkGpu*",
+    "*SkiaGpu*",
     "*Swappy*",
     "*applyTransaction*",
     "*dequeueBuffer*",
@@ -93,19 +97,27 @@
     "*unlockCanvasAndPost*",
     "*updateTexImage*",
     "*vkQueuePresentKHR*",
-    "CrRendererMain*",
+    "AwDrawFnImpl::Draw[GV][Llk]*",
     "DrawFrame*",
-    "GameThread*",
-    "GodotMain*",
-    "RHIThread*",
+    "DrawGL*",
+    "GLThread*",
+    "NPDecoder-CL",
     "RenderThread",
-    "UnityMain*",
-    "VizCompositor",
-    "VizCompositor*",
-    "VizCompositorThread",
-    "VizCompositorThread*",
-    "main",
-    "surfaceflinger"
+    "SurfaceTexture-*: *",
+    "UnityGfx*",
+    "WebViewFunctor::draw[GgVv][LlKk]*",
+    "[0-9]*.raster",
+    "acquireNextBufferLocked - *",
+    "binder reply",
+    "binder transaction",
+    "dequeueBuffer - *SurfaceView[[]*(BLAST Consumer)*",
+    "dequeueBuffer - VRI*(BLAST Consumer)*",
+    "latchBuffer *SurfaceView* - *",
+    "onFrameAvailable - *SurfaceView*",
+    "onFrameAvailable - *SurfaceView[[]*",
+    "onFrameAvailable - BLASTBufferQueue*",
+    "onFrameAvailable - VRI*",
+    "queueBuffer"
   ],
   "skill_id": "rendering_pipeline_detection",
   "steps": {
@@ -324,8 +336,12 @@
           "status": "capability_gated"
         },
         "35": {
-          "reason": "No exact API semantic fixture; runtime capability proof required",
-          "status": "capability_gated"
+          "fixtures": [
+            "scroll-aosp-api35",
+            "flutter-surface-api35",
+            "flutter-texture-api35"
+          ],
+          "status": "verified"
         },
         "36": {
           "reason": "No exact API semantic fixture; runtime capability proof required",

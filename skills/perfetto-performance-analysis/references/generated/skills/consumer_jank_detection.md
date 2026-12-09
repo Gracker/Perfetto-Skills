@@ -1,6 +1,6 @@
 GENERATED FILE - DO NOT EDIT.
 Source: backend/skills/atomic/consumer_jank_detection.skill.yaml
-Source SHA-256: 1cabbcaffac2059d6095ba3df586dcd0990a0a9879057a8e8d44f7c3bf3756fc
+Source SHA-256: ac3d4d860b931680d35242d13c0c406d5c5f51d5a908725f4f80130a9f622bfa
 # Consumer Jank 检测
 
 This reference is the portable Agent Skill projection of the source definition. Execute SQL with `perfetto_query.py`; bind declared scalar or JSON-array inputs through `--param`, load prerequisites through `--module`, and pass non-empty saved rows from prior steps through `--result`; dotted fields and numeric indexes select saved scalar values. Evaluate conditions and dependent Skill calls in the listed order.
@@ -106,6 +106,9 @@ modules:
 ```yaml
 id: vsync_config
 type: atomic
+sql_fragments:
+- fragments/vsync_config.sql
+- fragments/scoped_panel_counter.sql
 save_as: vsync_config
 ```
 ### 呈现节奏与晚拍交叉核验
@@ -173,6 +176,9 @@ display:
   - name: claim_boundary
     label: 结论边界
     type: string
+sql_fragments:
+- fragments/vsync_config.sql
+- fragments/scoped_panel_counter.sql
 save_as: presentation_cadence_audit
 ```
 ### 消费端掉帧检测
@@ -237,6 +243,9 @@ display:
   - name: claim_boundary
     label: 结论边界
     type: string
+sql_fragments:
+- fragments/vsync_config.sql
+- fragments/scoped_panel_counter.sql
 save_as: consumer_jank_frames
 ```
 ### 消费端混合呈现信号汇总
@@ -289,6 +298,9 @@ display:
   - name: claim_boundary
     label: 结论边界
     type: string
+sql_fragments:
+- fragments/vsync_config.sql
+- fragments/scoped_panel_counter.sql
 save_as: consumer_jank_summary
 ```
 ### 掉帧严重程度分布
@@ -315,6 +327,9 @@ display:
     label: 占比
     type: percentage
     format: percentage
+sql_fragments:
+- fragments/vsync_config.sql
+- fragments/scoped_panel_counter.sql
 save_as: jank_severity_distribution
 ```
 ## Output and evidence contract

@@ -72,21 +72,21 @@
         "binding": "native_upid",
         "role": "target"
       },
-      "sha256": "55b185b9ffc44270e3052ac9d3410ac5df8a4734789f6b484782fcfd911494dc",
+      "sha256": "b4b391f85e9bb81e842104f86a2162e5906930ed7451eb79453e1c32a1b93908",
       "signal_patterns": [
         "${process_name}",
         "${process_name}:*",
         "Choreographer#doFrame%",
         "DrawFrame%",
         "RenderThread",
-        "VSYNC-sf",
+        "VSYNC-app",
         "draw:%"
       ],
       "skill_id": "frame_production_gap",
       "source": {
         "path": "backend/skills/atomic/frame_production_gap.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "221c153dbac8c5a1a4efd28a5c917e2ab50b05b1f9d7f87eab25292fd01ddff0"
+        "sha256": "103da5d1b61303209c3b80ca8d1dc120063e65d708967f4bf3ca1fd62cef18b6"
       },
       "sql_dependencies": {
         "creates": [],
@@ -103,7 +103,13 @@
       },
       "step_id": "gap_summary",
       "template": {
-        "fragments": [],
+        "fragments": [
+          {
+            "order": 0,
+            "source_path": "backend/skills/fragments/vsync_config.sql",
+            "source_sha256": "2625b9541721cd11b99ba959a0dadbfac2845ce65ee9c3c09170544269f2cef0"
+          }
+        ],
         "name_parameters": [
           "process_name"
         ],
@@ -200,21 +206,21 @@
         "binding": "native_upid",
         "role": "target"
       },
-      "sha256": "8f8b88a9fe5119f0a0c6cedfa96b879bd35a09f8bb1d7cf43fb995bfb4d91837",
+      "sha256": "865693cd8fec30fa14eeeae77055b67185bb41af1ef15bc109c181873cad58fc",
       "signal_patterns": [
         "${process_name}",
         "${process_name}:*",
         "Choreographer#doFrame%",
         "DrawFrame%",
         "RenderThread",
-        "VSYNC-sf",
+        "VSYNC-app",
         "draw:%"
       ],
       "skill_id": "frame_production_gap",
       "source": {
         "path": "backend/skills/atomic/frame_production_gap.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "221c153dbac8c5a1a4efd28a5c917e2ab50b05b1f9d7f87eab25292fd01ddff0"
+        "sha256": "103da5d1b61303209c3b80ca8d1dc120063e65d708967f4bf3ca1fd62cef18b6"
       },
       "sql_dependencies": {
         "creates": [],
@@ -231,7 +237,13 @@
       },
       "step_id": "gap_list",
       "template": {
-        "fragments": [],
+        "fragments": [
+          {
+            "order": 0,
+            "source_path": "backend/skills/fragments/vsync_config.sql",
+            "source_sha256": "2625b9541721cd11b99ba959a0dadbfac2845ce65ee9c3c09170544269f2cef0"
+          }
+        ],
         "name_parameters": [
           "process_name"
         ],

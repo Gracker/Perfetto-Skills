@@ -74,7 +74,7 @@
         "binding": "effective_target_processes",
         "role": "target"
       },
-      "sha256": "077611a89bffe071e0599d2149b40b838d378d8418da4a4521fd59f5950e3047",
+      "sha256": "3bc35e97ed422b92d9b9b538d4f8f945045f85acc7566cc96a2792486fa559cb",
       "signal_patterns": [
         "${package}:*"
       ],
@@ -105,7 +105,7 @@
           {
             "order": 1,
             "source_path": "backend/skills/fragments/system_thread_state_spans.sql",
-            "source_sha256": "40a17843f23e9cd7a249735450ff58accb11c2ecb13ac8c22f3f9ff31bcadaa1"
+            "source_sha256": "90b8ea084030a60159ae8940cd2f677f648c38d5e4730d4d4b0b8cd0c4b22a61"
           }
         ],
         "name_parameters": [
@@ -205,7 +205,7 @@
       "process_scope": {
         "role": "global_context"
       },
-      "sha256": "17f33cbec783059fd211bef6c93a781c19516a3c362f1c4f727ccdfce8073890",
+      "sha256": "331169d423ce4a4e3956c31082680aaee0ab16019bd54355a2ea607d640ddd56",
       "signal_patterns": [],
       "skill_id": "scheduler_module",
       "source": {
@@ -229,12 +229,12 @@
           {
             "order": 0,
             "source_path": "backend/skills/fragments/system_sched_spans.sql",
-            "source_sha256": "ebcdcc6f476c4109051e817bcd107b1e45351faea14ff238ba76fb3f53b0b032"
+            "source_sha256": "0c9a49fa7b5b26dcd99074d8d59209c2ad40f88b5f3b7f3a9e830d3ac6ff01d2"
           },
           {
             "order": 1,
             "source_path": "backend/skills/fragments/system_cpu_frequency_spans.sql",
-            "source_sha256": "b874887b2a598182d29b088ea7b350d89687142dc07e8fb1c9dbc771c54b48b1"
+            "source_sha256": "21c6c99812f0d3c6571293128c78f02761c3bd109fcf232be02b92e87b17a79c"
           }
         ],
         "name_parameters": [],
@@ -329,7 +329,7 @@
         "binding": "effective_target_processes",
         "role": "target"
       },
-      "sha256": "ef4e0ceffa66a1fdf06f5f3670cc02be3ffeb55e731151e21accd5935628927d",
+      "sha256": "d295b1bab7508286636ac77f28e574d30b894e74a4c2acc404e25308144beaec",
       "signal_patterns": [
         "${package}:*"
       ],
@@ -360,7 +360,7 @@
           {
             "order": 1,
             "source_path": "backend/skills/fragments/system_sched_spans.sql",
-            "source_sha256": "ebcdcc6f476c4109051e817bcd107b1e45351faea14ff238ba76fb3f53b0b032"
+            "source_sha256": "0c9a49fa7b5b26dcd99074d8d59209c2ad40f88b5f3b7f3a9e830d3ac6ff01d2"
           }
         ],
         "name_parameters": [

@@ -73,26 +73,17 @@
         "spdx": "AGPL-3.0-or-later"
       },
       "path": "sql/rendering_pipeline_detection/score_pipelines.sql",
-      "sha256": "f9fc57025048b7934171f0c0cf5c53af7b51bb645149c038c59c3b446b885ac7",
+      "sha256": "c1197bc5fd0d6984a88418fefb2009dd4ad97e038346e5c3aacb6ec2eff4e1ad",
       "signal_patterns": [
-        "${package}",
-        "${package}:*",
-        "*Choreographer#doFrame*",
-        "*FrameTimeline*",
-        "*Swappy*",
-        "*eglSwapBuffers*",
-        "*lockCanvas*",
-        "*updateTexImage*",
-        "*vkQueuePresentKHR*",
+        "*.*",
         "DrawFrame*",
-        "RenderThread",
-        "main"
+        "RenderThread"
       ],
       "skill_id": "rendering_pipeline_detection",
       "source": {
         "path": "backend/skills/atomic/rendering_pipeline_detection.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "bdb32cee14ce0f8f258001d34bdb35cc39cc71fb98757a956e28b913c1064b73"
+        "sha256": "182b5f8be57c3813733568e74008cb4d47a7ae7763bcb5dfbfe81c2bfbb79aa2"
       },
       "sql_dependencies": {
         "creates": [],
@@ -129,6 +120,166 @@
         "fixtures": [],
         "runtime_compatible": null,
         "semantic_verified": false,
+        "static_valid": true
+      }
+    },
+    {
+      "compatibility": {
+        "android": {
+          "28": {
+            "reason": "No exact API semantic fixture; runtime capability proof required",
+            "status": "capability_gated"
+          },
+          "29": {
+            "reason": "No exact API semantic fixture; runtime capability proof required",
+            "status": "capability_gated"
+          },
+          "30": {
+            "reason": "No exact API semantic fixture; runtime capability proof required",
+            "status": "capability_gated"
+          },
+          "31": {
+            "reason": "No exact API semantic fixture; runtime capability proof required",
+            "status": "capability_gated"
+          },
+          "32": {
+            "reason": "No exact API semantic fixture; runtime capability proof required",
+            "status": "capability_gated"
+          },
+          "33": {
+            "reason": "No exact API semantic fixture; runtime capability proof required",
+            "status": "capability_gated"
+          },
+          "34": {
+            "reason": "No exact API semantic fixture; runtime capability proof required",
+            "status": "capability_gated"
+          },
+          "35": {
+            "fixtures": [
+              "smart-aosp-scroll-api35",
+              "smart-flutter-surface-api35",
+              "smart-flutter-texture-api35"
+            ],
+            "status": "verified"
+          },
+          "36": {
+            "reason": "No exact API semantic fixture; runtime capability proof required",
+            "status": "capability_gated"
+          },
+          "37": {
+            "reason": "No exact API semantic fixture; runtime capability proof required",
+            "status": "capability_gated"
+          }
+        },
+        "exact_scope": {
+          "reason": "SQL has no process_scope declaration",
+          "status": "unsupported"
+        },
+        "probe_capabilities": [
+          "slices"
+        ]
+      },
+      "id": "rendering_pipeline_detection/layer_signals",
+      "identity": {
+        "aliases": [
+          "package",
+          "process_name",
+          "package_name",
+          "target_package",
+          "app_package",
+          "packageName",
+          "processName"
+        ],
+        "minConfidence": 50,
+        "policy": "verify_if_present",
+        "rewriteTo": "recommended_process_name_param",
+        "scope": "process"
+      },
+      "license": {
+        "origin": "smartperfetto",
+        "spdx": "AGPL-3.0-or-later"
+      },
+      "path": "sql/rendering_pipeline_detection/layer_signals.sql",
+      "sha256": "72260a75ca24f943722f4ef342c2e4c9fba390bab8a5233cffa7704dff8041b0",
+      "signal_patterns": [
+        "*.*",
+        "*DrawFn_DrawGL*",
+        "*DrawFn_DrawVk*",
+        "*DrawFunctor*",
+        "*EntityPass*",
+        "*Impeller*",
+        "*Rasterizer::Draw*",
+        "*SkGpu*",
+        "*SkiaGpu*",
+        "*eglSwapBuffers*",
+        "*unlockCanvasAndPost*",
+        "AwDrawFnImpl::Draw[GV][Llk]*",
+        "DrawFrame*",
+        "DrawGL*",
+        "GLThread*",
+        "NPDecoder-CL",
+        "RenderThread",
+        "SurfaceTexture-*: *",
+        "UnityGfx*",
+        "WebViewFunctor::draw[GgVv][LlKk]*",
+        "[0-9]*.raster",
+        "acquireNextBufferLocked - *",
+        "binder reply",
+        "binder transaction",
+        "dequeueBuffer - *SurfaceView[[]*(BLAST Consumer)*",
+        "dequeueBuffer - VRI*(BLAST Consumer)*",
+        "latchBuffer *SurfaceView* - *",
+        "onFrameAvailable - *SurfaceView*",
+        "onFrameAvailable - *SurfaceView[[]*",
+        "onFrameAvailable - BLASTBufferQueue*",
+        "onFrameAvailable - VRI*",
+        "queueBuffer"
+      ],
+      "skill_id": "rendering_pipeline_detection",
+      "source": {
+        "path": "backend/skills/atomic/rendering_pipeline_detection.skill.yaml",
+        "repository": "https://github.com/Gracker/SmartPerfetto",
+        "sha256": "182b5f8be57c3813733568e74008cb4d47a7ae7763bcb5dfbfe81c2bfbb79aa2"
+      },
+      "sql_dependencies": {
+        "creates": [],
+        "declared_modules": [
+          "slices.with_context",
+          "android.frames.timeline"
+        ],
+        "drops": [],
+        "required_tables": [
+          "slice",
+          "thread_track",
+          "thread",
+          "process"
+        ],
+        "requires": [],
+        "setup_queries": []
+      },
+      "step_id": "layer_signals",
+      "template": {
+        "fragments": [],
+        "name_parameters": [
+          "package"
+        ],
+        "parameters": [
+          "package"
+        ],
+        "result_dependencies": [],
+        "result_references": [],
+        "runtime_bindings": []
+      },
+      "validation": {
+        "default_execution": "verified",
+        "execution_verified": true,
+        "fixtures": [
+          "smart-aosp-scroll-api35",
+          "smart-flutter-surface-api35",
+          "smart-flutter-texture-api35"
+        ],
+        "runtime_compatible": true,
+        "semantic_verified": true,
         "static_valid": true
       }
     },
@@ -205,13 +356,13 @@
         "spdx": "AGPL-3.0-or-later"
       },
       "path": "sql/rendering_pipeline_detection/determine_pipeline.sql",
-      "sha256": "d5671f50652a61c240f1f83d3c756454a92451b7935a7bee24c163048764572e",
+      "sha256": "5142e60e6b9c0a826e5243988025d2cc38d941734b7304a50c9ea3383aa4e3b0",
       "signal_patterns": [],
       "skill_id": "rendering_pipeline_detection",
       "source": {
         "path": "backend/skills/atomic/rendering_pipeline_detection.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "bdb32cee14ce0f8f258001d34bdb35cc39cc71fb98757a956e28b913c1064b73"
+        "sha256": "182b5f8be57c3813733568e74008cb4d47a7ae7763bcb5dfbfe81c2bfbb79aa2"
       },
       "sql_dependencies": {
         "creates": [],
@@ -235,9 +386,11 @@
         "name_parameters": [],
         "parameters": [],
         "result_dependencies": [
+          "layer_signals",
           "pipeline_scores"
         ],
         "result_references": [
+          "layer_signals",
           "pipeline_scores"
         ],
         "runtime_bindings": []
@@ -324,36 +477,13 @@
         "spdx": "AGPL-3.0-or-later"
       },
       "path": "sql/rendering_pipeline_detection/subvariants.sql",
-      "sha256": "0ed837935e7b53a3af1ee8bc6d55763bd0cae793f039238db35e35be510e1fb1",
-      "signal_patterns": [
-        "${package}",
-        "${package}:*",
-        "*Choreographer#doFrame*",
-        "*Chrome*",
-        "*FrameTimeline*",
-        "*Swappy*",
-        "*eglSwapBuffers*",
-        "*lockCanvas*",
-        "*updateTexImage*",
-        "*vkQueuePresentKHR*",
-        "CrRendererMain*",
-        "DrawFrame*",
-        "GameThread*",
-        "GodotMain*",
-        "RHIThread*",
-        "RenderThread",
-        "UnityMain*",
-        "VizCompositor",
-        "VizCompositor*",
-        "VizCompositorThread",
-        "VizCompositorThread*",
-        "main"
-      ],
+      "sha256": "061e1e1c22d2777e3176e0672aeaa7c3bfe0cca216657d278a3b98fb00967933",
+      "signal_patterns": [],
       "skill_id": "rendering_pipeline_detection",
       "source": {
         "path": "backend/skills/atomic/rendering_pipeline_detection.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "bdb32cee14ce0f8f258001d34bdb35cc39cc71fb98757a956e28b913c1064b73"
+        "sha256": "182b5f8be57c3813733568e74008cb4d47a7ae7763bcb5dfbfe81c2bfbb79aa2"
       },
       "sql_dependencies": {
         "creates": [],
@@ -374,14 +504,14 @@
       "step_id": "subvariants",
       "template": {
         "fragments": [],
-        "name_parameters": [
-          "package"
+        "name_parameters": [],
+        "parameters": [],
+        "result_dependencies": [
+          "pipeline_result"
         ],
-        "parameters": [
-          "package"
+        "result_references": [
+          "pipeline_result"
         ],
-        "result_dependencies": [],
-        "result_references": [],
         "runtime_bindings": []
       },
       "validation": {
@@ -466,31 +596,22 @@
         "spdx": "AGPL-3.0-or-later"
       },
       "path": "sql/rendering_pipeline_detection/trace_requirements.sql",
-      "sha256": "cc835977c6934b7ae810d4595a849e6fe8e725d0c54cbea2a8197cf1220c67b1",
+      "sha256": "7750d5633877a01f6fc4def79f1b3a8cd6e9b3787158ada731326a95cddbda28",
       "signal_patterns": [
-        "${package}",
-        "${package}:*",
+        "*.*",
         "*BLASTBufferQueue*",
         "*Choreographer#doFrame*",
-        "*FrameTimeline*",
-        "*Swappy*",
         "*applyTransaction*",
         "*dequeueBuffer*",
-        "*eglSwapBuffers*",
-        "*lockCanvas*",
         "*queueBuffer*",
-        "*updateTexImage*",
-        "*vkQueuePresentKHR*",
         "DrawFrame*",
-        "RenderThread",
-        "main",
-        "surfaceflinger"
+        "RenderThread"
       ],
       "skill_id": "rendering_pipeline_detection",
       "source": {
         "path": "backend/skills/atomic/rendering_pipeline_detection.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "bdb32cee14ce0f8f258001d34bdb35cc39cc71fb98757a956e28b913c1064b73"
+        "sha256": "182b5f8be57c3813733568e74008cb4d47a7ae7763bcb5dfbfe81c2bfbb79aa2"
       },
       "sql_dependencies": {
         "creates": [],
@@ -605,15 +726,12 @@
         "spdx": "AGPL-3.0-or-later"
       },
       "path": "sql/rendering_pipeline_detection/active_rendering_processes.sql",
-      "sha256": "972f3cd85f6f1403841e06dc6a2db086a3c8bbaa8cc4d1f41d002c483c3a1a12",
+      "sha256": "fed31c60f42368dc2a62c7563ed95acc52741ebe7606cddeefcdf2fc9a682b7e",
       "signal_patterns": [
-        "${package}",
-        "${package}:*",
-        "*Choreographer#doFrame*",
+        "*.*",
         "*Engine::BeginFrame*",
         "*EntityPass*",
         "*FramePacing*",
-        "*FrameTimeline*",
         "*Rasterizer::DrawToSurfaces*",
         "*Swappy*",
         "*eglSwapBuffers*",
@@ -622,14 +740,13 @@
         "*updateTexImage*",
         "*vkQueuePresentKHR*",
         "DrawFrame*",
-        "RenderThread",
-        "main"
+        "RenderThread"
       ],
       "skill_id": "rendering_pipeline_detection",
       "source": {
         "path": "backend/skills/atomic/rendering_pipeline_detection.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "bdb32cee14ce0f8f258001d34bdb35cc39cc71fb98757a956e28b913c1064b73"
+        "sha256": "182b5f8be57c3813733568e74008cb4d47a7ae7763bcb5dfbfe81c2bfbb79aa2"
       },
       "sql_dependencies": {
         "creates": [],
@@ -723,132 +840,6 @@
           "slices"
         ]
       },
-      "id": "rendering_pipeline_detection/layer_signals",
-      "identity": {
-        "aliases": [
-          "package",
-          "process_name",
-          "package_name",
-          "target_package",
-          "app_package",
-          "packageName",
-          "processName"
-        ],
-        "minConfidence": 50,
-        "policy": "verify_if_present",
-        "rewriteTo": "recommended_process_name_param",
-        "scope": "process"
-      },
-      "license": {
-        "origin": "smartperfetto",
-        "spdx": "AGPL-3.0-or-later"
-      },
-      "path": "sql/rendering_pipeline_detection/layer_signals.sql",
-      "sha256": "f9a20edb037b0b4ab822814082ac978f352019e8c7a6cee28eb3be23e31764fc",
-      "signal_patterns": [
-        "*Choreographer#doFrame*",
-        "*FrameTimeline*",
-        "*eglSwapBuffers*",
-        "*vkQueuePresentKHR*",
-        "DrawFrame*",
-        "RenderThread"
-      ],
-      "skill_id": "rendering_pipeline_detection",
-      "source": {
-        "path": "backend/skills/atomic/rendering_pipeline_detection.skill.yaml",
-        "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "bdb32cee14ce0f8f258001d34bdb35cc39cc71fb98757a956e28b913c1064b73"
-      },
-      "sql_dependencies": {
-        "creates": [],
-        "declared_modules": [
-          "slices.with_context",
-          "android.frames.timeline"
-        ],
-        "drops": [],
-        "required_tables": [
-          "slice",
-          "thread_track",
-          "thread",
-          "process"
-        ],
-        "requires": [],
-        "setup_queries": []
-      },
-      "step_id": "layer_signals",
-      "template": {
-        "fragments": [],
-        "name_parameters": [
-          "package"
-        ],
-        "parameters": [
-          "package"
-        ],
-        "result_dependencies": [],
-        "result_references": [],
-        "runtime_bindings": []
-      },
-      "validation": {
-        "default_execution": "capability_gate_required",
-        "execution_verified": false,
-        "fixtures": [],
-        "runtime_compatible": null,
-        "semantic_verified": false,
-        "static_valid": true
-      }
-    },
-    {
-      "compatibility": {
-        "android": {
-          "28": {
-            "reason": "No exact API semantic fixture; runtime capability proof required",
-            "status": "capability_gated"
-          },
-          "29": {
-            "reason": "No exact API semantic fixture; runtime capability proof required",
-            "status": "capability_gated"
-          },
-          "30": {
-            "reason": "No exact API semantic fixture; runtime capability proof required",
-            "status": "capability_gated"
-          },
-          "31": {
-            "reason": "No exact API semantic fixture; runtime capability proof required",
-            "status": "capability_gated"
-          },
-          "32": {
-            "reason": "No exact API semantic fixture; runtime capability proof required",
-            "status": "capability_gated"
-          },
-          "33": {
-            "reason": "No exact API semantic fixture; runtime capability proof required",
-            "status": "capability_gated"
-          },
-          "34": {
-            "reason": "No exact API semantic fixture; runtime capability proof required",
-            "status": "capability_gated"
-          },
-          "35": {
-            "reason": "No exact API semantic fixture; runtime capability proof required",
-            "status": "capability_gated"
-          },
-          "36": {
-            "reason": "No exact API semantic fixture; runtime capability proof required",
-            "status": "capability_gated"
-          },
-          "37": {
-            "reason": "No exact API semantic fixture; runtime capability proof required",
-            "status": "capability_gated"
-          }
-        },
-        "exact_scope": {
-          "reason": "SQL has no process_scope declaration",
-          "status": "unsupported"
-        },
-        "probe_capabilities": [
-          "slices"
-        ]
-      },
       "id": "rendering_pipeline_detection/extra_rhythm_signals",
       "identity": {
         "aliases": [
@@ -870,13 +861,9 @@
         "spdx": "AGPL-3.0-or-later"
       },
       "path": "sql/rendering_pipeline_detection/extra_rhythm_signals.sql",
-      "sha256": "eb9e0d94aa83aa359401a5fc33a80501e18dffb9aa421cdf849616d4a768babd",
+      "sha256": "21e6f688d9808be97dc87c26e94d8c84d4d3d6b3192b9f4b190e07ba8b9034be",
       "signal_patterns": [
-        "${package}",
-        "${package}:*",
-        "*Choreographer#doFrame*",
-        "*eglSwapBuffers*",
-        "*vkQueuePresentKHR*",
+        "*.*",
         "DrawFrame*",
         "RenderThread"
       ],
@@ -884,7 +871,7 @@
       "source": {
         "path": "backend/skills/atomic/rendering_pipeline_detection.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "bdb32cee14ce0f8f258001d34bdb35cc39cc71fb98757a956e28b913c1064b73"
+        "sha256": "182b5f8be57c3813733568e74008cb4d47a7ae7763bcb5dfbfe81c2bfbb79aa2"
       },
       "sql_dependencies": {
         "creates": [],
@@ -999,13 +986,9 @@
         "spdx": "AGPL-3.0-or-later"
       },
       "path": "sql/rendering_pipeline_detection/bufferqueue_path_signals.sql",
-      "sha256": "3972856b2477246d29f1d49f68db0d193389667504d0213ddfc8919064650872",
+      "sha256": "c8f169c07df26a863fb6d1ccc6a59d456aa4d3420cf5aa139686dc8a4b60a511",
       "signal_patterns": [
-        "${package}",
-        "${package}:*",
-        "*Choreographer#doFrame*",
-        "*eglSwapBuffers*",
-        "*vkQueuePresentKHR*",
+        "*.*",
         "DrawFrame*",
         "RenderThread"
       ],
@@ -1013,7 +996,7 @@
       "source": {
         "path": "backend/skills/atomic/rendering_pipeline_detection.skill.yaml",
         "repository": "https://github.com/Gracker/SmartPerfetto",
-        "sha256": "bdb32cee14ce0f8f258001d34bdb35cc39cc71fb98757a956e28b913c1064b73"
+        "sha256": "182b5f8be57c3813733568e74008cb4d47a7ae7763bcb5dfbfe81c2bfbb79aa2"
       },
       "sql_dependencies": {
         "creates": [],

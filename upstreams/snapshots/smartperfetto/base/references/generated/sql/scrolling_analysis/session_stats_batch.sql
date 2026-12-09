@@ -1,8 +1,71 @@
 -- GENERATED FILE - DO NOT EDIT.
 -- Source: backend/skills/composite/scrolling_analysis.skill.yaml
--- Source SHA-256: 7b6db2bdf39a9b8588e3dbec921991ced81edd6d9a6d7426184f2b1a7d9a3c5a
+-- Source SHA-256: c8fa8d9388bb239f0a86f35669ebe6c6c70f8b1cc8e13bdd22531b1fa4a1668f
 
 WITH
+-- Fragment: vsync_config
+-- Estimates VSync period using scoped then trace-wide VSYNC/FrameTimeline evidence.
+-- The explicit 16.67ms default is used only when the trace has no usable timing evidence.
+-- Snaps to nearest standard refresh rate (30/60/90/120/144/165 Hz) to avoid
+-- half-period toggle contamination and jitter-induced miscalculation.
+-- Params: ${start_ts}, ${end_ts}
+vsync_counter_intervals AS (
+  SELECT t.name AS track_name, c.ts,
+    c.ts - LAG(c.ts) OVER (PARTITION BY c.track_id ORDER BY c.ts) AS interval_ns
+  FROM counter_track t JOIN counter c ON c.track_id = t.id
+  WHERE t.name IN ('VSYNC-app', 'VSYNC-sf')
+),
+-- SF can sleep through display ticks when the app produces frames slowly.
+-- Keep both ends of each scoped interval inside the padded window.
+vsync_counter_periods AS (
+  SELECT track_name,
+    PERCENTILE(interval_ns, 50) FILTER (WHERE
+      (${start_ts} IS NULL OR ts - interval_ns >= ${start_ts} - 100000000)
+      AND (${end_ts} IS NULL OR ts < ${end_ts} + 100000000)) AS scoped_ns,
+    PERCENTILE(interval_ns, 50) AS trace_ns
+  FROM vsync_counter_intervals
+  WHERE interval_ns > 5500000 AND interval_ns < 50000000
+  GROUP BY track_name
+),
+vsync_candidates AS (
+  SELECT scoped_ns AS period_ns, 1 AS priority, track_name, 'vsync_counter' AS source
+    FROM vsync_counter_periods
+  UNION ALL
+  SELECT PERCENTILE(dur, 50), 2, NULL, 'expected_frame'
+    FROM expected_frame_timeline_slice WHERE dur > 5000000 AND dur < 50000000
+    AND (${start_ts} IS NULL OR ts >= ${start_ts})
+    AND (${end_ts} IS NULL OR ts < ${end_ts})
+  UNION ALL
+  SELECT trace_ns, 3, track_name, 'vsync_counter' FROM vsync_counter_periods
+  UNION ALL
+  SELECT PERCENTILE(dur, 50), 4, NULL, 'expected_frame'
+    FROM expected_frame_timeline_slice WHERE dur > 5000000 AND dur < 50000000
+  UNION ALL
+  SELECT 16666667, 5, NULL, 'default_60hz_no_trace_timing'
+),
+raw_vsync_config AS (
+  SELECT CAST(period_ns AS INTEGER) AS raw_ns, track_name,
+    CASE WHEN priority = 5 THEN source
+      WHEN priority <= 2 AND ${start_ts} IS NOT NULL AND ${end_ts} IS NOT NULL THEN 'scoped_' || source
+      ELSE 'trace_wide_' || source END AS vsync_source
+  FROM vsync_candidates WHERE period_ns > 0
+  ORDER BY priority, CASE WHEN track_name = 'VSYNC-app' THEN 0 ELSE 1 END LIMIT 1
+),
+vsync_config AS (
+  SELECT
+    CASE
+      WHEN raw_ns BETWEEN 5500000 AND 6500000 THEN 6060606
+      WHEN raw_ns BETWEEN 6500001 AND 7500000 THEN 6944444
+      WHEN raw_ns BETWEEN 7500001 AND 9500000 THEN 8333333
+      WHEN raw_ns BETWEEN 9500001 AND 12500000 THEN 11111111
+      WHEN raw_ns BETWEEN 12500001 AND 20000000 THEN 16666667
+      WHEN raw_ns BETWEEN 20000001 AND 35000000 THEN 33333333
+      ELSE raw_ns
+    END AS vsync_period_ns,
+    vsync_source, track_name AS counter_source
+  FROM raw_vsync_config
+)
+,
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Copyright (C) 2024-2026 Gracker (Chris)
 
@@ -20,15 +83,21 @@ system_cpu_frequency_spans AS (
     f.ts AS raw_start_ts, f.dur AS raw_dur,
     CASE WHEN f.dur >= 0 THEN f.ts + f.dur END AS raw_end_ts,
     MAX(f.ts, w.window_start_ts) AS clipped_start_ts,
-    MIN(CASE WHEN f.dur = -1 THEN (SELECT end_ts FROM trace_bounds)
+    MIN(CASE WHEN f.dur = -1 THEN COALESCE(
+        (SELECT MIN(n.ts) FROM cpu_frequency_counters n WHERE n.track_id = f.track_id AND n.ucpu = f.ucpu AND n.ts > f.ts),
+        (SELECT end_ts FROM trace_bounds))
       ELSE f.ts + f.dur END, w.window_end_ts) AS clipped_end_ts,
-    MIN(CASE WHEN f.dur = -1 THEN (SELECT end_ts FROM trace_bounds)
+    MIN(CASE WHEN f.dur = -1 THEN COALESCE(
+        (SELECT MIN(n.ts) FROM cpu_frequency_counters n WHERE n.track_id = f.track_id AND n.ucpu = f.ucpu AND n.ts > f.ts),
+        (SELECT end_ts FROM trace_bounds))
       ELSE f.ts + f.dur END, w.window_end_ts) - MAX(f.ts, w.window_start_ts) AS dur_ns,
     f.dur = -1 AS is_unfinished,
     'linux.cpu.frequency:cpu_frequency_counters' AS frequency_source
   FROM system_windows w JOIN cpu_frequency_counters f
     ON f.ts < w.window_end_ts AND f.dur >= -1 AND f.dur != 0 AND f.freq >= 0
-      AND CASE WHEN f.dur = -1 THEN (SELECT end_ts FROM trace_bounds)
+      AND CASE WHEN f.dur = -1 THEN COALESCE(
+        (SELECT MIN(n.ts) FROM cpu_frequency_counters n WHERE n.track_id = f.track_id AND n.ucpu = f.ucpu AND n.ts > f.ts),
+        (SELECT end_ts FROM trace_bounds))
         ELSE f.ts + f.dur END > w.window_start_ts
   JOIN system_frequency_cpu_mapping m ON m.ucpu=f.ucpu AND m.cpu=f.cpu
   WHERE w.window_end_ts > w.window_start_ts
@@ -70,9 +139,13 @@ system_sched_spans AS (
     s.ts AS raw_start_ts, s.dur AS raw_dur,
     CASE WHEN s.dur >= 0 THEN s.ts + s.dur END AS raw_end_ts,
     MAX(s.ts, w.window_start_ts) AS clipped_start_ts,
-    MIN(CASE WHEN s.dur = -1 THEN (SELECT end_ts FROM trace_bounds)
+    MIN(CASE WHEN s.dur = -1 THEN COALESCE(
+        (SELECT MIN(n.ts) FROM sched_slice n WHERE n.ucpu = s.ucpu AND n.ts > s.ts),
+        (SELECT end_ts FROM trace_bounds))
       ELSE s.ts + s.dur END, w.window_end_ts) AS clipped_end_ts,
-    MIN(CASE WHEN s.dur = -1 THEN (SELECT end_ts FROM trace_bounds)
+    MIN(CASE WHEN s.dur = -1 THEN COALESCE(
+        (SELECT MIN(n.ts) FROM sched_slice n WHERE n.ucpu = s.ucpu AND n.ts > s.ts),
+        (SELECT end_ts FROM trace_bounds))
       ELSE s.ts + s.dur END, w.window_end_ts) - MAX(s.ts, w.window_start_ts) AS dur_ns,
     s.dur = -1 AS is_unfinished,
     s.ts < w.window_start_ts AS left_censored,
@@ -83,7 +156,9 @@ system_sched_spans AS (
     COALESCE(ct.topology_source, 'cpu_identity_unavailable') AS topology_source
   FROM system_windows w JOIN sched_slice s
     ON s.ts < w.window_end_ts AND s.dur >= -1 AND s.dur != 0
-      AND CASE WHEN s.dur = -1 THEN (SELECT end_ts FROM trace_bounds)
+      AND CASE WHEN s.dur = -1 THEN COALESCE(
+        (SELECT MIN(n.ts) FROM sched_slice n WHERE n.ucpu = s.ucpu AND n.ts > s.ts),
+        (SELECT end_ts FROM trace_bounds))
         ELSE s.ts + s.dur END > w.window_start_ts
   LEFT JOIN thread t ON t.utid = s.utid
   LEFT JOIN system_cpu_topology ct ON ct.ucpu = s.ucpu
@@ -95,17 +170,21 @@ system_sched_spans AS (
 
 -- Inputs: system_windows(window_id, window_start_ts, window_end_ts),
 -- system_target_threads(window_id, upid, utid, role). Half-open intersections.
--- Unfinished states are observed only through the trace bound; clipping never
--- converts that bound into a real switch/wakeup event.
+-- Bound an unfinished state by the thread's next observation or trace end.
+-- Neither bound changes the raw duration or certifies a real switch/wakeup.
 system_thread_state_spans AS (
   SELECT w.window_id, w.window_start_ts, w.window_end_ts,
     tt.upid, tt.utid, tt.role, ts.id AS thread_state_id,
     ts.ts AS raw_start_ts, ts.dur AS raw_dur,
     CASE WHEN ts.dur >= 0 THEN ts.ts + ts.dur END AS raw_end_ts,
     MAX(ts.ts, w.window_start_ts) AS clipped_start_ts,
-    MIN(CASE WHEN ts.dur = -1 THEN (SELECT end_ts FROM trace_bounds)
+    MIN(CASE WHEN ts.dur = -1 THEN COALESCE(
+        (SELECT MIN(n.ts) FROM thread_state n WHERE n.utid = ts.utid AND n.ts > ts.ts),
+        (SELECT end_ts FROM trace_bounds))
       ELSE ts.ts + ts.dur END, w.window_end_ts) AS clipped_end_ts,
-    MIN(CASE WHEN ts.dur = -1 THEN (SELECT end_ts FROM trace_bounds)
+    MIN(CASE WHEN ts.dur = -1 THEN COALESCE(
+        (SELECT MIN(n.ts) FROM thread_state n WHERE n.utid = ts.utid AND n.ts > ts.ts),
+        (SELECT end_ts FROM trace_bounds))
       ELSE ts.ts + ts.dur END, w.window_end_ts) - MAX(ts.ts, w.window_start_ts) AS dur_ns,
     ts.dur = -1 AS is_unfinished,
     ts.ts < w.window_start_ts AS left_censored,
@@ -116,7 +195,9 @@ system_thread_state_spans AS (
   JOIN thread_state ts ON ts.utid = tt.utid
   WHERE w.window_end_ts > w.window_start_ts AND ts.dur != 0 AND ts.dur >= -1
     AND ts.ts < w.window_end_ts
-    AND CASE WHEN ts.dur = -1 THEN (SELECT end_ts FROM trace_bounds)
+    AND CASE WHEN ts.dur = -1 THEN COALESCE(
+        (SELECT MIN(n.ts) FROM thread_state n WHERE n.utid = ts.utid AND n.ts > ts.ts),
+        (SELECT end_ts FROM trace_bounds))
       ELSE ts.ts + ts.dur END > w.window_start_ts
 )
 ,
@@ -131,34 +212,6 @@ effective_target_processes AS (
   WHERE ${__process_scope.upid} IS NULL OR upid = ${__process_scope.upid}
 )
 ,
--- 1. VSync config (同 scroll_sessions)
-vsync_intervals AS (
-  SELECT c.ts - LAG(c.ts) OVER (ORDER BY c.ts) as interval_ns
-  FROM counter c
-  JOIN counter_track t ON c.track_id = t.id
-  WHERE t.name = 'VSYNC-sf'
-    AND (${start_ts} IS NULL OR c.ts >= ${start_ts})
-    AND (${end_ts} IS NULL OR c.ts < ${end_ts})
-),
-vsync_config AS (
-  SELECT CASE
-    WHEN raw_ns BETWEEN 5500000 AND 6500000 THEN 6060606
-    WHEN raw_ns BETWEEN 6500001 AND 7500000 THEN 6944444
-    WHEN raw_ns BETWEEN 7500001 AND 9500000 THEN 8333333
-    WHEN raw_ns BETWEEN 9500001 AND 12500000 THEN 11111111
-    WHEN raw_ns BETWEEN 12500001 AND 20000000 THEN 16666667
-    WHEN raw_ns BETWEEN 20000001 AND 35000000 THEN 33333333
-    ELSE raw_ns
-  END AS vsync_period_ns
-  FROM (
-    SELECT CAST(COALESCE(
-      (SELECT PERCENTILE(interval_ns, 50)
-       FROM vsync_intervals
-       WHERE interval_ns > 5500000 AND interval_ns < 50000000),
-      16666667
-    ) AS INTEGER) AS raw_ns
-  )
-),
 -- 2. Session boundaries (同 scroll_sessions)
 frame_gaps AS (
   SELECT
@@ -196,9 +249,10 @@ sessions_raw AS (
     SUM(new_session) OVER (PARTITION BY upid ORDER BY ts) as session_id
   FROM session_markers
 ),
-session_bounds AS (
+session_bounds AS MATERIALIZED (
   SELECT
     upid, session_id, process_name,
+    CAST(upid AS TEXT) || ':' || CAST(session_id AS TEXT) AS window_id,
     MIN(ts) as start_ts,
     MAX(ts + dur) as end_ts
   FROM sessions_raw
@@ -207,23 +261,23 @@ session_bounds AS (
     AND (MAX(ts + dur) - MIN(ts)) > 200000000
 ),
 system_windows AS (
-  SELECT CAST(upid AS TEXT)||':'||CAST(session_id AS TEXT) AS window_id,start_ts AS window_start_ts,end_ts AS window_end_ts
+  SELECT window_id,start_ts AS window_start_ts,end_ts AS window_end_ts
   FROM session_bounds
 ),
 system_target_threads AS (
-  SELECT w.window_id,sb.upid,t.utid,CASE WHEN t.tid=p.pid THEN 'MainThread' ELSE t.name END AS role
-  FROM system_windows w JOIN session_bounds sb ON w.window_id=CAST(sb.upid AS TEXT)||':'||CAST(sb.session_id AS TEXT)
+  SELECT sb.window_id,sb.upid,t.utid,CASE WHEN t.tid=p.pid THEN 'MainThread' ELSE t.name END AS role
+  FROM session_bounds sb
   JOIN effective_target_processes p ON p.upid=sb.upid JOIN thread t ON t.upid=sb.upid
   WHERE t.tid=p.pid OR t.name IN ('RenderThread','GPU completion','hwuiTask0','hwuiTask1')
 ),
-thread_detail AS (
+thread_detail AS MATERIALIZED (
   SELECT sb.session_id,sb.process_name,s.upid,s.utid,s.role AS thread_name,s.state,
     COALESCE(ct.core_type,'unknown') AS core_type,s.dur_ns AS dur
-  FROM system_thread_state_spans s JOIN session_bounds sb ON s.window_id=CAST(sb.upid AS TEXT)||':'||CAST(sb.session_id AS TEXT)
+  FROM system_thread_state_spans s JOIN session_bounds sb ON s.window_id=sb.window_id
   LEFT JOIN system_cpu_topology ct ON ct.ucpu=s.ucpu
 ),
 -- 4. 四象限聚合 (MainThread + RenderThread)
-quadrant_agg AS (
+quadrant_agg AS MATERIALIZED (
   SELECT
     session_id, process_name, upid, utid,
     thread_name as thread,
@@ -247,7 +301,7 @@ core_aff_raw AS (
   GROUP BY session_id, process_name, upid, utid, thread_name, core_type
   HAVING SUM(CASE WHEN state = 'Running' THEN dur ELSE 0 END) > 0
 ),
-core_aff_with_pct AS (
+core_aff_with_pct AS MATERIALIZED (
   SELECT ca.*,
     ROUND(100.0 * ca.run_dur_ns / NULLIF(
       SUM(ca.run_dur_ns) OVER (PARTITION BY ca.session_id, ca.upid, ca.utid), 0
@@ -255,13 +309,13 @@ core_aff_with_pct AS (
   FROM core_aff_raw ca
 ),
 -- 6. CPU 频率聚合 (一次 counter 扫描)
-cpu_freq_agg AS (
+cpu_freq_agg AS MATERIALIZED (
   SELECT sb.session_id,sb.process_name,sb.upid,COALESCE(ct.core_type,'unknown') AS core_type,
     COUNT(DISTINCT f.ucpu) AS num_cores,
     ROUND(SUM(f.freq_khz*1.0*f.dur_ns)/NULLIF(SUM(f.dur_ns),0)/1000,0) AS avg_freq_mhz,
     ROUND(MAX(f.freq_khz)/1000,0) AS max_freq_mhz,ROUND(MIN(f.freq_khz)/1000,0) AS min_freq_mhz,
     SUM(f.dur_ns) AS frequency_covered_ns
-  FROM system_cpu_frequency_spans f JOIN session_bounds sb ON f.window_id=CAST(sb.upid AS TEXT)||':'||CAST(sb.session_id AS TEXT)
+  FROM system_cpu_frequency_spans f JOIN session_bounds sb ON f.window_id=sb.window_id
   LEFT JOIN system_cpu_topology ct ON ct.ucpu=f.ucpu
   GROUP BY sb.session_id,sb.process_name,sb.upid,ct.core_type
 )

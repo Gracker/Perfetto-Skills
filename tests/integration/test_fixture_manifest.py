@@ -72,6 +72,14 @@ class FixtureManifestTest(unittest.TestCase):
 
 
 class FixtureAssertionSemanticsTest(unittest.TestCase):
+    def test_expected_null_requires_a_returned_column(self) -> None:
+        assertion = {"kind": "field_equals", "field": "bind_ms", "value": None}
+        assert_rows([{"bind_ms": None}], assertion)
+        with self.assertRaises(AssertionError):
+            assert_rows([{}], assertion)
+        with self.assertRaises(AssertionError):
+            assert_rows([{"bind_ms": None}], {"kind": "field_equals", "field": "bind_ms"})
+
     def test_non_empty_assertion_rejects_null_and_empty_string(self) -> None:
         assertion = {"kind": "non_empty", "field": "value"}
         for value in (None, ""):

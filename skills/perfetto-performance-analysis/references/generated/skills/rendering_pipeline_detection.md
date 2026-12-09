@@ -1,6 +1,6 @@
 GENERATED FILE - DO NOT EDIT.
 Source: backend/skills/atomic/rendering_pipeline_detection.skill.yaml
-Source SHA-256: bdb32cee14ce0f8f258001d34bdb35cc39cc71fb98757a956e28b913c1064b73
+Source SHA-256: 182b5f8be57c3813733568e74008cb4d47a7ae7763bcb5dfbfe81c2bfbb79aa2
 # 渲染管线检测 (YAML 驱动)
 
 This reference is the portable Agent Skill projection of the source definition. Execute SQL with `perfetto_query.py`; bind declared scalar or JSON-array inputs through `--param`, load prerequisites through `--module`, and pass non-empty saved rows from prior steps through `--result`; dotted fields and numeric indexes select saved scalar values. Evaluate conditions and dependent Skill calls in the listed order.
@@ -9,7 +9,7 @@ This reference is the portable Agent Skill projection of the source definition. 
 
 ```yaml
 name: rendering_pipeline_detection
-version: '4.0'
+version: '5.0'
 type: composite
 category: rendering
 tier: S
@@ -92,8 +92,22 @@ id: score_pipelines
 type: atomic
 display:
   level: detail
-  title: 管线类型评分
+  title: 候选特征评分
 save_as: pipeline_scores
+```
+### 核对目标应用出图与 SurfaceFlinger 消费
+
+- ID: `layer_signals`
+- Type: `atomic`
+- SQL: [`../sql/rendering_pipeline_detection/layer_signals.sql`](../sql/rendering_pipeline_detection/layer_signals.sql)
+
+```yaml
+id: layer_signals
+type: atomic
+display:
+  level: detail
+  title: 目标图层与缓冲区
+save_as: layer_signals
 ```
 ### 确定主管线 (YAML 驱动)
 
@@ -150,20 +164,6 @@ display:
   level: detail
   title: 活跃渲染进程
 save_as: active_rendering_processes
-```
-### SF Layer 数与名字模式 (辅助证据)
-
-- ID: `layer_signals`
-- Type: `atomic`
-- SQL: [`../sql/rendering_pipeline_detection/layer_signals.sql`](../sql/rendering_pipeline_detection/layer_signals.sql)
-
-```yaml
-id: layer_signals
-type: atomic
-display:
-  level: detail
-  title: Layer 信号
-save_as: layer_signals
 ```
 ### 额外节奏源 (辅助证据)
 

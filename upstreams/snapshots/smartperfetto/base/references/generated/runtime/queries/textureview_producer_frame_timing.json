@@ -205,7 +205,7 @@
         "spdx": "AGPL-3.0-or-later"
       },
       "path": "sql/textureview_producer_frame_timing/textureview_producer_intervals.sql",
-      "sha256": "c8af8a5cbe0ca36b0da1b44a63fc9804cae064455992f30952a12d9baa26b456",
+      "sha256": "ab39464a1c052fd4edc5f88bbe81abd6fc2eb8a4cd8564f731ea260b83c2a334",
       "signal_patterns": [
         "*DeferredLayerUpdater*",
         "*SurfaceTexture*",
@@ -214,7 +214,7 @@
         "*queueBuffer*",
         "*updateTexImage*",
         "*vkQueuePresent*",
-        "VSYNC-sf"
+        "VSYNC-app"
       ],
       "skill_id": "textureview_producer_frame_timing",
       "source": {
@@ -244,7 +244,7 @@
           {
             "order": 0,
             "source_path": "backend/skills/fragments/vsync_config.sql",
-            "source_sha256": "96a6e07816d67db7ac8db23c91406a6abca0b42c314c66a06843dbbf57d0faa5"
+            "source_sha256": "2625b9541721cd11b99ba959a0dadbfac2845ce65ee9c3c09170544269f2cef0"
           }
         ],
         "name_parameters": [

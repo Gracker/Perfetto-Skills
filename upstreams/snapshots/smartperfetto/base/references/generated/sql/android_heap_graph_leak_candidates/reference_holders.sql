@@ -1,6 +1,6 @@
 -- GENERATED FILE - DO NOT EDIT.
 -- Source: backend/skills/atomic/android_heap_graph_leak_candidates.skill.yaml
--- Source SHA-256: e2af69bca6b92ed9ca91e615637c3e86b5fc9daba767af5db4f2ef7225f98f20
+-- Source SHA-256: c41f0120b9b755668072774b21de95a9e92de6717518aeebbb447c4fceab13c0
 
 WITH
 -- SPDX-License-Identifier: AGPL-3.0-or-later
@@ -256,12 +256,20 @@ FROM suspect_objects so
 JOIN heap_graph_dump_scope d USING (upid, graph_sample_ts)
 JOIN heap_graph_reference ref
   ON ref.owned_id = so.object_id
-  AND ref.id NOT IN _excluded_refs
 JOIN heap_graph_object owner_obj
   ON owner_obj.id = ref.owner_id
   AND owner_obj.reachable = 1
 LEFT JOIN heap_graph_class owner_class ON owner_obj.type_id = owner_class.id
 WHERE ref.owner_id IS NOT NULL
+  -- Filter only the referent of the three non-retaining reference kinds.
+  -- Other fields and references with unknown kind or field still supply evidence.
+  AND NOT COALESCE(
+    ref.field_name = 'java.lang.ref.Reference.referent'
+    AND owner_class.kind IN (
+      'KIND_WEAK_REFERENCE', 'KIND_PHANTOM_REFERENCE', 'KIND_FINALIZER_REFERENCE'
+    ),
+    0
+  )
 ORDER BY
   CASE so.leak_state WHEN 'destroyed_reachable' THEN 0 ELSE 1 END,
   so.class_name,

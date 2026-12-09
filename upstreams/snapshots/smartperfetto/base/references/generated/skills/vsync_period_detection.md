@@ -1,7 +1,7 @@
 GENERATED FILE - DO NOT EDIT.
 Source: backend/skills/atomic/vsync_period_detection.skill.yaml
-Source SHA-256: 3e6fef81b5490d36eb957296b47334e49b8c55adb5509d01ad7dae8765c6bec1
-# Detect VSync period from trace data using median of VSYNC-sf intervals.
+Source SHA-256: bc6d252098fae01ef88bf0a09c4a47cebfd6b4d8793de3aeaabc983a7deae16e
+# Detect VSync period from trace data using in-window VSync counter intervals.
 
 This reference is the portable Agent Skill projection of the source definition. Execute SQL with `perfetto_query.py`; bind declared scalar or JSON-array inputs through `--param`, load prerequisites through `--module`, and pass non-empty saved rows from prior steps through `--result`; dotted fields and numeric indexes select saved scalar values. Evaluate conditions and dependent Skill calls in the listed order.
 
@@ -13,7 +13,7 @@ version: 1.0.0
 type: atomic
 category: frame
 tier: B
-description: 'Detect VSync period from trace data using median of VSYNC-sf intervals.
+description: 'Detect VSync period from trace data using in-window VSync counter intervals.
 
   Returns detected period, refresh rate (computed dynamically), and confidence score.
 
@@ -57,6 +57,9 @@ modules:
 id: detect_vsync_period
 type: atomic
 description: Detect VSync period using multiple data sources
+sql_fragments:
+- fragments/vsync_config.sql
+- fragments/scoped_panel_counter.sql
 display:
   level: summary
   title: VSync Period Detection
@@ -72,7 +75,7 @@ display:
     description: Raw measured period before snapping
   - name: detection_method
     type: string
-    description: Method used for detection (vsync_sf, frame_timeline, default)
+    description: Method used for detection (vsync_app, vsync_sf, frame_timeline, default)
   - name: confidence
     type: number
     description: Confidence score (0-1)
