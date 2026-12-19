@@ -2356,6 +2356,14 @@
       "reason": "hash identifies the packaged runtime fragment"
     },
     {
+      "additions": [
+        "linux.cpu.frequency"
+      ],
+      "field": "sql_dependencies.declared_modules",
+      "query_id": "scrolling_analysis/session_stats_batch",
+      "reason": "cpu_frequency_counters requires its owning standard-library module"
+    },
+    {
       "field": "template.fragments.vsync_config.sql.source_sha256",
       "query_id": "scrolling_analysis/session_stats_batch",
       "reason": "hash identifies the packaged runtime fragment"
@@ -2404,6 +2412,14 @@
       "field": "template.fragments.root_cause_sample_cap.sql.source_sha256",
       "query_id": "scrolling_analysis/get_app_jank_frames",
       "reason": "hash identifies the packaged runtime fragment"
+    },
+    {
+      "additions": [
+        "linux.cpu.frequency"
+      ],
+      "field": "sql_dependencies.declared_modules",
+      "query_id": "scrolling_analysis/batch_frame_root_cause",
+      "reason": "cpu_frequency_counters requires its owning standard-library module"
     },
     {
       "field": "template.fragments.android_input_events_normalized.sql.source_sha256",
@@ -2476,6 +2492,14 @@
       "reason": "hash identifies the packaged runtime fragment"
     },
     {
+      "additions": [
+        "linux.cpu.frequency"
+      ],
+      "field": "sql_dependencies.declared_modules",
+      "query_id": "scrolling_analysis/global_context_flags",
+      "reason": "cpu_frequency_counters requires its owning standard-library module"
+    },
+    {
       "field": "template.fragments.system_cpu_frequency_spans.sql.source_sha256",
       "query_id": "scrolling_analysis/global_context_flags",
       "reason": "hash identifies the packaged runtime fragment"
@@ -2534,6 +2558,14 @@
       "field": "template.fragments.effective_target_processes.sql.source_sha256",
       "query_id": "scrolling_analysis/session_quadrant_summary",
       "reason": "hash identifies the packaged runtime fragment"
+    },
+    {
+      "additions": [
+        "linux.cpu.frequency"
+      ],
+      "field": "sql_dependencies.declared_modules",
+      "query_id": "scrolling_analysis/session_cpu_freq",
+      "reason": "cpu_frequency_counters requires its owning standard-library module"
     },
     {
       "field": "template.fragments.system_sched_spans.sql.source_sha256",

@@ -8,6 +8,7 @@ from tests.support import (
     SCRIPTS,
     fixture_available,
     fixture_path,
+    run_command,
     run_commands_concurrently,
     trace_processor,
 )
@@ -108,6 +109,49 @@ class SkillRunnerIntegrationTest(unittest.TestCase):
                         all(item.get("processor", {}).get("status") == "verified" for item in result["evidence"]),
                         result["evidence"],
                     )
+
+
+@unittest.skipUnless(
+    fixture_available("scroll-oppo-api36"),
+    "scroll-oppo-api36 fixture not configured",
+)
+class ScrollingFrequencyRegressionTest(unittest.TestCase):
+    def test_frequency_queries_return_evidence_on_recorded_cpu_frequency_trace(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            completed = run_command(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "perfetto_skill.py"),
+                    "run",
+                    str(fixture_path("scroll-oppo-api36")),
+                    "--skill",
+                    "scrolling_analysis",
+                    "--param",
+                    'package="com.example.wechatfriendforcustomscroller"',
+                    "--trace-processor",
+                    trace_processor(),
+                    "--output-dir",
+                    temporary,
+                ]
+            )
+            self.assertEqual(completed.returncode, 0, completed.stderr)
+            result = json.loads((Path(temporary) / "result.json").read_text(encoding="utf-8"))
+        self.assertTrue(result["success"])
+        steps = {step["step_id"]: step for step in result["steps"]}
+        expected_rows = {
+            "session_stats_batch": 2,
+            "batch_frame_root_cause": 7,
+            "global_context_flags": 1,
+            "session_cpu_freq": 1,
+        }
+        for step_id, count in expected_rows.items():
+            with self.subTest(step=step_id):
+                step = steps[step_id]
+                self.assertEqual(step["status"], "observed", step.get("error"))
+                self.assertEqual(len(step["rows"]), count)
+                if step_id == "session_cpu_freq":
+                    self.assertGreater(step["rows"][0]["frequency_covered_ns"], 0)
+                    self.assertGreater(step["rows"][0]["max_freq_mhz"], 0)
 
 
 if __name__ == "__main__":

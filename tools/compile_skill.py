@@ -9,6 +9,7 @@ import json
 import os
 from pathlib import Path
 from pathlib import PurePosixPath
+import re
 import shutil
 import tempfile
 
@@ -237,6 +238,21 @@ def _rebuild_generated_metadata(compiled: Path) -> None:
         for query in shard_data["queries"]:
             sql = (compiled / query["path"]).read_text(encoding="utf-8")
             dependencies = query.get("sql_dependencies", {})
+            declared_modules = dependencies.get("declared_modules", [])
+            # Imported SQL can refer to the frequency relation without listing
+            # its owning standard-library module in the Skill prerequisites.
+            if "linux.cpu.frequency" not in declared_modules and re.search(
+                r"\b(?:FROM|JOIN)\s+cpu_frequency_counters\b", sql, re.IGNORECASE
+            ):
+                dependencies["declared_modules"] = [*declared_modules, "linux.cpu.frequency"]
+                normalizations.append(
+                    {
+                        "query_id": query["id"],
+                        "field": "sql_dependencies.declared_modules",
+                        "additions": ["linux.cpu.frequency"],
+                        "reason": "cpu_frequency_counters requires its owning standard-library module",
+                    }
+                )
             required_tables = dependencies.get("required_tables", [])
             normalized_tables = [symbol_aliases.get(table, table) for table in required_tables]
             if normalized_tables != required_tables:
